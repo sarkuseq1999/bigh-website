@@ -4,6 +4,13 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On November 20, 2026, Mo approved the Berkeley bookshelf for NuriCell and its public release.
+The demo points to production deployment `bigh-website-bm0fgnwqy-sarkuseq1999s-projects.vercel.app`
+(`dpl_5hegyhF9chfadyEmAmy35fhVBSaC`) from `main` at `f222b0d5279f84927242ab8adb5eaa0b1ec4e9c5`.
+Fresh signed-out desktop and phone browsers showed the seven plain spines. Tapping the third
+book opened both 2003 reviews. NuriCell (665/665), the homepage (291/291) and navigation (326/326)
+passed on the release build and again on the plain public demo.
+
 On November 20, 2026, Mo approved the softer ends of the Green Bee Propolis bee tree.
 The public demo moved to production deployment
 `bigh-website-chck02w03-sarkuseq1999s-projects.vercel.app`

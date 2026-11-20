@@ -5,10 +5,13 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
-- **NuriCell research, November 20, 2026 (approved for publication).** Mo chose the
+- **NuriCell research, November 20, 2026 (live, `main` `f222b0d5`).** Mo chose the
   Berkeley watercolor bookshelf with seven plain clothbound spines. Dates are in the study
   list. On phones the instructions introduce the painting before the list. Desktop, phone and
   interaction screenshots are in `reference/ink-pages/mockups/nuricell-research/berkeley-shelf/built/`.
+  The public demo showed the new shelf and opened the paired reviews in fresh desktop and phone browsers.
+  All local release and public checks passed for NuriCell (665/665), the homepage (291/291)
+  and navigation (326/326). Deployment details are in [the public demo log](public-demo.md).
 
 - **Homepage cell overlap, November 20, 2026 (live, `main` `e50d7350`, local `studio` `be7dfe72`).**
   Returning from About used to move the painting over “Tiny power plants.” About's meadow
