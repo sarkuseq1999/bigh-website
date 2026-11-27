@@ -26,7 +26,7 @@ def save(img, name, quality=82, width=None):
 
 
 # Whole chapters, before and after. The computer's are shown at most 1100px wide (the review page's
-# column is 760px), the phone's at their 2x width halved.
+# column is 760px), the phone's at 600px (sharp on a phone).
 PAIRS = [
     ("why", 1440), ("why", 390),
     ("inside", 1440), ("inside", 390),
@@ -39,7 +39,7 @@ PAIRS = [
 for chapter, width in PAIRS:
     for kind in ("before", "after"):
         img = Image.open(SHOTS / f"{kind}-chapters" / f"{width}-{chapter}.jpg").convert("RGB")
-        save(img, f"{chapter}-{width}-{kind}.jpg", width=1100 if width > 600 else 390)
+        save(img, f"{chapter}-{width}-{kind}.jpg", width=1100 if width > 600 else 600)
 
 # The two new question paintings, as they ship.
 for key in ("made", "refund"):

@@ -656,7 +656,7 @@ def launch(browser):
         bring(page, '[data-chapter="daily"]', 100)
         page.wait_for_timeout(300)
         cost = page.evaluate("""() => { const d = document.querySelector('[data-chapter="daily"] [data-day-cost]');
-                                         return d ? d.innerText.replace(/\s+/g, ' ').trim() : null; }""")
+                                         return d ? d.innerText.replace(/\\s+/g, ' ').trim() : null; }""")
         check(f"{tag}: what a day costs ($80 over 30 days)", cost == "$2.67 A day, at $80 a bottle.", str(cost))
         lead = page.locator('[data-chapter="daily"] h2 + p').inner_text().strip()
         check(f"{tag}: the label's direction leads How to take it",
@@ -667,7 +667,8 @@ def launch(browser):
               and promise.inner_text().strip() == "45 days to decide. Not right for you? Send it back for a refund.")
         questions = page.locator("#questions ol > li").count()
         check(f"{tag}: seven questions", questions == 7, str(questions))
-        first = page.locator("#questions ol > li h3 button").first.inner_text().strip()
+        # The button's own text is the question, then its round "+" or "×".
+        first = page.locator("#questions ol > li h3 button").first.inner_text().strip().splitlines()[0].strip()
         check(f"{tag}: the questions open on where it is made", first == "Where is Nature Calm made?", first)
         check(f"{tag}: no console errors", not errors, "; ".join(errors[:2]))
         ctx.close()

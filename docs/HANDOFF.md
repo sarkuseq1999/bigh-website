@@ -5,6 +5,51 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Nature Calm, ready for launch, November 26, 2026 (Claude Code; built and committed on the
+  branch `nature-calm-superb` in a scratch worktree, NOT pushed and NOT yet in `studio`: waiting
+  for Mo's yes).** Mo's goal: the page ready to go live, its "aesthetic, content, marketing, UI,
+  design ... superb" (Add to cart comes later). The Green Bee Propolis session was working in this
+  folder at the same time (uncommitted shared files: `buy.tsx`, `daily.tsx`,
+  `product-ink.module.css`, the catalogs), so this note is on the branch; `studio` gets it when
+  the branch is merged. The branch already holds `origin/main` `4fb4008f` (NuriCell's color pass)
+  and `studio` `1c1cd9d5`. Claude photographed every screen like a visitor (1440 and 390 px;
+  `shoot.py` in `reference/ink-pages/mockups/nature-calm-superb/`, pictures in
+  `scripts/qa/out/nature-calm-superb/`) and scored the parts: opening 8.5, the lake 7, "What's
+  inside" 6, research 7.5, scientists 7.5, "How to take it" 5.5, buy 8.5, questions 8. Changed:
+  "What's inside" in two groups (the eight nutrients in full rows, the nine vitamins and calcium
+  smaller) with what the amounts are per under the heading and the label card in place of three
+  grey notes (`ingredientGroups`, optional, `inside.tsx`, `ingredient-groups.module.css`); the
+  still lake's gold line on the water only and both lake layers trimmed under the water
+  (`tahoe-still-v2`, `tahoe-ruffled-v2`, `reflection()` in `build_nature_calm.py`); the lines of
+  Why and of the scientists on their heading's edge (`nature-calm.module.css`, Nature Calm only:
+  the same orphan 22px indent is on Advanced OPC and Turmerific); the research heading "Seven
+  studies on stress and the ingredients." and "Show all seven studies" in words (English, every
+  page using `research.tsx`); "How to take it" with the label's direction and "$2.67 a day, at
+  $80 a bottle"; the 45 days under the last Add to cart; two new questions with Codex paintings,
+  "Where is Nature Calm made?" (now first) and "What if Nature Calm isn't right for me?"; a copy
+  editor's pass (a subagent; five of the seven abstracts checked) on every line. New strings
+  m1400-m1406 (draft translations, from m1400 so they clear the other product passes' keys; the
+  questions, study notes and ingredient lines stay English in every language, as they were).
+  Design notes: `docs/DESIGN-DECISIONS.md` ("Nature Calm, ready for launch"). Built site of the
+  merged branch (`npm run build` + `npm start`), one suite at a time: `qa_nature_calm_ink` 318/318 (new section `launch`), `qa_nuricell_ink` 715/715,
+  `qa_propolis_ink` 361/361, `qa_turmerific_ink` 269/269, `qa_home_ink` 291/291, `qa_nav` 326/326;
+  `qa_opc_ink` as on the live site (its checker is stale since Advanced OPC's November 19
+  redesign: two `chapters` fails, crashes in `multiply` and `layout`, four `languages` fails;
+  `buy`, `size`, `deep_links` and `sum` pass); type-check, lint and
+  prettier clean; the built page looked at (1440 and 390 px, every screen). Review page (before
+  and after): https://claude.ai/artifact/9JeeBZXqsZzg4HKB6sCDS5
+  (`reference/ink-pages/mockups/nature-calm-superb/review/`). Claude's score after: 8.5 (lake
+  8.5, inside 8, research 8.5, scientists 8, daily 8, buy 9, questions 9). What still holds it
+  back: "What's inside" is clearer but no shorter (about three screens on a computer); Dr. Liu's
+  portrait is the page's only black ink; no real customer words; Add to cart is the placeholder.
+  **Waiting on Mo:** (1) the push; (2) as on Green Bee Propolis, does the trial question's answer
+  start with a plain "No"; (3) the label's front ("Relieve stress, boost energy\*") stays off the
+  page until his lawyer says. To go live on his yes: merge `nature-calm-superb` into `studio` once
+  the folder has no other session's tracked changes (re-run
+  `node reference/ink-pages/nature-calm/translations-nature-calm-superb.cjs` if the catalogs
+  conflict), `git fetch`, merge `origin/main`, rebuild and re-check, `git push origin
+studio:main`, move the demo alias, public checks, `docs/public-demo.md`.
+
 - **NuriCell's chapters in California color, November 26, 2026 (Claude Code; pushed to `main`
   on Mo's yes of the same day, "NuriCell only"; the deployment, the demo alias and the public
   checks are in [the public demo log](public-demo.md)).** Mo's goal that day: the NuriCell page ready to go live, its "aesthetic, content,
