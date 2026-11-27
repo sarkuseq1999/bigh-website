@@ -19,9 +19,9 @@
   text-align: right;
 }
 
-/* The research note in even lines ("it was." stood alone on a phone). */
+/* The research note in even lines ("it was." stood alone on a phone; `pretty` still left it). */
 .natureCalm[data-look="ink"] [data-chapter="research"] h2 + p {
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* How to take it: the label's direction in even lines, one phrase a line ("Take 3 capsules once

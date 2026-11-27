@@ -195,9 +195,10 @@ TAHOE_STILL_V = "v2"
 LINE_TOP, LINE_FULL, LINE_FADE, LINE_END = 463, 1200, 1150, 1300
 LINE_COLS = (470, 560)
 # With the line gone from the paper below the water, the sheet's last rows are bare paper and the
-# caption stood far under the painting: both layers are cut at this row (the ruffled water's last
-# faint ripples go into the feathered edge), so the ruffled layer ships as v2 too.
-LAKE_ROWS = 1420
+# caption stood far under the painting: both layers are cut at this row, a little under the
+# shallows' last wash (the ruffled water's last faint ripples go into the feathered edge), so the
+# ruffled layer ships as v2 too. (1420 at first: the caption still stood 90px under the water.)
+LAKE_ROWS = 1370
 # Its first 270 rows are all but bare paper (the sky over the glow), so on the page a third of a
 # screen of blank stood between the opening and the lake: both layers start at this row.
 LAKE_TOP = 200

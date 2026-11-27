@@ -10,12 +10,12 @@ export const natureCalmArt = {
   lakeRuffled: {
     src: "/images/products/nature-calm/ink/tahoe-ruffled-v2.webp",
     width: 1024,
-    height: 1220,
+    height: 1170,
   },
   lakeStill: {
     src: "/images/products/nature-calm/ink/tahoe-still-v2.webp",
     width: 1024,
-    height: 1220,
+    height: 1170,
     gold: "/images/products/nature-calm/ink/tahoe-still-v2-gold.webp",
   },
   cone: {
