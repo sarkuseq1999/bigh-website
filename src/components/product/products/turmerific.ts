@@ -33,15 +33,20 @@ const longvidaStudies: ProductStudy[] = [
     kind: "Human trial",
     title: "The same trial: movement and thinking",
     journal: "Nutr Healthy Aging",
-    note: "In the same 39 adults, 12 weeks of Longvida did not change strength, balance, memory or processing speed. Shown on purpose, beside the studies that found changes.",
+    // The dose added on November 26, 2026 (the abstract: 2,000 mg a day, 20 on Longvida and 19 on
+    // placebo), so every human study here says how much people took.
+    note: "In the same 39 adults, 12 weeks of 2,000 mg of Longvida a day did not change strength, balance, memory or processing speed. Shown on purpose, beside the studies that found changes.",
     url: `${P}29951592/`,
   },
   {
     year: "2020",
     kind: "Human trial",
-    title: "A 12-week follow-up in older adults",
+    // A new trial with new people, which its authors call a partial replication of the 2015 study,
+    // not a follow-up of it (title changed November 26, 2026). The abstract compares the blood
+    // sugar with the placebo group's.
+    title: "A second trial in older adults",
     journal: "Nutrients",
-    note: "80 adults aged 50 to 80 took 400 mg of Longvida a day, or a placebo. After 12 weeks the Longvida group did better on working-memory tasks and reported less fatigue. Blood sugar was also higher in that group. A small study.",
+    note: "80 adults aged 50 to 80 took 400 mg of Longvida a day, or a placebo. After 12 weeks the Longvida group did better on working-memory tasks and reported less fatigue. Its blood sugar was also higher than the placebo group’s. A small study.",
     url: `${P}32512782/`,
   },
 ];
@@ -53,7 +58,7 @@ const longvidaStudies: ProductStudy[] = [
 // ingredients, precaution and caution), read from bighnow.com on September 28; Mo confirmed on
 // September 29 that it is still the current label. Mo approved every new line on September 29, and
 // on October 2 the Why story, the eyebrow and the source line ("A yes, B yes, C yes"). A
-// liver-safety answer (NCCIH, April 2025) is left out until Mo has researched it herself; she chose
+// liver-safety answer (NCCIH, April 2025) is left out until Mo has researched it himself; he chose
 // to go live without it ("E 1").
 const turmerific: ProductPage = {
   ...turmerificSummary,
@@ -77,6 +82,9 @@ const turmerific: ProductPage = {
     days: 30,
     use: "Take 1 to 2 capsules a day, or as your healthcare professional advises.",
     supply: "60 vegetarian capsules · 30 servings",
+    // The opening card says the label's range, as the daily chapter's lead does ("2 a day" there
+    // read as a different direction; Advanced OPC Formula's line, m1407, November 27, 2026).
+    perDay: "1 to 2 a day",
   },
   // Sources: NCCIH, "Turmeric" (updated April 2025): curcumin gives turmeric its colour; Nelson
   // et al., J Med Chem 2017: curcumin is poorly absorbed; Gota et al. 2010: solid lipid particles.
@@ -132,13 +140,34 @@ const turmerific: ProductPage = {
   ],
   otherIngredients:
     "Other ingredients: rice flour, vegetable oil powder, vegetable cellulose (capsule), sunflower lecithin, stearic acid, maltodextrin, ascorbyl palmitate (vitamin C) and silicon dioxide.",
+  // The ink page shows the label's other lines as a card (November 26, 2026), as NuriCell's and
+  // Green Bee Propolis's do: three grey notes under one ingredient read as loose ends. Every line
+  // is on the label: its other ingredients (the capsule, "vegetable cellulose (capsule)", given
+  // its own line), "60 VEGETARIAN CAPSULES" and the front's "NON GMO Project VERIFIED" seal. The
+  // side panel's smaller badges are not legible on the approved bottle photo, so none is claimed.
+  labelCard: [
+    {
+      term: "Other ingredients",
+      value:
+        "Rice flour, vegetable oil powder, sunflower lecithin, stearic acid, maltodextrin, ascorbyl palmitate (vitamin C) and silicon dioxide",
+    },
+    { term: "Capsule", value: "Vegetarian: vegetable cellulose" },
+    { term: "Seal", value: "Non-GMO Project Verified" },
+  ],
   studies: [...studies(["25277322/", "28074653/"]), ...longvidaStudies],
+  // One ingredient, so not "The research on the ingredients" (November 26, 2026, as on Green Bee
+  // Propolis). Six is the length of `studies` (qa_turmerific_ink checks the two agree).
+  // A no-break space keeps "in plain" together, so the heading breaks after the comma.
+  researchTitle: "Six studies, in\u00a0plain words.",
   // No People chapter: Mo chose the credit line alone (October 2, 2026: "D 1").
   people: [],
   faq: [
+    // The direction is said twice above (the daily chapter, the buy chapter), so the answer adds
+    // what one capsule holds (the label: 1,000 mg in 2 capsules), for a reader choosing 1 or 2.
     {
       question: "How do I take Turmerific?",
-      answer: "Take 1 to 2 capsules a day, or as your healthcare professional advises.",
+      answer:
+        "Take 1 to 2 capsules a day, or as your healthcare professional advises. Each capsule holds 500 mg of Longvida® curcumin extract.",
       art: questionsArt.turmerific.take,
     },
     {
@@ -150,13 +179,25 @@ const turmerific: ProductPage = {
     {
       question: "Is the 1,000 mg all curcumin?",
       answer:
-        "No. 1,000 mg is the weight of the whole Longvida® extract in 2 capsules. Curcumin is one part of it.",
+        "No. The 1,000 mg is the weight of the whole Longvida® extract in 2 capsules. Curcumin is one part of it.",
       art: questionsArt.turmerific.part,
     },
+    // Where it is made: Mo confirmed on September 25, 2026 that BiGH's products are made in
+    // California by a GMP-certified maker (about-content.ts says it the same way). NuriCell asks
+    // the same question in the same words (November 26, 2026).
+    {
+      question: "Where is Turmerific made?",
+      answer:
+        "In California, by a GMP-certified manufacturer. GMP means Good Manufacturing Practice: the rules for making supplements with care.",
+      art: questionsArt.turmerific.made,
+    },
+    // A plain "No" first (November 26, 2026): the answer used to start with what the research is
+    // about, which a reader could take for a dodge. It also said every study is about Longvida;
+    // Nelson 2017 reviews curcumin in general.
     {
       question: "Has Turmerific itself been tested in a clinical trial?",
       answer:
-        "The research we share is about Longvida®, the curcumin in Turmerific, not the finished product. Each study says who took part and how much they took.",
+        "No. The studies we share gave people Longvida®, the curcumin extract in Turmerific, or review curcumin in general. None tested the finished product.",
       art: questionsArt.turmerific.studied,
     },
     {
@@ -165,15 +206,26 @@ const turmerific: ProductPage = {
         "Ask your doctor first. The label advises this especially if you are pregnant or nursing, have surgery planned, take medicines regularly or are under medical care.",
       art: questionsArt.turmerific.doctor,
     },
+    // The 45 days as the returns page and the Support page state them (legal-content.ts,
+    // support-content.ts): a full refund, no questions asked; shipping costs are not refunded.
+    {
+      question: "What if Turmerific isn’t right for me?",
+      answer:
+        "You have 45 days to decide. If it isn’t right for you, send it back for a full refund, no questions asked. Shipping costs aren’t refunded.",
+      art: questionsArt.turmerific.refund,
+    },
   ],
   caution:
     "As with any supplement, ask your doctor before taking Turmerific, especially if you are pregnant or nursing, have surgery planned, take medicines regularly or are under medical care. Keep out of reach of children. Do not use if the seal under the cap is broken.",
   notes: {
     label: "Amount per serving of 2 capsules, as printed on the Turmerific label.",
-    science:
-      "This line describes the ingredient in general. Ingredient research does not establish the effects of the finished product.",
+    // Under the label card, "This line describes..." read as if it spoke of the card (November 26,
+    // 2026, as on Green Bee Propolis).
+    science: "Ingredient research does not establish the effects of the finished product.",
+    // True of each study since November 26, 2026: one of the six (Nelson 2017) is a review of
+    // curcumin in general, and the 2015 and 2018 notes now give their doses.
     research:
-      "These studies are about Longvida®, the curcumin in Turmerific, not the finished product. Each one says who took part and how much they took.",
+      "Five of these studies gave people Longvida®, the curcumin extract in Turmerific, and say who took part and how much they took. One reviews curcumin in general. None tested the finished product.",
     fda: "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
   },
   // The ink page (Mo, October 16, 2026: "Why A and Buy A"; paintings and picks in
@@ -200,6 +252,10 @@ const turmerific: ProductPage = {
         alt: "A glass of water and two gold capsules, painted in watercolor",
       },
       sum: turmerificArt.sum,
+      // The label's direction as the chapter's lead in ink, under the sum (November 26, 2026): the
+      // plain grey line sat indented under the sum, like a leftover.
+      // "a\u00a0day": a phone never ends a line on "a".
+      lead: "Take 1 to 2 capsules a\u00a0day, or as your healthcare professional advises.",
     },
     buy: {
       scene: {
@@ -208,6 +264,8 @@ const turmerific: ProductPage = {
       },
     },
     supply: turmerificArt.capsules,
+    // The 45 days and the refund again at the page's last Add to cart (November 26, 2026).
+    buyPromise: true,
   },
   related: ["nuricell", "green-bee-propolis", "advanced-opc", "nature-calm"],
 };

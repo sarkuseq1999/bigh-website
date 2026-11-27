@@ -1759,3 +1759,11 @@
   margin: 0;
   max-width: 60em;
 }
+
+/* Turmerific (November 26, 2026): its chapter lines start on the heading's left edge. The 22px
+   indent was left from a thin ink line beside the opening's purpose, which went with the "Title
+   face" (October 26); with no line it read as a slip. NuriCell's lead-in lines already sit on the
+   edge (Mo picked it, October 26). */
+.page [data-product-ink="turmerific"] p.text {
+  padding-left: 0;
+}
