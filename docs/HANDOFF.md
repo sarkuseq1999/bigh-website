@@ -44,8 +44,11 @@ start`), one suite at a time: on the final build `qa_nature_calm_ink` 333/333 (i
   (`reference/ink-pages/mockups/nature-calm-superb/review/`). Claude's score after: 8.5. What
   still holds it back: no real customer words (site-wide), Add to cart is the placeholder, and
   lavender (below). **Waiting on Mo:** (1) the push; (2) lavender is not in Nature Calm, yet the
-  buy scene is a lavender field and the capsule question's painting has a sprig (a buyer may
-  think it is inside): A keep, B repaint both without lavender after mockups (Claude's pick);
+  buy scene is a lavender field and the clinical-trial question's painting has a sprig (a buyer may
+  think it is inside): A keep, B the bottle in the opening's meadow grass and the book without
+  its sprig (Claude's pick; both mocked on the real page, review page and
+  `reference/ink-pages/mockups/nature-calm-superb/lavender/`, takes `buy-meadow-a`,
+  `nature-calm-studiednl-colour-a`);
   the pine cone stays (Claude's view: nobody takes pine cones for calm); (3) as on Green Bee
   Propolis, does the trial question's answer start with a plain "No"; (4) the label's front
   ("Relieve stress, boost energy\*") stays off the page until his lawyer says. To go live on his

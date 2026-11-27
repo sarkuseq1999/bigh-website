@@ -533,7 +533,7 @@ These sit on top of `DESIGN.md`.
   plain sentences, the NAC review is "N-acetylcysteine and glutathione"; Why ends "They drew on
   that research to develop Nature Calm." (no longer the buy chapter's "life's demanding days");
   "How to take it" one phrase a line; the ingredients in label order. Mo's to decide: lavender
-  (the buy scene and the capsule question's sprig; Nature Calm has none). Before and after
+  (the buy scene and the clinical-trial question's sprig; Nature Calm has none; both options mocked on the real page, `reference/ink-pages/mockups/nature-calm-superb/lavender/`). Before and after
   `reference/ink-pages/mockups/nature-calm-superb/`.
 - **FDA footer sign: the redwood park sign, on every page (Mo, October 19, 2026).** The brown
   trail sign (October 13) and the taupe sign (October 18) looked drawn (pen outlines, wood grain)
