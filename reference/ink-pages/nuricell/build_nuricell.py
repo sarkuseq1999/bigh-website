@@ -81,17 +81,34 @@ def gilded(key, width, sat_from=0.3, pad=0.04):
 
 # The Why chapter's light since October 26, 2026: a lighthouse on the California coast. Mo first picked
 # A of three California lights (a Gold Rush miner's lantern; the paper lantern read as Asian), saw it
-# built beside the lighthouse sample, and switched to B the same day. Codex paintings, not GPT Image
-# 2.5 (prompts why-lighthouse-*.txt): the lit take (a2, a looser repaint of a1), then the unlit take
-# as an edit of it. The paper lantern's originals stay in originals/, the Gold Rush lantern's went
-# to codes/bigh-archive/nuricell-why-unused-2026-10-26/ (outside the public repo); neither ships.
-LIGHTHOUSE = {"lit": "why-lighthouse-a2", "unlit": "why-lighthouse-unlit-a2b"}
-# The lit take's light: warm (red over blue) and light (its darkest channel), so the warm grey ink
-# stays out. Its biggest patch is the lamp's light and its beam; its hull, widened by GLOW_PAD (the
-# light bleeds a little past the glass) and softened by GLOW_SOFT, is where the unlit take is used.
-WARM, LIGHT = 10, 190
-GLOW_PAD, GLOW_SOFT = 61, 14
-LUMA = np.array([0.299, 0.587, 0.114], np.float32)
+# built beside the lighthouse sample, and switched to B the same day. In colour since November 26,
+# 2026 (Mo's goal: the NuriCell page superb; the same pictures in California colour, as the other
+# four product pages went on November 17-18): Codex repainted the approved grey painting
+# (why-lighthouse-a2) with its composition kept (lighthouse-colour-a, prompts/lighthouse-colour.txt),
+# then put its lamp out as an edit of that repaint (lighthouse-unlit-colour-a). The grey takes stay
+# in originals/; the paper lantern's too. The Gold Rush lantern's went to
+# codes/bigh-archive/nuricell-why-unused-2026-10-26/ (outside the public repo). None of them ships.
+LIGHTHOUSE = {"lit": "lighthouse-colour-a", "unlit": "lighthouse-unlit-colour-a"}
+# Its own names (the image optimizer caches by name; the grey pair was lighthouse-*-v1).
+LIGHTHOUSE_V = "colour-v1"
+# The light is where the lit take is warmer than the unlit one over a wide area (red and green
+# over blue, blurred by WARM_BLUR, more than WARM): the edit also repainted the cliff's and the
+# sea's grain a little, but that is fine and evens out to nothing. The biggest such patch is the
+# lamp and its beam; its hull, widened by GLOW_PAD (the light bleeds a little past the glass) and
+# softened by GLOW_SOFT, is where the unlit take is used. The lamp's glass itself (the gold mask)
+# is where the two takes differ by more than LAMP.
+WARM, WARM_BLUR = 12, 10
+GLOW_PAD, GLOW_SOFT = 41, 14
+LAMP = 40
+
+
+def gentle(img, knee=200.0, white=250.0):
+    """A divided colour painting with its paper lifted to white while its pale washes stay: from
+    `white` up is white, paint at `knee` or darker unchanged, a straight ramp between (bd.levelled's
+    220/245 would bleach a pale sky or a beam of light to nothing)."""
+    arr = np.asarray(img).astype(np.float32)
+    out = np.where(arr <= knee, arr, knee + (arr - knee) * (255.0 - knee) / (white - knee))
+    return Image.fromarray(np.clip(np.rint(out), 0, 255).astype(np.uint8))
 
 
 def registered(moving, onto):
@@ -109,11 +126,12 @@ def registered(moving, onto):
     return moved
 
 
-def glow_mask(a):
-    """Where the lit take's light is (WARM, LIGHT): its biggest patch's hull, widened and softened."""
+def glow_mask(a, u):
+    """Where the lit take's light is: the biggest patch where it is warmer than the unlit take (WARM
+    over WARM_BLUR), as its hull, widened and softened."""
     h, w = a.shape[:2]
-    light = ((a[..., 0] - a[..., 2] > WARM) & (a.min(axis=2) > LIGHT)).astype(np.float32)
-    light = (cv2.GaussianBlur(light, (0, 0), 4) > 0.5).astype(np.uint8)
+    warmth = lambda x: x[..., 0] + x[..., 1] - 2 * x[..., 2]
+    light = (cv2.GaussianBlur(warmth(a) - warmth(u), (0, 0), WARM_BLUR) > WARM).astype(np.uint8)
     _, lab, st, _ = cv2.connectedComponentsWithStats(light, 8)
     glow = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
     hull = cv2.convexHull(np.column_stack(np.nonzero(lab == glow)[::-1]).astype(np.int32))
@@ -125,29 +143,32 @@ def glow_mask(a):
 
 def lantern():
     """The lighthouse lit and unlit, cut by one box. Only the unlit take's light is used (the lamp
-    room's glass and the sky where the beam was), and in the painting's own ink colour (its values
-    kept): everywhere else both pictures are the lit take's own strokes, so nothing but the light
-    changes as it comes on."""
+    room's glass and the sky where the beam was): everywhere else both pictures are the lit take's
+    own strokes, so nothing but the light changes as it comes on."""
     load = lambda name: bd.divided(Image.open(HERE / "originals" / f"{name}.png").convert("RGB"))
     lit, unlit = load(LIGHTHOUSE["lit"]), load(LIGHTHOUSE["unlit"])
     if unlit.size != lit.size:
         unlit = unlit.resize(lit.size, Image.LANCZOS)
     a = np.asarray(lit).astype(np.float32)
     u = registered(unlit, lit).astype(np.float32)
-    mask = glow_mask(a)
-    ink = (a.min(axis=2) < 120) & (mask[..., 0] < 0.01)
-    tint = (255 - a[ink].mean(axis=0)) / (255 - (a[ink] @ LUMA).mean())
-    glass = 255 - (255 - u @ LUMA)[..., None] * tint
-    plain = Image.fromarray(np.clip(np.rint(a * (1 - mask) + glass * mask), 0, 255).astype(np.uint8))
+    mask = glow_mask(a, u)
+    plain = Image.fromarray(np.clip(np.rint(a * (1 - mask) + u * mask), 0, 255).astype(np.uint8))
     # More air above and below than at the sides: the sea and the clouds already run to the
     # painting's sides, and the finial needs sky over it, clear of the feathered edge.
     (x0, _, x1, _), (_, y0, _, y1) = bd.ink_box(a.astype(np.uint8), pad=0.04), bd.ink_box(a.astype(np.uint8), pad=0.07)
     box = (x0, y0, x1, y1)
-    # The gold mask is the lamp's leaf alone: the light round it and the beam are light, not leaf.
-    lit_art = bd.art_of(bd.feathered(bd.levelled(lit.crop(box)), EDGE), f"lighthouse-lit-{V}", 1100)
-    ba.gold_mask(f"lighthouse-lit-{V}")
-    lit_art["gold"] = f"{URL}/lighthouse-lit-{V}-gold.webp"
-    unlit_art = bd.art_of(bd.feathered(bd.levelled(plain.crop(box)), EDGE), f"lighthouse-unlit-{V}", 1100)
+    lit_name, unlit_name = f"lighthouse-lit-{LIGHTHOUSE_V}", f"lighthouse-unlit-{LIGHTHOUSE_V}"
+    lit_art = bd.art_of(bd.feathered(gentle(lit.crop(box)), EDGE), lit_name, 1100)
+    # The gold mask is the lamp's glass alone: the light round it and the beam are light, not leaf.
+    lamp = cv2.GaussianBlur((np.abs(a - u).max(axis=2) > LAMP).astype(np.float32), (0, 0), 2)
+    leaf = Image.fromarray(np.rint(lamp * 255).astype(np.uint8), "L").crop(box)
+    leaf = leaf.resize((1000, round(leaf.height * 1000 / leaf.width)), Image.LANCZOS)
+    white = Image.new("L", leaf.size, 255)
+    path = OUT / f"{lit_name}-gold.webp"
+    Image.merge("RGBA", (white, white, white, leaf)).save(path, "WEBP", quality=80, method=6)
+    print(f"{path.relative_to(REPO)}  {leaf.width}x{leaf.height}  lamp {float((np.asarray(leaf) > 128).mean()):.1%}")
+    lit_art["gold"] = f"{URL}/{lit_name}-gold.webp"
+    unlit_art = bd.art_of(bd.feathered(gentle(plain.crop(box)), EDGE), unlit_name, 1100)
     return unlit_art, lit_art
 
 
@@ -229,10 +250,13 @@ def capsule_pair():
 # of his foot, kept clear of his hands. One wide plate for two columns (the words sit in its sky) and
 # a plate of its own for phones (the bridge larger, beside him). Positions are pixels on each canvas;
 # fades and the grass's window are fractions of it.
-BERKELEY = {"land": "liu-berkeley-west-ink-v2b", "grass": "liu-berkeley-grass-v1"}
+# In colour since November 26, 2026 (Mo's goal: the NuriCell page superb): Codex repainted the grey
+# landscape (liu-berkeley-west-ink-v2b) and the grey grass (liu-berkeley-grass-v1) in California
+# colour, compositions kept (prompts/west-colour.txt, grass-colour.txt). His portrait is untouched.
+BERKELEY = {"land": "west-colour-a", "grass": "grass-colour-a"}
 # Its own version (the image optimizer caches by URL): v3 since the bridge kept its cables and the
-# grass fades out at the right edge too.
-BERKELEY_V = "v3"
+# grass fades out at the right edge too; v4 in colour.
+BERKELEY_V = "v4"
 BERKELEY_PLATES = {
     "liu-berkeley": {
         "canvas": (2600, 1444),
@@ -247,9 +271,9 @@ BERKELEY_PLATES = {
         "grass": {"width": 1300, "x": 260, "y": 760, "window": (0.25, 0.94), "hands": (0.306, 0.534), "soft": 0.08},
     },
 }
-# The landscape's straw and the grass a little warmer than painted (the hills read grey otherwise);
-# the grass at 85% so it seats him without hiding his jacket.
-LAND_SAT, GRASS_SAT, GRASS_INK = 1.3, 1.15, 0.85
+# The colour takes as painted (the grey takes were warmed a little: their hills read grey
+# otherwise); the grass at 85% so it seats him without hiding his jacket.
+LAND_SAT, GRASS_SAT, GRASS_INK = 1.0, 1.0, 0.85
 
 
 def smooth_ramp(n, length, reverse=False):
@@ -345,17 +369,24 @@ def berkeley():
 # clearest ring round the whole log (its profile averaged over every direction), about 20 ring lines
 # in from the bark. It is followed round the log within RING_SEARCH of that circle and smoothed; the
 # painted line turns gold where it is dark, over a thin leaf of even width so the ring never breaks.
-RINGS = "daily-rings-b1"
-PITH = (650.0, 605.0)
-RING, RING_SEARCH = 142.0, 6.0
-GOLD_LEAF = np.array([196, 154, 58], np.float32)  # DESIGN.md gold-leaf
+# In colour since November 26, 2026 (Mo's goal: the NuriCell page superb): Codex repainted the round
+# (daily-rings-b1) as redwood is, red-brown bark, salmon heartwood, a green sword fern
+# (rings-colour-a, prompts/rings-colour.txt). Its pith and its ring were found again on the repaint
+# (the grey take's: PITH 650, 605 and RING 142 on its 1254px picture).
+RINGS = "rings-colour-a"
+RINGS_V = "colour-v1"
+PITH = (530.0, 498.0)
+RING, RING_SEARCH = 115.0, 5.0
+# DESIGN.md's gold-leaf (196, 154, 58) lifted a step: on the colour round's salmon heartwood the
+# token itself read olive, not gold.
+GOLD_LEAF = np.array([224, 178, 66], np.float32)
 
 
 def rings():
     from scipy.ndimage import gaussian_filter, gaussian_filter1d, map_coordinates
 
     img = Image.open(HERE / "originals" / f"{RINGS}.png").convert("RGB")
-    flat = np.asarray(bd.levelled(bd.divided(img))).astype(np.float32)
+    flat = np.asarray(gentle(bd.divided(img))).astype(np.float32)
     grey = gaussian_filter(flat.mean(axis=2), 1.2)
     cx, cy = PITH
     angles = np.radians(np.arange(0, 360, 0.5))
@@ -384,17 +415,82 @@ def rings():
 
     box = bd.ink_box(flat.astype(np.uint8), pad=0.04)
     painted = Image.fromarray(np.clip(np.rint(plate), 0, 255).astype(np.uint8)).crop(box)
-    art = bd.art_of(bd.feathered(painted, EDGE), f"rings-{V}", 1100)
+    art = bd.art_of(bd.feathered(painted, EDGE), f"rings-{RINGS_V}", 1100)
     # The leaf as the kit's light mask (as ba.gold_mask writes them): the redwood's warm brown would
     # pass gold_mask's hue test, so the mask is the ring itself.
     mask = Image.fromarray(np.rint(cover * 255).astype(np.uint8), "L").crop(box)
     mask = mask.resize((1000, round(mask.height * 1000 / mask.width)), Image.LANCZOS)
     white = Image.new("L", mask.size, 255)
-    path = OUT / f"rings-{V}-gold.webp"
+    path = OUT / f"rings-{RINGS_V}-gold.webp"
     Image.merge("RGBA", (white, white, white, mask)).save(path, "WEBP", quality=80, method=6)
     print(f"{path.relative_to(REPO)}  {mask.width}x{mask.height}")
-    art["gold"] = f"{URL}/rings-{V}-gold.webp"
+    art["gold"] = f"{URL}/rings-{RINGS_V}-gold.webp"
     return art
+
+
+# Chapter 7 since November 26, 2026 (Mo's goal: the NuriCell page superb): the real bottle stands in
+# a patch of the opening's bluff, dry summer grass and a few California poppies, where it stood on
+# one black brush stroke (the page's last heavy black ink; the other four products' bottles already
+# stand in painted scenes). A Codex watercolour with its middle left empty (buy-bluff-colour-a,
+# prompts/buy-bluff-colour.txt), cut from SCENE_TOP of its height. The bottle photo is 90% of the
+# picture's width (its glass is the middle 52% of the photo), its glass foot FOOT_IN of the way
+# down the band of grass (the rows where paint spans most of the width), so grass lies behind and
+# in front of it. The front band is the painting from FRONT_ABOVE of its height above the foot
+# down, fading in over FRONT_FADE, cut to the bottle's shape (as Advanced OPC's and Propolis's).
+SCENE_TAKE = "buy-bluff-colour-a"
+SCENE_TOP = 0.2
+BOTTLE = REPO / "public/images/products/nuricell.png"
+BOTTLE_WIDTH = 0.9
+FOOT_IN = 0.42
+FRONT_ABOVE, FRONT_FADE = 0.035, 0.03
+
+
+def scene():
+    img = gentle(bd.divided(Image.open(HERE / "originals" / f"{SCENE_TAKE}.png").convert("RGB")))
+    w, h = img.size
+    flat = img.crop((0, int(h * SCENE_TOP), w, h))
+    art = bd.art_of(bd.feathered(flat, EDGE), "buy-bluff-v1", 1100)
+    cw, ch = flat.size
+    rows = (np.asarray(flat).min(axis=2) < 235).sum(axis=1)
+    band = np.nonzero(rows > cw * 0.5)[0]
+    foot = (band.min() + FOOT_IN * (band.max() - band.min())) / ch
+    bottle = Image.open(BOTTLE).convert("RGBA")
+    alpha = np.asarray(bottle)[..., 3]
+    glass_gap = (bottle.height - 1 - np.nonzero(alpha.max(axis=1) > 20)[0].max()) / bottle.height
+    pic_h = BOTTLE_WIDTH * cw * bottle.height / bottle.width
+    pic_bottom = foot * ch + glass_gap * pic_h
+    art["bottle"] = {"width": BOTTLE_WIDTH, "bottom": round((ch - pic_bottom) / ch, 4)}
+    if ch - art["bottle"]["bottom"] * ch - pic_h < 0:
+        raise SystemExit("the bottle's cap would run over the scene's top: cut from higher")
+    art["front"] = scene_front(art, foot)
+    print("scene: grass rows", round(band.min() / ch, 3), "to", round(band.max() / ch, 3), "foot", round(foot, 3), art["bottle"])
+    return art
+
+
+def scene_front(art, foot):
+    """What of the scene is laid again in front of the bottle: the painting from a little above the
+    bottle's foot down (fading in), but only where the bottle photo is, so the grass crosses its foot
+    and nothing else is painted twice. White elsewhere, so it multiplies to nothing."""
+    scene_img = Image.open(OUT / "buy-bluff-v1.webp").convert("RGB")
+    w, h = scene_img.size
+    bottle = Image.open(BOTTLE).convert("RGBA")
+    bw = round(w * art["bottle"]["width"])
+    bh = round(bw * bottle.height / bottle.width)
+    alpha = np.zeros((h, w), np.float32)
+    left = round(w / 2 - bw / 2)
+    top = round(h - h * art["bottle"]["bottom"] - bh)
+    a = np.asarray(bottle.resize((bw, bh), Image.LANCZOS))[..., 3].astype(np.float32) / 255
+    y0, x0 = max(0, top), max(0, left)
+    alpha[y0 : top + bh, x0 : left + bw] = a[y0 - top : min(bh, h - top), x0 - left : min(bw, w - left)]
+    yy = np.arange(h, dtype=np.float32)[:, None] / h
+    rows = np.clip((yy - (foot - FRONT_ABOVE - FRONT_FADE)) / FRONT_FADE, 0, 1)
+    m = (alpha * rows)[..., None]
+    paint = np.asarray(scene_img).astype(np.float32)
+    front = Image.fromarray(np.clip(255 - (255 - paint) * m, 0, 255).astype(np.uint8))
+    path = OUT / "buy-bluff-front-v1.webp"
+    front.save(path, "WEBP", quality=88, method=6)
+    print(f"{path.relative_to(REPO)}  {w}x{h}  {path.stat().st_size // 1024} KB")
+    return f"{URL}/buy-bluff-front-v1.webp"
 
 
 def write_ts(art):
@@ -403,6 +499,10 @@ def write_ts(art):
         "// the script (or its TAKES) and run it again. NuriCell's ink paintings (October 9, 2026): GPT",
         "// Image 2.5 on rice paper, the paper divided out so each multiplies onto the page's own paper;",
         "// gold leaf as a light mask (`gold`). sum.centres: its three numbers, as fractions of its width.",
+        "// In California colour since November 26, 2026 (Codex repaints of the approved paintings): the",
+        "// lighthouse, Dr. Liu's view west, the redwood round; scene: the grass and poppies the real",
+        "// bottle stands in (scene.bottle: where it stands, as fractions of the painting; scene.front: the",
+        "// painting's foot where the bottle stands, laid again in front of it).",
         "",
     ]
     TS.parent.mkdir(parents=True, exist_ok=True)
@@ -430,5 +530,6 @@ if __name__ == "__main__":
             "sum": brushed_sum(),
             "rings": rings(),
             "stroke": finish(cropped("stroke", pad=0.08), "stroke", 1400),
+            "scene": scene(),
         }
     )

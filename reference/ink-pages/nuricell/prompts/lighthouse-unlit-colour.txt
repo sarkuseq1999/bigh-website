@@ -1,0 +1,5 @@
+THE TASK: Edit the FIRST attached picture (a watercolour of a white lighthouse on a California headland above a blue sea, its lamp lit, a soft cream-gold beam of light reaching out to the left). Make exactly one change and nothing else: the lighthouse is not lit.
+1. The lamp is out: the lantern room's glass is a dim, cool blue-grey wash, like window glass by day with no lamp burning, its window bars still there. Nothing yellow, gold or warm inside it.
+2. The beam is gone, and so is all the warm cream-gold light round the lantern room: the sky to the left of the lantern room and round it is the same bare warm paper, with the same faint pale blue wash low down, as the rest of the sky.
+
+Everything else stays exactly as it is, pixel for pixel where possible: the framing, the tower, its green cap and gallery rail, the little house and its red roof, the shrubs, the headland, the far headland, the clouds, the sea, the rocks, the paper. Do not move, resize, redraw, sharpen or tidy anything. Portrait, 1024 x 1536. No glow, no halo, no text, no frame.

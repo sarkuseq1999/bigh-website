@@ -37,7 +37,12 @@ COLOUR = {
 
 # Each product's questions, in the order of its `faq` (the keys name the files and the exports).
 PRODUCTS = {
-    "nuricell": ("nuricell", ["take", "month", "capsule", "studied", "doctor", "pregnancy"]),
+    # NuriCell's two new questions (November 26, 2026: where it is made, and the 45 days to decide)
+    # were painted in colour from the start (prompts/nuricell-made-colour.txt, -refund-colour.txt).
+    "nuricell": (
+        "nuricell",
+        ["take", "month", "capsule", "made", "studied", "doctor", "pregnancy", "refund"],
+    ),
     "advanced-opc": ("opc", ["what", "take", "month", "capsule", "studied", "doctor"]),
     "green-bee-propolis": (
         "propolis",

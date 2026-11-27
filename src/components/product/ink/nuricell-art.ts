@@ -2,17 +2,21 @@
 // the script (or its TAKES) and run it again. NuriCell's ink paintings (October 9, 2026): GPT
 // Image 2.5 on rice paper, the paper divided out so each multiplies onto the page's own paper;
 // gold leaf as a light mask (`gold`). sum.centres: its three numbers, as fractions of its width.
+// In California colour since November 26, 2026 (Codex repaints of the approved paintings): the
+// lighthouse, Dr. Liu's view west, the redwood round; scene: the grass and poppies the real
+// bottle stands in (scene.bottle: where it stands, as fractions of the painting; scene.front: the
+// painting's foot where the bottle stands, laid again in front of it).
 export const nuricellArt = {
   lanternUnlit: {
-    src: "/images/products/nuricell/ink/lighthouse-unlit-v1.webp",
-    width: 952,
-    height: 1231,
+    src: "/images/products/nuricell/ink/lighthouse-unlit-colour-v1.webp",
+    width: 1004,
+    height: 1228,
   },
   lanternLit: {
-    src: "/images/products/nuricell/ink/lighthouse-lit-v1.webp",
-    width: 952,
-    height: 1231,
-    gold: "/images/products/nuricell/ink/lighthouse-lit-v1-gold.webp",
+    src: "/images/products/nuricell/ink/lighthouse-lit-colour-v1.webp",
+    width: 1004,
+    height: 1228,
+    gold: "/images/products/nuricell/ink/lighthouse-lit-colour-v1-gold.webp",
   },
   capsule: {
     src: "/images/products/nuricell/ink/capsule-v1.webp",
@@ -36,12 +40,12 @@ export const nuricellArt = {
     height: 1476,
   },
   liuBerkeley: {
-    src: "/images/products/nuricell/ink/liu-berkeley-v3.webp",
+    src: "/images/products/nuricell/ink/liu-berkeley-v4.webp",
     width: 2600,
     height: 1444,
   },
   liuBerkeleyPhone: {
-    src: "/images/products/nuricell/ink/liu-berkeley-phone-v3.webp",
+    src: "/images/products/nuricell/ink/liu-berkeley-phone-v4.webp",
     width: 1500,
     height: 1600,
   },
@@ -59,14 +63,24 @@ export const nuricellArt = {
     centres: [0.1017, 0.4433, 0.8467],
   },
   rings: {
-    src: "/images/products/nuricell/ink/rings-v1.webp",
-    width: 1100,
-    height: 1038,
-    gold: "/images/products/nuricell/ink/rings-v1-gold.webp",
+    src: "/images/products/nuricell/ink/rings-colour-v1.webp",
+    width: 924,
+    height: 877,
+    gold: "/images/products/nuricell/ink/rings-colour-v1-gold.webp",
   },
   stroke: {
     src: "/images/products/nuricell/ink/stroke-v1.webp",
     width: 1400,
     height: 211,
+  },
+  scene: {
+    src: "/images/products/nuricell/ink/buy-bluff-v1.webp",
+    width: 1024,
+    height: 1229,
+    bottle: {
+      width: 0.9,
+      bottom: 0.1025,
+    },
+    front: "/images/products/nuricell/ink/buy-bluff-front-v1.webp",
   },
 } as const;

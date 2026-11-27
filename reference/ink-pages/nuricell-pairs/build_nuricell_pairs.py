@@ -20,6 +20,15 @@ un-multiplied from white (a colour over paper becomes that colour with an alpha)
 build_nuricell_gold.py does, so they sit on any paper and move without a blend group round them.
 Writes src/components/product/ink/nuricell-pairs.ts.
 
+In colour since November 26, 2026 (Mo's goal: the NuriCell page superb; the same pictures in
+California colour, as the other four product pages went on November 17-18). Codex repainted each
+grey scene with its composition kept (../nuricell/paint_colour.sh; the takes are in
+../nuricell/originals/: stove-colour-a, windmill-colour-a, rider-colour-a) and took the wheel away
+again as an edit of the colour windmill (windmill-nowheel-colour-a). In colour the straw grass, the
+firewood and the saddle leather are warm too, so the gold leaf is looked for only inside each
+scene's own boxes (GOLD), by a yellower hue than wood or leather has. The grey takes stay in
+originals/ here; they no longer ship.
+
 usage: python -X utf8 reference/ink-pages/nuricell-pairs/build_nuricell_pairs.py
 """
 
@@ -33,30 +42,47 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-SRC = HERE / "originals"
+SRC = HERE.parent / "nuricell" / "originals"
 OUT = REPO / "public/images/products/nuricell/ink"
 URL = "/images/products/nuricell/ink"
 TS = REPO / "src/components/product/ink/nuricell-pairs.ts"
-V = "v1"
+V = "v2"  # v1: the grey ink scenes
 WIDTH = 1200  # the originals are 1448 x 1086
+TAKES = {
+    "stove": "stove-colour-a",
+    "windmill": "windmill-colour-a",
+    "nowheel": "windmill-nowheel-colour-a",
+    "rider": "rider-colour-a",
+}
+# Where each scene's gold leaf is (left, top, right, bottom, in the original's pixels, before the
+# stove is flipped): the fire; the falling water and the water in the tank; the letter.
+GOLD = {
+    "stove": [(410, 455, 548, 660)],
+    "windmill": [(656, 492, 720, 712), (602, 686, 922, 734)],
+    "rider": [(582, 350, 664, 404)],
+}
 
 # The windmill, in the original's pixels. The wheel's hub and the reach of its blades. Round the
 # wheel, and over the tail, the still painting is the wheel-less one. The wheel leaves out what the
 # two paint a little differently and the wheel-less one keeps: the hub and the head it turns on, the
-# vane, the tail's rod, the pump rod over the hub and the tower's poles. Under the tail's rod and the
-# poles the blades are painted back in from round them; behind the pump rod are only spokes.
-HUB = (483.5, 240.5)
+# vane and the pump rod over the hub (only spokes behind it); the half of it over the tower and the
+# tail's rod is its clean half again (CLEAN_FROM).
+# Measured again on the colour take (the grey take's in git history: its hub was 483.5, 240.5).
+HUB = (482.0, 240.0)
 BLADES = 166
 STILL_HUB = 26  # the hub and the head beside it
-TAIL = (600, 190, 800, 320)  # the vane and the end of its rod (left, top, right, bottom)
-VANE = (633, 230, 300)  # its left edge, and its top and bottom there
-TAIL_ROD = ([(498, 240), (544, 250), (600, 258), (640, 270)], 7)  # its line, half its width
-PUMP_ROD = (490, 184, 508, 232)
-POLES = 0.45  # darker than this in the wheel-less painting: its poles
+TAIL = (600, 195, 800, 340)  # the vane and the end of its rod (left, top, right, bottom)
+VANE = (633, 232, 298)  # its left edge, and its top and bottom there
+PUMP_ROD = (488, 190, 508, 234)
+# The wheel's clean half, in degrees round the hub (0 = to the right, 90 = down): from a gap between
+# blades just over the tail's rod, up over the top, to the gap opposite. The other half lies over
+# the tower and the rod, which the two paintings paint a little differently, so it is the clean
+# half turned half way round (18 blades: a half turn lays blades on blades).
+CLEAN_FROM = -188.0
 # The falling water (left, top, right, bottom): from the pipe's mouth to the tank's back rim.
-STREAM = (660, 492, 732, 699)
+STREAM = (656, 496, 720, 708)
 # Where it lands: the light spreads across the tank's gold from there.
-FOOT = (706, 706)
+FOOT = (704, 712)
 
 
 def divided(name, flip=False):
@@ -71,12 +97,17 @@ def divided(name, flip=False):
     return np.clip(img / np.percentile(edge, 75, axis=0) * 255, 0, 255)
 
 
-def gold_alpha(img):
-    """Gold leaf: warm with real colour (chroma, not HSV saturation, which jumps on dark ink)."""
+def gold_alpha(img, boxes):
+    """Gold leaf: yellow with real colour (chroma, not HSV saturation, which jumps on dark paint),
+    inside `boxes` only (left, top, right, bottom): the colour scenes' grass, wood and leather are
+    warm too, but redder and elsewhere."""
     hsv = cv2.cvtColor(img.astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32)
     hue = hsv[..., 0] * 2
     chroma = img.max(axis=2) - img.min(axis=2)
-    soft = np.clip((chroma - 22) / 40, 0, 1) * ((hue > 15) & (hue < 62))
+    inside = np.zeros(img.shape[:2], np.float32)
+    for l, t, r, b in boxes:
+        inside[t:b, l:r] = 1
+    soft = np.clip((chroma - 40) / 40, 0, 1) * ((hue > 30) & (hue < 64)) * inside
     core = cv2.morphologyEx((soft > 0.5).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
     n, lab, stats, _ = cv2.connectedComponentsWithStats(core, 8)
     keep = np.zeros_like(core)
@@ -140,15 +171,17 @@ def gold_box(a, pad=6, rows=None):
     return box((max(0, xs.min() - pad), max(0, ys.min() - pad), min(w, xs.max() + pad), min(h, ys.max() + pad)), w, h)
 
 
-def painted(name, flip=False):
-    img = divided(name, flip)
-    a = gold_alpha(img)
-    k = WIDTH / img.shape[1]
+def painted(key, flip=False):
+    img = divided(TAKES[key], flip)
+    w = img.shape[1]
+    boxes = [(w - r, t, w - l, b) for l, t, r, b in GOLD[key]] if flip else GOLD[key]
+    a = gold_alpha(img, boxes)
+    k = WIDTH / w
     return img, a, k
 
 
 def stove():
-    img, a, k = painted("ranch-stove", flip=True)
+    img, a, k = painted("stove", flip=True)
     return {
         "still": save(sized(faded(img), k), "pair-stove"),
         "gold": save(sized(cutout(img, a), k), "pair-stove-gold"),
@@ -157,7 +190,7 @@ def stove():
 
 
 def rider():
-    img, a, k = painted("ranch-rider")
+    img, a, k = painted("rider")
     return {
         "still": save(sized(faded(img), k), "pair-rider"),
         "gold": save(sized(cutout(img, a), k), "pair-rider-gold"),
@@ -166,13 +199,13 @@ def rider():
 
 
 def windmill():
-    img, a, k = painted("ranch-windmill-v2")
+    img, a, k = painted("windmill")
     h, w = img.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w]
     r = np.hypot(xx - HUB[0], yy - HUB[1])
 
     # The same scene with the wheel taken away, laid exactly on the painting.
-    bare = divided("ranch-windmill-nowheel")
+    bare = divided(TAKES["nowheel"])
     grey = lambda im: cv2.cvtColor(im.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32) / 255
     outside = ((r > BLADES + 10) & ~((xx >= TAIL[0]) & (xx <= TAIL[2]) & (yy >= TAIL[1]) & (yy <= TAIL[3])))
     warp = np.eye(2, 3, dtype=np.float32)
@@ -187,22 +220,21 @@ def windmill():
     swap = cv2.GaussianBlur(((r < BLADES + 4) | tail).astype(np.float32), (0, 0), 3)[..., None]
 
     # The wheel: the painting divided by the wheel-less one inside its reach, but not the hub or the
-    # vane; under the rods and the poles, the blades painted back in from round them.
+    # vane; only its clean half is kept (CLEAN_FROM), and laid again, turned half way round, for the
+    # half over the tower and the tail's rod.
     vane = (xx >= VANE[0]) & (yy >= VANE[1]) & (yy <= VANE[2])
     ring = (r > STILL_HUB) & (r < BLADES) & ~vane
     fan = np.where(ring[..., None], np.clip(img * 255 / np.maximum(bare, 1), 0, 255), 255.0)
-    under = np.zeros((h, w), np.uint8)
-    cv2.polylines(under, [np.array(TAIL_ROD[0], np.int32)], False, 1, TAIL_ROD[1] * 2)
-    under = cv2.dilate((under.astype(bool) | (grey(bare) < POLES)).astype(np.uint8), np.ones((3, 3), np.uint8))
-    fan = cv2.inpaint(fan.astype(np.uint8), (under.astype(bool) & ring).astype(np.uint8), 5,
-                      cv2.INPAINT_TELEA).astype(np.float32)
-    fan[~ring] = 255
     fan[PUMP_ROD[1] : PUMP_ROD[3], PUMP_ROD[0] : PUMP_ROD[2]] = 255  # only spokes behind it
     edge = np.clip((BLADES - r) / 3, 0, 1)[..., None]  # soft rim, no hard circle
     fan = 255 - (255 - fan) * edge
     side = 2 * (BLADES + 4)
     x0, y0 = round(HUB[0] - side / 2), round(HUB[1] - side / 2)
     fan_sq = fan[y0 : y0 + side, x0 : x0 + side]
+    sy, sx = np.mgrid[0:side, 0:side]
+    turn = np.degrees(np.arctan2(sy - (side - 1) / 2, sx - (side - 1) / 2))
+    clean = np.mod(turn - CLEAN_FROM, 360) < 180
+    fan_sq = np.where(clean[..., None], fan_sq, fan_sq[::-1, ::-1])
 
     # The still painting: the wheel-less one round the wheel and the tail, the painting elsewhere; the
     # falling water painted over with what lies behind it (sky and hills); the tank's gold stays.
@@ -213,7 +245,7 @@ def windmill():
     stream = cv2.dilate(stream, np.ones((5, 5), np.uint8))
     still = cv2.inpaint(still.astype(np.uint8), stream, 7, cv2.INPAINT_TELEA).astype(np.float32)
 
-    hub = [round((HUB[0] - x0) / side, 4), round((HUB[1] - y0) / side, 4)]
+    hub = [0.5, 0.5]  # the square is cut round the hub, and its two halves are a half turn apart
     pool = gold_box(a, rows=(STREAM[3] - 8, h))
     return {
         "still": save(sized(faded(still), k), "pair-windmill"),

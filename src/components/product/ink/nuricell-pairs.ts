@@ -7,39 +7,39 @@
 // where it lands, in the glint's box.
 export const nuricellPairs = {
   lights: {
-    still: { src: "/images/products/nuricell/ink/pair-stove-v1.webp", width: 1200, height: 900 },
+    still: { src: "/images/products/nuricell/ink/pair-stove-v2.webp", width: 1200, height: 900 },
     gold: {
-      src: "/images/products/nuricell/ink/pair-stove-gold-v1.webp",
+      src: "/images/products/nuricell/ink/pair-stove-gold-v2.webp",
       width: 1200,
       height: 900,
     },
-    glint: [0.6064, 0.4475, 0.1098, 0.1648],
+    glint: [0.6174, 0.4576, 0.1015, 0.1547],
   },
   stores: {
-    still: { src: "/images/products/nuricell/ink/pair-windmill-v1.webp", width: 1200, height: 900 },
+    still: { src: "/images/products/nuricell/ink/pair-windmill-v2.webp", width: 1200, height: 900 },
     fan: {
-      src: "/images/products/nuricell/ink/pair-windmill-fan-v1.webp",
+      src: "/images/products/nuricell/ink/pair-windmill-fan-v2.webp",
       width: 282,
       height: 282,
-      box: [0.2169, 0.0645, 0.2348, 0.3131],
-      hub: [0.4985, 0.5015],
+      box: [0.2155, 0.0645, 0.2348, 0.3131],
+      hub: [0.5, 0.5],
     },
     gold: {
-      src: "/images/products/nuricell/ink/pair-windmill-gold-v1.webp",
+      src: "/images/products/nuricell/ink/pair-windmill-gold-v2.webp",
       width: 1200,
       height: 900,
     },
-    stream: [0.4558, 0.453, 0.0497, 0.1906],
-    glint: [0.4123, 0.6308, 0.2811, 0.0488],
-    foot: [0.2678, 0.3953],
+    stream: [0.453, 0.4567, 0.0442, 0.1952],
+    glint: [0.4116, 0.639, 0.2286, 0.0405],
+    foot: [0.3263, 0.4103],
   },
   joins: {
-    still: { src: "/images/products/nuricell/ink/pair-rider-v1.webp", width: 1200, height: 900 },
+    still: { src: "/images/products/nuricell/ink/pair-rider-v2.webp", width: 1200, height: 900 },
     gold: {
-      src: "/images/products/nuricell/ink/pair-rider-gold-v1.webp",
+      src: "/images/products/nuricell/ink/pair-rider-gold-v2.webp",
       width: 1200,
       height: 900,
     },
-    glint: [0.4047, 0.325, 0.0552, 0.0506],
+    glint: [0.4047, 0.326, 0.0539, 0.0497],
   },
 } as const;

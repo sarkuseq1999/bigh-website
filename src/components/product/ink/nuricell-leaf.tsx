@@ -9,7 +9,7 @@ import styles from "./nuricell-inside.module.css";
 // 26, 2026; mockups reference/ink-pages/mockups/nuricell-inside/). The figure's picture is the
 // painting without its leaf (capsule-ink); every flake is drawn on one canvas over it, from the
 // leaf sheet (build_nuricell_gold.py). As the painting comes into view the flakes lift out of the
-// powder, sway, and settle where they are painted; then each keeps turning slowly in the air,
+// opened capsule (no powder since November 26, 2026), sway, and settle where they are painted; then each keeps turning slowly in the air,
 // catching the light and showing its darker side, as real gold leaf does: no glow, no sparkle.
 // Drawn only while in view. Reduced motion, and no script: the leaf as painted (capsule-gold, a
 // see-through layer that blooms with the painting).

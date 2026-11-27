@@ -2,11 +2,11 @@
 // the script and run it again. The moving gold of NuriCell's What's inside chapter (October 26,
 // 2026). capsule.leaf: one sheet of every flake in three bands (as painted, lit, turned away),
 // `band` px apart. capsule.flakes, biggest first: [x, y, w, h] on the sheet (px), then [left, top,
-// width, height] in the painting (fractions). capsule.tips: the heaps' tips, left to right
-// (fractions).
+// width, height] in the painting (fractions). capsule.tips: where the leaf rises from, left to
+// right (fractions): the opened capsule's two mouths and the gap between them.
 export const nuricellGold = {
   capsule: {
-    ink: { src: "/images/products/nuricell/ink/capsule-ink-v1.webp", width: 1200, height: 1135 },
+    ink: { src: "/images/products/nuricell/ink/capsule-open-v1.webp", width: 1200, height: 1135 },
     gold: { src: "/images/products/nuricell/ink/capsule-gold-v1.webp", width: 1200, height: 1135 },
     leaf: {
       src: "/images/products/nuricell/ink/capsule-leaf-v1.webp",
@@ -15,10 +15,9 @@ export const nuricellGold = {
       band: 237,
     },
     tips: [
-      [0.335, 0.86],
-      [0.47, 0.865],
-      [0.625, 0.89],
-      [0.717, 0.91],
+      [0.415, 0.875],
+      [0.5, 0.885],
+      [0.585, 0.875],
     ],
     flakes: [
       [118, 0, 107, 109, 0.515, 0.17974, 0.08917, 0.09604],
