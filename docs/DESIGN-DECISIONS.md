@@ -524,7 +524,16 @@ These sit on top of `DESIGN.md`.
   N-acetylcysteine works" never breaks after its hyphen; the lake's "Illustration" at the
   painting's edge; "45 days to decide..." on the credit's left edge. Left as the site has them on
   every product page (the reviewer's other points): the questions' layout, journal abbreviations,
-  the caution under "More from BiGH", the highlights row, doses as figures. Before and after
+  the caution under "More from BiGH", the highlights row, doses as figures. (10) After a second
+  and a third independent look (7.5 each): the refund question's parcel has no plant (Nature Calm
+  contains none; Claude's first take had a lavender sprig); the lake picture starts and ends with
+  its paint (its blank sky and bare paper made a third of a screen of blank above it and left the
+  caption far below; never pull a caption up into a picture with a negative margin, it slid under
+  the painting); Dr. Liu's line is two plain facts; the research note says what the seven are in
+  plain sentences, the NAC review is "N-acetylcysteine and glutathione"; Why ends "They drew on
+  that research to develop Nature Calm." (no longer the buy chapter's "life's demanding days");
+  "How to take it" one phrase a line; the ingredients in label order. Mo's to decide: lavender
+  (the buy scene and the capsule question's sprig; Nature Calm has none). Before and after
   `reference/ink-pages/mockups/nature-calm-superb/`.
 - **FDA footer sign: the redwood park sign, on every page (Mo, October 19, 2026).** The brown
   trail sign (October 13) and the taupe sign (October 18) looked drawn (pen outlines, wood grain)
