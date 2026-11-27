@@ -480,7 +480,8 @@ These sit on top of `DESIGN.md`.
   `green-bee-propolis.ts`, `inside.tsx`, `daily.tsx`, `buy.tsx`, `propolis.module.css`;
   picture `build_propolis.py --only=resin` (Codex take `resin-colour-b`); before and after
   `reference/ink-pages/mockups/propolis-superb/`.
-  **Round two, the same day (built locally; Mo has not seen it yet).** Round one went live on
+  **Round two, the same day (live since November 27, 2026, on Mo's second "Push it live"; he
+  has not yet said what he thinks of it).** Round one went live on
   Mo's "Push it live". An independent reviewer then scored the live page 7.5 and listed small
   flaws; fixed: no rule under the opening's two facts (the "45 days" badge sat 5px under it) and
   a hairline between them, not a heavy bar; each index arrow right after its own label; "60¢ a

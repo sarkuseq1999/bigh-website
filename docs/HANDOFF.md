@@ -5,8 +5,10 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
-- **Green Bee Propolis, round two, November 26, 2026 (Claude Code; built and committed locally
-  on `studio`, NOT pushed: waiting for Mo's yes).** Round one is live (next entry). Mo's goal asks
+- **Green Bee Propolis, round two, built November 26, 2026 (Claude Code; LIVE since November 27,
+  when Mo said "Push it live": `main` `8a119338`, production `dpl_6szD6QW46EXzoYdR3cHs5Kdtr3DZ`,
+  the demo alias on it; the public checks are in [the public demo log](public-demo.md)).** Round
+  one went live the day before (the entry after NuriCell's). Mo's goal asks
   for "superb", and Claude's own 8.5 is not proof, so an independent reviewer (a subagent, given
   only the 27 live screens, `PRODUCT.md` and `DESIGN.md`) scored the live page: 7.5, with a list
   of defects. Fixed here, each a small flaw a visitor could read as a slip: the opening's two
@@ -31,7 +33,7 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   plain "No" (all five product pages); (3) one sourced study line to end "Why green propolis"
   (the 2021 trial, PubMed 33543484, checked: 133 healthy adults, artepillin C in the blood of
   almost all who took Brazilian green propolis; mocked; Claude's pick), the label's own health
-  line still waiting for his lawyer; (4) the push. Told to Mo, his to fix: the printed label
+  line still waiting for his lawyer. Told to Mo, his to fix: the printed label
   reads "Strengths Body Defenses"; the caution sits under "More from BiGH" on all five product
   pages. The reviewer's other points, not acted on: "one ingredient" over the card's "Other
   ingredients" (the label's term, as on NuriCell), captions at three insets, no "Illustration"

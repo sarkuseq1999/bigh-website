@@ -4,6 +4,20 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On November 27, 2026, Mo said "Push it live" for round two of Green Bee Propolis (a second
+reviewer's small flaws fixed: the opening's two facts, the index arrows, "60¢ a day" beside the
+price, the questions opening on the bee allergy; and the opening card's capsule yellow, his "Yes,
+yellow"). The demo points to production deployment
+`bigh-website-hvc6rdwif-sarkuseq1999s-projects.vercel.app` (`dpl_6szD6QW46EXzoYdR3cHs5Kdtr3DZ`)
+from `main` at `8a1193386b56c7925975482812b67d78600b4c0f` (it was on
+`dpl_5qxY36wydbTgaTUzL7SBKXNdJwRX`, NuriCell's color release, `main` `4fb4008f`, which this
+build contains). `origin/main` had not moved since the tested build, so the push was a
+fast-forward of the tested commit. On the plain demo address a fresh signed-out browser showed
+the new page on a desktop (1440 px) and a phone (390 px): the yellow capsule on the card,
+"$36 · 60¢ a day", the allergy question first, no page errors. Public checks, sequentially
+against the demo: `qa_propolis_ink` **365/365**, `qa_home_ink` **291/291** and `qa_nav`
+**326/326**.
+
 On November 26, 2026, Mo said "Push it live" for Green Bee Propolis's launch pass (the label
 card and the soft-color dish in "What's inside", the daily chapter's direction, cost and storage,
 "Seven studies, in plain words.", the 45 days under the last Add to cart, a copy edit). The demo
