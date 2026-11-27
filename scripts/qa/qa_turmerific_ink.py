@@ -16,7 +16,11 @@ Sections (all, or --only=a,b):
               Bee Propolis keeps its own opening
   chapters    overview, why, inside, research, daily, buy (no people); each its own painting;
               "Inside every capsule, one ingredient."; 1,000 mg; the painted sum; all six studies; the
-              questions, with no liver answer yet (Mo's research); the paintings in colour
+              questions, with no liver answer yet (Mo's research); the paintings in colour. The
+              launch pass (November 26, 2026): the label card, the research heading's number
+              agreeing with the studies, the daily lead in ink, the 45 days under the last Add to
+              cart, seven questions each with its own painting, the chapter lines on the heading's
+              left edge (no leftover indent)
   soak        the gold waits, then soaks in layer by layer from the slice, the gold area growing;
               ends whole with its glint; reduced motion and no script: whole from the first paint
   multiply    every painting multiplies onto the paper with no box
@@ -174,14 +178,39 @@ EXPECT = [
     "Inside every capsule, one ingredient.",
     "Longvida® curcumin",
     "Amount per serving of 2 capsules, as printed on the Turmerific label.",
-    "Other ingredients: rice flour, vegetable oil powder",
-    "These studies are about Longvida®, the curcumin in Turmerific, not the finished product.",
+    "Five of these studies gave people Longvida®, the curcumin extract in Turmerific",
     "One bottle, one month.",
     "Take 1 to 2 capsules a day, or as your healthcare professional advises.",
     "Developed under the direction and guidance of Dr.",
     "Is the 1,000 mg all curcumin?",
     "These statements have not been evaluated by the Food and Drug Administration.",
+    # The launch pass (November 26, 2026).
+    "Also on the label",
+    "Rice flour, vegetable oil powder, sunflower lecithin",
+    "Vegetarian: vegetable cellulose",
+    "Non-GMO Project Verified",
+    "Six studies, in plain words.",
+    "400 mg of the Longvida curcumin preparation a day, or a placebo",
+    "12 weeks of 2,000 mg of Longvida a day",
+    "A second trial in older adults",
+    "45 days to decide. Not right for you? Send it back for a refund.",
+    "Each capsule holds 500 mg of Longvida® curcumin extract.",
+    "Where is Turmerific made?",
+    "In California, by a GMP-certified manufacturer.",
+    "No. The studies we share gave people Longvida®",
+    "What if Turmerific isn’t right for me?",
+    "You have 45 days to decide.",
 ]
+# Gone since the launch pass: the grey notes the label card replaced, the heading for many
+# ingredients, the line that called every study a Longvida study, the 2020 trial as a follow-up.
+GONE_NOW = [
+    "Other ingredients: rice flour",
+    "This line describes the ingredient in general.",
+    "The research on the ingredients",
+    "These studies are about Longvida®",
+    "A 12-week follow-up",
+]
+NUMBER_WORDS = {"Five": 5, "Six": 6, "Seven": 7, "Eight": 8}
 
 
 def chapters(browser):
@@ -222,7 +251,33 @@ def chapters(browser):
     check("chapters: the Why root, the notebook and the glass in colour", not colour, "missing " + ", ".join(colour))
     qs = page.evaluate("""() => [...document.querySelectorAll('#questions img')].map((i) => decodeURIComponent(i.currentSrc || i.src).split('/').pop().split('&')[0])""")
     old_q = [q for q in qs if not q.endswith("-v2.webp")]
-    check("chapters: the question paintings in colour", len(set(qs)) == 5 and not old_q, ", ".join(sorted(set(qs))))
+    check("chapters: the question paintings in colour", len(set(qs)) == 7 and not old_q, ", ".join(sorted(set(qs))))
+    # The launch pass (November 26, 2026).
+    asked = page.locator("#questions ol > li > h3 button").count()
+    check("launch: seven questions, each with its own painting", asked == 7 and len(set(qs)) == asked, f"{asked} questions, {len(set(qs))} paintings")
+    new_q = [n for n in ["q-made-v2.webp", "q-refund-v2.webp"] if n not in qs]
+    check("launch: the made-in and 45-days questions painted", not new_q, "missing " + ", ".join(new_q))
+    card = page.evaluate("""() => { const c = document.querySelector('[data-chapter="inside"] [data-label-card]');
+             return c ? [...c.querySelectorAll('dt')].map((d) => d.textContent.trim()) : null; }""")
+    check("launch: the label card, three lines", card == ["Other ingredients", "Capsule", "Seal"], str(card))
+    heading = page.locator("#chapter-research-title").inner_text().strip()
+    first = heading.split()[0] if heading else ""
+    check("launch: the research heading's number is the studies' count", NUMBER_WORDS.get(first) == page.locator("[data-study]").count(),
+          f"{heading!r} vs {page.locator('[data-study]').count()} studies")
+    promise = page.evaluate("""() => document.querySelector('[data-chapter="buy"] [data-buy-promise]')?.textContent.trim() ?? null""")
+    check("launch: the 45 days under the last Add to cart", promise == "45 days to decide. Not right for you? Send it back for a refund.", str(promise))
+    lead = page.evaluate("""() => { const p = document.querySelector('[data-chapter="daily"] p[class*="chapterLead"]');
+             return p ? p.textContent.replace(/\\s+/g, ' ').trim() : null; }""")
+    check("launch: the daily lead in ink", lead == "Take 1 to 2 capsules a day, or as your healthcare professional advises.", str(lead))
+    # The why lines start on the heading's left edge (the 22px indent was a leftover).
+    edges = page.evaluate("""() => { const h = document.querySelector('#chapter-why-title');
+             const ps = [...document.querySelectorAll('[data-chapter="why"] p[class*="text"]')];
+             const inner = (e) => e.getBoundingClientRect().left + parseFloat(getComputedStyle(e).paddingLeft);
+             return { h: h.getBoundingClientRect().left, ps: ps.map(inner) }; }""")
+    off = [round(x - edges["h"], 1) for x in edges["ps"]]
+    check("launch: the why lines on the heading's edge", edges["ps"] and all(abs(o) <= 1 for o in off), f"offsets {off}")
+    stale = [g for g in GONE_NOW if g in text]
+    check("launch: the replaced lines are gone", not stale, "; ".join(stale))
     # No small label over a chapter's heading (Mo, November 16, 2026; NuriCell's since October 26):
     # each chapter starts with its heading; the buy chapter's line is the product's tagline.
     labels = page.evaluate("""() => [...document.querySelectorAll('[data-chapter]:not([data-chapter="overview"]):not([data-chapter="buy"]) [data-words] > p[class*="label"]')].map((p) => p.textContent.trim())""")

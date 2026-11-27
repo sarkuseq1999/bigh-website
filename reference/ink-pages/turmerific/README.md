@@ -22,7 +22,16 @@ and Buy A" (October 16).
 No People chapter (the product has no person in its data; the credit line stays under Add to cart).
 The card in the opening shows the two capsules from the daily painting. No big number in Why: the
 data file has none, and none is invented. The liver question stays out of the questions until Mo has
-done her research.
+done his research.
+
+## Ready for launch (Mo's goal, November 26, 2026)
+
+The page's words and layout after a visitor's look at every screen; the paintings above are
+unchanged. The label card, the research heading, the daily lead, the 45 days under the last Add to
+cart, two new questions with new paintings (`../questions/paint_turmerific_new.sh`), the chapter
+lines on their heading's edge and a fact-checked copy edit: `docs/DESIGN-DECISIONS.md` ("Turmerific,
+ready for launch") and `../mockups/turmerific-superb/README.md`. New strings m745-m749
+(`translations_superb.py`, draft translations; the questions stay English like the rest of them).
 
 ## The opening: the turmeric field (Mo picked A, November 16, 2026)
 

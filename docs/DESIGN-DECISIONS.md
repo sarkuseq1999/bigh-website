@@ -290,6 +290,39 @@ These sit on top of `DESIGN.md`.
   (`painted-opening.tsx`, shared); picture `reference/ink-pages/turmerific/build_turmerific_opening.py`
   (Codex painting `opening-field-ah`); mockups `reference/ink-pages/mockups/turmerific-opening/`.
   Live November 16, 2026 (`main` `1ebc6d2`).
+- **Turmerific, ready for launch (Mo's goal, November 26, 2026: its "aesthetic, content,
+  marketing, UI, design ... superb"; Add to cart comes later).** Claude's choices after a look at
+  every screen like a visitor (1440 and 390 px); **Mo has not seen them yet**, so they are a
+  proposal until he says so. The opening, the soaking root, the spoon, the notebook, the glass,
+  the sum, the buy scene and the five earlier question paintings are unchanged. Changed: (1)
+  "What's inside" shows the label's other lines as one card, "Also on the label" (other
+  ingredients; "Capsule: Vegetarian: vegetable cellulose"; "Seal: Non-GMO Project Verified", the
+  front's seal), in place of three grey notes, and ends on "Ingredient research does not
+  establish the effects of the finished product."; the side panel's small badges are not legible
+  on the approved bottle photo, so none of them is claimed; (2) the research heading is "Six
+  studies, in plain words." (one ingredient; a no-break space so it breaks after the comma), as on
+  Green Bee Propolis; (3) "How to take it" says the label's direction as its lead in ink under the
+  painted sum (no cost line: the sum is the chapter's one figure); (4) the 45 days and the refund
+  again under the last Add to cart; (5) two new questions, worded as NuriCell's, each with a new
+  Codex painting in the set's hand: "Where is Turmerific made?" (three eucalyptus on a hill going
+  gold, poppies and lupine, no buildings) and "What if Turmerific isn't right for me?" (a kraft
+  parcel tied with twine, one cut turmeric flower beside it); the trial question's answer starts
+  with a plain "No."; "How do I take Turmerific?" adds what one capsule holds (500 mg), since the
+  direction is said twice above it; (6) Turmerific's chapter lines start on their heading's left
+  edge: the 22px indent was left from a thin side line that went with the "Title face" (October
+  26), and read as a slip (Advanced OPC and Nature Calm still have it); (7) a copy editor's pass
+  (a subagent), its facts checked against the PubMed abstracts: the line over the studies no
+  longer calls all six Longvida studies (Nelson 2017 reviews curcumin in general); the 2015 note
+  (shared with the homepage's research list and the Science page) and the 2018 note give their
+  doses (400 mg and 2,000 mg a day); the 2020 study is "A second trial in older adults" (its
+  authors call it a partial replication, not a follow-up), its blood sugar "higher than the
+  placebo group's". Still Mo's to decide: the trial answer's "No." (the same question is on all
+  five pages); the liver-safety answer (after his research, as on October 2); what the product is
+  for (the label's "Promotes Healthy Inflammatory Response\*" lines wait for his lawyer).
+  `turmerific.ts`, `research-data.ts`, `product-ink.module.css` (scoped to Turmerific),
+  `questions-art.ts`; paintings `reference/ink-pages/questions/paint_turmerific_new.sh` (takes
+  `turmerific-made-colour-a`, `turmerific-refund-colour-a`); before and after
+  `reference/ink-pages/mockups/turmerific-superb/`.
 - **Nature Calm opening: the high meadow (Mo picked A, November 16, 2026).** The last product on
   the shared opening to leave bare paper. Of three calm California places mocked on the real page
   (A Tuolumne Meadows in Yosemite's high country, B Tomales Bay still as a mirror at dawn, which

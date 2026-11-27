@@ -1,0 +1,465 @@
+<title>Turmerific Launch Review</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
+/>
+<style>
+  /* Layout: one reading column for a phone; each change is a short note, then one picture frame
+     with a Before / After switch (same frame, so the eye sees only what changed). Same shape as
+     the Propolis review, tinted with the turmeric field's ochre. */
+  :root {
+    --bg: #f7f5ef;
+    --panel: #ffffff;
+    --fg: #1f1b14;
+    --muted: #5f584b;
+    --line: #ddd6c6;
+    --accent: #a0560c;
+    --accent-fg: #ffffff;
+    --good: #2f6b3a;
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17140f;
+      --panel: #211d16;
+      --fg: #f1ece2;
+      --muted: #b3aa98;
+      --line: #3a3326;
+      --accent: #f0a24a;
+      --accent-fg: #17140f;
+      --good: #8fd09a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17140f;
+    --panel: #211d16;
+    --fg: #f1ece2;
+    --muted: #b3aa98;
+    --line: #3a3326;
+    --accent: #f0a24a;
+    --accent-fg: #17140f;
+    --good: #8fd09a;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 56px;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    gap: 36px;
+  }
+  h1,
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  h2 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  p {
+    margin: 0;
+  }
+  .lede {
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .scores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .score {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .score b {
+    display: block;
+    font-family: var(--display);
+    font-size: 34px;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .score span {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .score.after b {
+    color: var(--good);
+  }
+  section {
+    display: grid;
+    gap: 12px;
+  }
+  .tag {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  ul.plain {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+  }
+  .frame {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .switch {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .switch .where {
+    color: var(--muted);
+    margin-right: auto;
+  }
+  .switch button {
+    font: inherit;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .switch button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .switch button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .pair {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 620px) {
+    .pair.phones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .shot {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .shot img {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--panel);
+  }
+  .shot figcaption {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .choice {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    display: grid;
+    gap: 10px;
+  }
+  .choice ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .choice li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .choice li b {
+    font-family: var(--display);
+  }
+  .pick {
+    color: var(--good);
+    font-weight: 600;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 15px;
+  }
+</style>
+
+<main>
+  <header>
+    <p class="tag">Turmerific · November 26, 2026</p>
+    <h1>The Turmerific page, before and after</h1>
+    <p class="lede">
+      I looked at every screen like a first-time visitor, on a computer and a phone. Six things
+      were weak or wrong. I fixed them. Nothing is live yet.
+    </p>
+  </header>
+
+  <div class="scores">
+    <div class="score">
+      <b>7.5</b>
+      <span>Before, out of 10</span>
+    </div>
+    <div class="score after">
+      <b>8.5</b>
+      <span>Now, out of 10</span>
+    </div>
+  </div>
+
+  <section>
+    <p class="tag">Fix 1 · What's inside</p>
+    <h2>Three loose grey notes became one tidy label card</h2>
+    <ul class="plain">
+      <li>Before: the one ingredient, then three small grey lines that read like leftovers.</li>
+      <li>Now: one card, “Also on the label”: the other ingredients, the vegetarian capsule, and the Non-GMO Project seal from the bottle's front.</li>
+      <li>Same card as NuriCell and Green Bee Propolis, so the product pages match.</li>
+    </ul>
+    <div class="pair phones">
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Phone</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/inside-390-before.jpg" alt="What's inside on a phone, before: three grey notes under the ingredient" hidden />
+        <img data-kind="after" src="img/inside-390-after.jpg" alt="What's inside on a phone, after: one label card" />
+      </div>
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Computer</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/inside-1440-before.jpg" alt="What's inside on a computer, before" hidden />
+        <img data-kind="after" src="img/inside-1440-after.jpg" alt="What's inside on a computer, after" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 2 · The research</p>
+    <h2>A wrong heading, and four facts made exact</h2>
+    <ul class="plain">
+      <li>Heading. Before: “The research on the ingredients”. Turmerific has one ingredient. Now: “Six studies, in plain words.”</li>
+      <li>The line over the studies said all six are about Longvida. One is a general curcumin review. It now says five and one.</li>
+      <li>Two studies didn't say how much people took. Now they do: 400 mg and 2,000 mg a day. I checked both on PubMed.</li>
+      <li>The 2020 study was called a “follow-up”. It was a new, second trial. Renamed.</li>
+    </ul>
+    <div class="pair phones">
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Phone</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/research-390-before.jpg" alt="The research heading on a phone, before: The research on the ingredients" hidden />
+        <img data-kind="after" src="img/research-390-after.jpg" alt="The research heading on a phone, after: Six studies, in plain words." />
+      </div>
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Computer</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/research-1440-before.jpg" alt="The research chapter on a computer, before" hidden />
+        <img data-kind="after" src="img/research-1440-after.jpg" alt="The research chapter on a computer, after" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 3 · How to take it</p>
+    <h2>The direction now reads like part of the chapter</h2>
+    <ul class="plain">
+      <li>Before: a small grey line, pushed in from the left, under the painted 2 × 30 = 60. It looked like a leftover.</li>
+      <li>Now: the label's direction in large ink type, lined up with the heading.</li>
+    </ul>
+    <div class="pair phones">
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Phone</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/daily-390-before.jpg" alt="How to take it on a phone, before: a small indented grey line" hidden />
+        <img data-kind="after" src="img/daily-390-after.jpg" alt="How to take it on a phone, after: the direction in ink, lined up" />
+      </div>
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Computer</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/daily-1440-before.jpg" alt="How to take it on a computer, before" hidden />
+        <img data-kind="after" src="img/daily-1440-after.jpg" alt="How to take it on a computer, after" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 4 · The last Add to cart</p>
+    <h2>The 45-day promise, right where people decide</h2>
+    <ul class="plain">
+      <li>Before: the promise was only at the top of the page.</li>
+      <li>Now: “45 days to decide. Not right for you? Send it back for a refund.” sits under the last button too.</li>
+    </ul>
+    <div class="pair phones">
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Phone</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/buy-390-before.jpg" alt="The last Add to cart on a phone, before: no promise under the button" hidden />
+        <img data-kind="after" src="img/buy-390-after.jpg" alt="The last Add to cart on a phone, after: the 45-day promise under the button" />
+      </div>
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Computer</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/buy-1440-before.jpg" alt="The buy chapter on a computer, before" hidden />
+        <img data-kind="after" src="img/buy-1440-after.jpg" alt="The buy chapter on a computer, after" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 5 · Questions</p>
+    <h2>Two questions buyers ask, each with its own painting</h2>
+    <ul class="plain">
+      <li>New: “Where is Turmerific made?” In California, by a GMP-certified maker. The painting: eucalyptus on a California hill, poppies and lupine.</li>
+      <li>New: “What if Turmerific isn't right for me?” The 45 days and the refund. The painting: a parcel ready to send back, with a turmeric flower.</li>
+      <li>Same words as NuriCell's new questions. Painted by Codex, in the same hand as the other five.</li>
+      <li>“How do I take it?” repeated the page a third time. It now adds what one capsule holds: 500 mg.</li>
+      <li>“Has Turmerific itself been tested?” now starts with a plain “No.”</li>
+    </ul>
+    <div class="pair phones">
+      <figure class="shot">
+        <img src="img/q-made-390.jpg" alt="The new question Where is Turmerific made, opened on a phone, with its painting of eucalyptus and poppies" />
+        <figcaption>Where is it made? (phone)</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/q-refund-390.jpg" alt="The new question What if Turmerific isn't right for me, opened on a phone, with its painting of a parcel and a turmeric flower" />
+        <figcaption>What if it isn't right? (phone)</figcaption>
+      </figure>
+    </div>
+    <figure class="shot">
+      <img src="img/q-made-1440.jpg" alt="The questions on a computer with Where is Turmerific made picked" />
+      <figcaption>On a computer: seven questions, the picked one's painting on the right</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <p class="tag">Fix 6 · A small slip</p>
+    <h2>The text lines now start where their heading starts</h2>
+    <ul class="plain">
+      <li>Before: the lines under “A golden compound.” sat 22 px to the right of the heading. It was left over from an old side line that was removed in October.</li>
+      <li>Now: they line up. NuriCell already looks this way.</li>
+    </ul>
+    <div class="frame" data-flip>
+      <div class="switch">
+        <span class="where">Computer</span>
+        <button type="button" data-show="before" aria-pressed="false">Before</button>
+        <button type="button" data-show="after" aria-pressed="true">After</button>
+      </div>
+      <img data-kind="before" src="img/why-1440-before.jpg" alt="The Why chapter on a computer, before: indented lines" hidden />
+      <img data-kind="after" src="img/why-1440-after.jpg" alt="The Why chapter on a computer, after: lines lined up with the heading" />
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Left alone</p>
+    <h2>What I did not touch</h2>
+    <p>
+      The turmeric field on the first screen, the gold soaking out of the root, the spoon, the
+      notebook, the glass, and the bottle in the turmeric plant. They were already good. The
+      weakest picture now is the plain glass of water (7.5); I left it, since you approved it
+      on November 18.
+    </p>
+  </section>
+
+  <section>
+    <p class="tag">Your calls</p>
+    <h2>Three small choices, then the big one</h2>
+
+    <div class="choice">
+      <p><b>1. The plain “No.”</b> I made the trial answer start with “No.” on this page. The Propolis page asked you the same. Keep it? (yes or no)</p>
+      <p class="note">If yes, the other three product pages should match.</p>
+    </div>
+
+    <div class="choice">
+      <p><b>2. The liver question.</b> Still left out, as you chose on October 2, until you have done your research. Nothing to do now.</p>
+    </div>
+
+    <div class="choice">
+      <p><b>3. Say what it is for?</b> The page never says it in plain words. The bottle does: “Promotes Healthy Inflammatory Response*” and three more lines.</p>
+      <ol>
+        <li><b>A.</b><span>Leave it out until your lawyer has looked. <span class="pick">My pick.</span></span></li>
+        <li><b>B.</b><span>Add the label's lines now, with their asterisk and the FDA note.</span></li>
+      </ol>
+    </div>
+
+    <div class="choice">
+      <p><b>4. Go live?</b> Everything is built and checked on my copy of the site. Say yes and I merge, check again and push it live. (yes or no)</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Each frame flips between its Before and After picture in place.
+  for (const frame of document.querySelectorAll("[data-flip]")) {
+    const buttons = frame.querySelectorAll("button[data-show]");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const show = button.dataset.show;
+        for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+        for (const img of frame.querySelectorAll("img[data-kind]")) img.hidden = img.dataset.kind !== show;
+      });
+    }
+  }
+</script>
