@@ -33,10 +33,11 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   up in `docs/DESIGN-DECISIONS.md` (Propolis, round three), are shared with the other product
   pages or are Mo's taste.
 
-- **Turmerific, ready for launch, November 26, 2026 (Claude Code; on branch
-  `turmerific-superb`, built in a scratch worktree because the NuriCell, Advanced OPC and Nature
-  Calm sessions were working in this folder at the same time; NOT merged into `studio`, NOT
-  pushed: waiting for Mo's yes).** Mo's goal: the page ready to go live, its "aesthetic,
+- **Turmerific, ready for launch, November 26-27, 2026 (Claude Code; pushed to `main`
+  `046c02ff` on Mo's "Yes, go live" of November 27; the deployment, the demo alias and the public
+  checks are in [the public demo log](public-demo.md)).** Built on branch `turmerific-superb` in
+  a scratch worktree, because the NuriCell, Advanced OPC and Nature Calm sessions were working in
+  this folder at the same time. Mo's goal: the page ready to go live, its "aesthetic,
   content, marketing, UI, design ... superb" (Add to cart comes later). Claude photographed every
   screen like a visitor (1440 and 390 px; `reference/ink-pages/mockups/turmerific-superb/`) and
   scored the live page: opening 9, Why 8.5, inside 6.5, research 7, daily 7, buy 8.5, questions
@@ -56,16 +57,15 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   plain glass of water, 7.5, is now the weakest picture; left as approved). Review page:
   https://claude.ai/artifact/SGWgPqfPamtC7z9W1UL97r
   (`reference/ink-pages/mockups/turmerific-superb/review/`).
-  The branch is rebased on the live `main` (`4fb4008f`: Green Bee Propolis's launch pass and
-  NuriCell's color pass), so it is a fast-forward of `main` with only Turmerific's work; the
-  regenerated `questions-art.ts` and catalogs match the scripts (no duplicate keys); the four
-  suites, lint and type-check were run again on that rebased build, all green.
-  **Waiting on Mo:** the trial answer's plain "No." (same question on the other pages); what
-  the product is for (label claims, his lawyer); the liver answer stays out (his research); the
-  push. To go live on his yes: `git fetch`; if `main` has not moved, `git push origin
-turmerific-superb:main` (else rebase again, rebuild, re-run the four suites first); then move
-  the demo alias, run the public checks, write `docs/public-demo.md`, and merge `origin/main`
-  into `studio`.
+  On release day `main` moved twice while the branch was being re-tested (Green Bee Propolis
+  round two `8a119338`, then Advanced OPC Formula `614cbb14`), so it was rebased each time (only
+  this file conflicted; the catalogs and `questions-art.ts` merged cleanly, no duplicate keys),
+  rebuilt, and the four suites run again, all green. On the OPC base the opening card says "1 to
+  2 a day", the label's range, with OPC's new `serving.perDay` line (m1407), so it matches the
+  daily lead; `qa_turmerific_ink` checks it (278). Pushed as a fast-forward, fetched right
+  before. Mo said "Yes, go live" without answering the open questions, so they stay as built:
+  the trial answer's plain "No." (same question on the other pages); what the product is for
+  (label claims, his lawyer); the liver answer stays out (his research).
 
 - **Advanced OPC Formula, ready for launch, November 26-27, 2026 (Claude Code; pushed to `main`
   on Mo's "Yes, push it" of November 27; the deployment, the demo alias and the public checks are

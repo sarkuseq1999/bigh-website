@@ -4,6 +4,21 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On November 27, 2026, Mo said "Yes, go live" for Turmerific's launch pass (the label card in
+"What's inside", "Six studies, in plain words.", the daily lead in ink, the 45 days under the last
+Add to cart, two painted questions, PubMed-checked study notes, and on release day the opening
+card's "1 to 2 a day"). `main` moved twice while the branch was re-tested (Propolis round two
+`8a119338`, then Advanced OPC `614cbb14`), so it was rebased each time, rebuilt, and checked again
+on the built site (`qa_turmerific_ink` 278/278, `qa_home_ink` 291/291, `qa_nav` 326/326,
+`qa_science_ink` 943/943). Pushed as a fast-forward: `main` at
+`046c02ff19082880a7ba10e768fe2e47ca9786a4`. The demo was pointed to production deployment
+`bigh-website-ln8irsils-sarkuseq1999s-projects.vercel.app` (`dpl_EtHKthfYiAsQhHnj9vGGssBjLwgc`;
+it was on `dpl_2sLFxjP42Liz27CyuQW8Snn5Xy8U`, Advanced OPC, which this build contains). On the
+plain demo address a fresh signed-out browser showed the new page at 1440 and 390 px (status 200,
+the label card, "Six studies,", "1 to 2 a day", the two new questions, the 45 days). Public
+checks, sequentially against the demo: `qa_turmerific_ink` **278/278**, `qa_home_ink`
+**291/291**, `qa_nav` **326/326** and `qa_science_ink` **943/943**.
+
 On November 27, 2026, Mo said "Yes, push it" for Advanced OPC Formula's launch pass ("What's
 inside" back to the site's type with the label's lines as rows, the daily chapter's direction,
 "$1.08 a day, at $65 a bottle." and storage line, "Five studies, in plain words.", the 45 days
