@@ -382,6 +382,12 @@
   margin-top: 22px;
 }
 
+/* Beside the big figure the cost's line is narrow on a small phone: its two lines even, so
+   "bottle." never stands alone (360px). */
+.propolis[data-look="ink"] [data-chapter="daily"] dd {
+  text-wrap: balance;
+}
+
 /* What's inside: the label's other lines as one card on the words' left edge (NuriCell centres
    its card under a plate; here it sits under the one ingredient's row). */
 .propolis[data-look="ink"] [data-chapter="inside"] [data-label-card] {

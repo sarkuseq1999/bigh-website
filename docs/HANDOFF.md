@@ -29,7 +29,10 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   `qa_turmerific_ink` 269/269, `qa_nature_calm_ink` 273/273 (the other product pages because
   `inside.tsx`, `daily.tsx` and `buy.tsx` are shared; every chapter of their English pages is
   also the same markup as the live site's, compared by script); lint, type-check and prettier
-  clean; built page looked at (1440, 1024, 768 and 390 px). **`qa_opc_ink` is out of date, and
+  clean; built page looked at (1920, 1440, 1024, 768, 390 and 360 px; the new parts also in
+  Korean, Japanese, Chinese and Vietnamese on a phone). A last small fix after that look (the
+  cost's line balanced, so "bottle." never stands alone at 360px): rebuilt, `qa_propolis_ink`
+  361/361, `qa_home_ink` 291/291 and `qa_nav` 326/326 again. **`qa_opc_ink` is out of date, and
   not from this work:** Advanced OPC's "What's inside" was redesigned on November 19 (`7e952f9e`)
   and its checker (last touched November 18) still looks for the old painting and heading: it
   fails two `chapters` checks, crashes in `multiply` and fails four `languages` checks; its
