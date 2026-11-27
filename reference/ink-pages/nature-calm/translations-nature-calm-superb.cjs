@@ -4,18 +4,29 @@
 // translated; the page's questions, study notes and ingredient lines are English in every language,
 // so the two new questions stay English beside them). DRAFT translation, not native-reviewed: the
 // site's understated voice, no new claims. Keys from m1400 up, clear of the other product pages'
-// passes being built the same day (they take the next free keys from m1290). Run from the repo root:
+// passes being built the same day (they take the next free keys from m1290). Round two (the same
+// day) reworded two lines; their earlier English keys are taken out first (`retired`), so no
+// catalog keeps a line the page no longer shows. Run from the repo root:
 //   node reference/ink-pages/nature-calm/translations-nature-calm-superb.cjs
 // Row order: [en, cns (Simplified Chinese), kr, vn, jp]
 const fs = require("node:fs");
 const entries = [
   [
-    "Eight nutrients at the heart of the formula",
-    "配方核心的八种营养素",
-    "포뮬러의 중심이 되는 여덟 가지 영양소",
-    "Tám dưỡng chất cốt lõi của công thức",
-    "処方の中心となる8つの栄養素",
+    "Eight ingredients at the heart of the formula",
+    "配方核心的八种成分",
+    "포뮬러의 중심이 되는 여덟 가지 성분",
+    "Tám thành phần cốt lõi của công thức",
+    "処方の中心となる8つの成分",
   ],
+  [
+    "Vitamins A, C and E, six B vitamins (B1, B3, B5, B6, B12 and folate) and calcium.",
+    "维生素 A、C 和 E，六种 B 族维生素（B1、B3、B5、B6、B12 和叶酸），以及钙。",
+    "비타민 A, C, E와 비타민 B군 여섯 가지(B1, B3, B5, B6, B12, 엽산), 그리고 칼슘.",
+    "Vitamin A, C và E, sáu loại vitamin nhóm B (B1, B3, B5, B6, B12 và folate) cùng canxi.",
+    "ビタミンA・C・E、6種のビタミンB群（B1、B3、B5、B6、B12、葉酸）、そしてカルシウム。",
+  ],
+  ["Show their amounts", "查看含量", "함량 보기", "Xem hàm lượng", "含有量を見る"],
+  ["Hide their amounts", "收起含量", "함량 숨기기", "Ẩn hàm lượng", "含有量を閉じる"],
   [
     "With nine vitamins and calcium",
     "另含九种维生素和钙",
@@ -39,7 +50,7 @@ const entries = [
     "ストレスと成分に関する7つの研究。",
   ],
   [
-    "Take 3 capsules once a day, with or after a meal, or as your healthcare professional advises.",
+    "Take 3 capsules once a day, with or after a meal, or as your\u00a0healthcare professional advises.",
     "每日一次，每次 3 粒，随餐或餐后服用，或遵医嘱。",
     "하루 한 번 3캡슐을 식사와 함께 또는 식후에 드시거나, 전문 의료인의 안내에 따라 드세요.",
     "Uống 3 viên mỗi ngày một lần, trong hoặc sau bữa ăn, hoặc theo hướng dẫn của chuyên gia y tế.",
@@ -53,10 +64,20 @@ const entries = [
     "各成分の説明は一般的な内容です。成分に関する研究は、最終製品の効果を示すものではありません。",
   ],
 ];
+const retired = [
+  "Eight nutrients at the heart of the formula",
+  "Take 3 capsules once a day, with or after a meal, or as your healthcare professional advises.",
+];
 const path = "src/i18n/copy-keys.json";
 const keys = JSON.parse(fs.readFileSync(path, "utf8"));
 const locales = ["en", "cns", "kr", "vn", "jp"];
 const catalogs = locales.map((l) => JSON.parse(fs.readFileSync("messages/" + l + ".json", "utf8")));
+for (const text of retired) {
+  const key = keys[text];
+  if (!key) continue;
+  delete keys[text];
+  catalogs.forEach((catalog) => delete catalog.Copy[key]);
+}
 const used = new Set(Object.values(keys));
 let next = 1400;
 const added = [];

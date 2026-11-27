@@ -42,7 +42,7 @@ const ownStudies: ProductStudy[] = [
   {
     year: "2014",
     kind: "Review",
-    title: "How N-acetylcysteine works",
+    title: "How N-\u2060acetylcysteine works",
     journal: "Pharmacol Ther",
     note: "N-acetylcysteine’s main role is to help cells make glutathione. The review concludes it helps most where glutathione runs low, not as a strong antioxidant on its own.",
     url: `${P}24080471/`,
@@ -255,14 +255,18 @@ const natureCalm: ProductPage = {
     "Other ingredients: rice flour, silicon dioxide, magnesium stearate and cellulose. Capsule: vegetable cellulose.",
   // The ink page in two groups (November 26, 2026, the launch pass): eighteen rows of one size read
   // as a wall. The label itself sets them apart: the vitamins and calcium carry a % Daily Value, the
-  // eight nutrients the formula is built on have none ("Daily value not established").
+  // eight ingredients the formula is built on have none ("Daily value not established"); vanillin
+  // is a flavor compound, so "ingredients", not "nutrients".
   ingredientGroups: [
     {
-      title: "Eight nutrients at the heart of the formula",
+      title: "Eight ingredients at the heart of the formula",
       keys: ["coq10", "nac", "theanine", "tyrosine", "carnosine", "ps", "resveratrol", "vanillin"],
     },
     {
       title: "With nine vitamins and calcium",
+      // Named in one line; the ten rows open under it (an independent look found the chapter
+      // still too long with them always shown).
+      summary: "Vitamins A, C and E, six B vitamins (B1, B3, B5, B6, B12 and folate) and calcium.",
       keys: [
         "vitamin-c",
         "vitamin-e",
@@ -301,6 +305,9 @@ const natureCalm: ProductPage = {
     {
       name: "Dr. Jiankang Liu",
       title: "Chief Scientific Advisor, BiGH",
+      // The one thing to know, in ink (November 26, 2026: his two lines read as generic). The facts
+      // and their care as the Science page states them (science-content.ts).
+      lead: "Elected to the European Academy of Sciences and Arts in 2025; his university counts more than 280 scientific papers.",
       photo: {
         src: "/images/jiankang-liu.jpg",
         width: 512,
@@ -331,22 +338,13 @@ const natureCalm: ProductPage = {
     // Where it is made: Mo confirmed on September 25, 2026 that BiGH's products are made in
     // California by a GMP-certified maker (about-content.ts says it the same way). First since
     // November 26, 2026: the first question is open as the page loads, and "How do I take Nature
-    // Calm?" said again what the page had just said three times.
+    // Calm?" said again what the page had just said three times. That question and "How long does
+    // one bottle last?" are gone: How to take it, the opening card and the buy rows answer them.
     {
       question: "Where is Nature Calm made?",
       answer:
         "In California, by a GMP-certified manufacturer. GMP means Good Manufacturing Practice: the rules for making supplements with care.",
       art: questionsArt.natureCalm.made,
-    },
-    {
-      question: "How do I take Nature Calm?",
-      answer: "Take 3 capsules once a day, with or after a meal.",
-      art: questionsArt.natureCalm.take,
-    },
-    {
-      question: "How long does one bottle last?",
-      answer: "Each bottle holds 90 vegetarian capsules: a 30-day supply at 3 capsules a day.",
-      art: questionsArt.natureCalm.month,
     },
     {
       question: "What is the capsule made of?",
@@ -414,7 +412,7 @@ const natureCalm: ProductPage = {
         ...natureCalmArt.moon,
         alt: "A glass of water and three capsules, the moon’s phases above them with the full moon in gold leaf, painted in watercolor",
       },
-      lead: "Take 3 capsules once a day, with or after a meal, or as your healthcare professional advises.",
+      lead: "Take 3 capsules once a day, with or after a meal, or as your\u00a0healthcare professional advises.",
       costLine: "A day, at {price} a bottle.",
     },
     buy: {

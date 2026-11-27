@@ -35,6 +35,54 @@
   margin-top: 12px;
 }
 
+/* A group with a summary: one line naming its ingredients, then its rows behind "Show their
+   amounts" (the research list's "Show all seven studies" pill). */
+.groups p.summary {
+  margin: 10px 0 0;
+  max-width: 32em;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.groups details.more {
+  margin-top: 18px;
+}
+
+.groups details.more > summary.show {
+  display: inline-flex;
+  width: fit-content;
+  cursor: pointer;
+  list-style: none;
+}
+
+.groups details.more > summary.show::-webkit-details-marker {
+  display: none;
+}
+
+.groups details.more > summary.show .whenOpen,
+.groups details.more[open] > summary.show .whenClosed {
+  display: none;
+}
+
+.groups details.more[open] > summary.show .whenOpen {
+  display: inline;
+}
+
+.groups details.more[open] > table {
+  margin-top: 18px;
+}
+
+/* Both groups' names start on one edge: every group's amount column is at least as wide as a full
+   row's "100 mg" (the template's amount size, clamp(40px, 3.6vw, 56px), about 2.34 of its em wide,
+   plus its gap; measured 109px at 390, 124px at 1024, 161px at 1440), the full rows' too. */
+.groups .group table tbody {
+  grid-template-columns:
+    minmax(calc(2.36 * clamp(40px, 3.6vw, 56px) + clamp(16px, 3vw, 40px)), max-content)
+    minmax(0, 1fr);
+}
+
 .groups table.compact tbody td:first-child {
   padding: 12px clamp(16px, 2vw, 24px) 12px 0;
   font-size: clamp(28px, 2.3vw, 34px);

@@ -32,7 +32,8 @@ Sections (all, or --only=a,b):
               what the amounts are per under the heading, the label card; the lines on their
               heading's edge; the lake's line on the water only (v2); the research heading's number
               is the studies'; what a day costs; the 45 days under the last Add to cart; seven
-              questions with their paintings, opening on where it is made
+              questions with their paintings, opening on where it is made; the vitamins behind
+              Show their amounts, both groups' names on one edge
 Pictures: scripts/qa/out/nature-calm-ink/.
 
 usage: python -X utf8 scripts/qa/qa_nature_calm_ink.py [base-url] [--only=shell,name,...]
@@ -83,7 +84,8 @@ EXPECT = [
     "Phosphatidylserine",
     "Pantothenic acid (vitamin B5)",
     "Amounts per serving of 3 capsules, as printed on the Nature Calm label.",
-    "Eight nutrients at the heart of the formula",
+    "Eight ingredients at the heart of the formula",
+    "Vitamins A, C and E, six B vitamins (B1, B3, B5, B6, B12 and folate) and calcium.",
     "With nine vitamins and calcium",
     "Also on the label",
     "Rice flour, silicon dioxide, magnesium stearate and cellulose",
@@ -99,6 +101,7 @@ EXPECT = [
     "The trial used 200 mg a day; Nature Calm has 100 mg per serving.",
     "Dr. Jiankang Liu",
     "Chief Scientific Advisor, BiGH",
+    "Elected to the European Academy of Sciences and Arts in 2025; his university counts more than 280 scientific papers.",
     "Dr. Iris Wang",
     "Co-developer of Nature Calm",
     "Dr. Wang developed Nature Calm with Dr. Liu.",
@@ -109,7 +112,6 @@ EXPECT = [
     "A day, at $80 a bottle.",
     "45 days to decide. Not right for you? Send it back for a refund.",
     "Developed by Dr. Jiankang Liu and Dr. Iris Wang.",
-    "How do I take Nature Calm?",
     "Has Nature Calm itself been tested in a clinical trial?",
     "Can I take it with medicines or other supplements?",
     "Where is Nature Calm made?",
@@ -253,6 +255,7 @@ def chapters(browser):
                answers.push(b.closest('li').querySelector('[role=region]').innerText); }
              return (document.body.innerText + ' ' + answers.join(' ')).replace(/\\s+/g, ' '); }"""
     )
+    text = text.replace("\u2060", "")
     missing = [e for e in EXPECT if e not in text]
     check("chapters: the page's words", not missing, "; ".join(missing))
     # The paintings in colour (Mo, November 17, 2026: the same pictures in color, page by page): the
@@ -263,8 +266,9 @@ def chapters(browser):
     check("chapters: the Big Dipper and the moon in colour", not colour, "missing " + ", ".join(colour))
     qs = page.evaluate("""() => [...document.querySelectorAll('#questions img')].map((i) => decodeURIComponent(i.currentSrc || i.src).split('/').pop().split('&')[0])""")
     old_q = [q for q in qs if not q.endswith("-v2.webp")]
-    # Seven since November 26, 2026 (where it is made; what if it isn't right).
-    check("chapters: the question paintings in colour", len(set(qs)) == 7 and not old_q, ", ".join(sorted(set(qs))))
+    # Five since November 26, 2026: where it is made and what if it isn't right came in; how to take
+    # it and how long a bottle lasts went (the page had just said both).
+    check("chapters: the question paintings in colour", len(set(qs)) == 5 and not old_q, ", ".join(sorted(set(qs))))
     # No small label over a chapter's heading (Mo, November 16, 2026; NuriCell's since October 26):
     # each chapter starts with its heading; the buy chapter's line is the product's tagline.
     labels = page.evaluate("""() => [...document.querySelectorAll('[data-chapter]:not([data-chapter="overview"]):not([data-chapter="buy"]) [data-words] > p[class*="label"]')].map((p) => p.textContent.trim())""")
@@ -599,6 +603,7 @@ GROUPS = """() => {
     servingAfterHeading: !!serving && serving.previousElementSibling === null
       && h2.compareDocumentPosition(serving) & Node.DOCUMENT_POSITION_FOLLOWING ? serving.textContent.trim() : null,
     compactRows: last ? [...last.querySelectorAll('tbody tr')].map(box) : [],
+    nameLefts: groups.map((g) => Math.round(g.querySelector('tbody th').getBoundingClientRect().left)),
     fullRows: groups.length ? [...groups[0].querySelectorAll('tbody tr')].slice(0, 2).map(box) : [],
     card: card ? [...card.querySelectorAll('dt')].map((d) => d.textContent.trim() + ': ' + d.nextElementSibling.textContent.trim()) : null,
     cardAfterGroups: !!card && !!last && (last.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING) > 0,
@@ -626,6 +631,18 @@ def launch(browser):
         tag = f"launch {w}x{h}"
         bring(page, '[data-chapter="inside"]', 100)
         page.wait_for_timeout(300)
+        more = page.evaluate("""() => { const d = document.querySelector('[data-ingredient-group="compact"] details');
+                                        const p = document.querySelector('[data-ingredient-group="compact"] h3 + p');
+                                        return d ? { open: d.open, summary: d.querySelector('summary').innerText.trim(),
+                                                     line: p ? p.textContent.trim() : null,
+                                                     rowsShown: [...d.querySelectorAll('tbody tr')].filter((r) => r.offsetParent).length } : null; }""")
+        check(f"{tag}: the vitamins named in one line, their rows behind Show their amounts (closed)",
+              more is not None and not more["open"] and more["rowsShown"] == 0 and more["summary"] == "Show their amounts"
+              and more["line"] == "Vitamins A, C and E, six B vitamins (B1, B3, B5, B6, B12 and folate) and calcium.", str(more))
+        page.locator('[data-ingredient-group="compact"] summary').click()
+        page.wait_for_timeout(300)
+        opened_label = page.locator('[data-ingredient-group="compact"] summary').inner_text().strip()
+        check(f"{tag}: a press shows them (Hide their amounts)", opened_label == "Hide their amounts", opened_label)
         g = page.evaluate(GROUPS)
         check(f"{tag}: the ingredients in two groups, eight then ten",
               g["kinds"] == ["full", "compact"] and g["counts"] == [8, 10], f"{g['kinds']} {g['counts']}")
@@ -638,6 +655,7 @@ def launch(browser):
         # short lines).
         single = len(rows) == 10 and all(rows[i + 1]["t"] >= rows[i]["b"] - 1 for i in range(9))
         check(f"{tag}: the vitamins and calcium one to a line", single, str([round(r["t"]) for r in rows[:4]]))
+        check(f"{tag}: both groups' names start on one edge", len(set(g["nameLefts"])) == 1, str(g["nameLefts"]))
         full = g["fullRows"]
         compact_h = (rows[-1]["b"] - rows[0]["t"]) / 10 if rows else 0
         full_h = full[1]["t"] - full[0]["t"] if len(full) == 2 else 0
@@ -666,7 +684,7 @@ def launch(browser):
         cost = page.evaluate("""() => { const d = document.querySelector('[data-chapter="daily"] [data-day-cost]');
                                          return d ? d.innerText.replace(/\\s+/g, ' ').trim() : null; }""")
         check(f"{tag}: what a day costs ($80 over 30 days)", cost == "$2.67 A day, at $80 a bottle.", str(cost))
-        lead = page.locator('[data-chapter="daily"] h2 + p').inner_text().strip()
+        lead = page.locator('[data-chapter="daily"] h2 + p').inner_text().strip().replace("\u00a0", " ")
         check(f"{tag}: the label's direction leads How to take it",
               lead == "Take 3 capsules once a day, with or after a meal, or as your healthcare professional advises.", lead)
         page.locator('[data-chapter="daily"]').screenshot(path=str(OUT / f"launch-daily-{w}.png"))
@@ -674,7 +692,7 @@ def launch(browser):
         check(f"{tag}: the 45 days under the last Add to cart", promise.count() == 1
               and promise.inner_text().strip() == "45 days to decide. Not right for you? Send it back for a refund.")
         questions = page.locator("#questions ol > li").count()
-        check(f"{tag}: seven questions", questions == 7, str(questions))
+        check(f"{tag}: five questions", questions == 5, str(questions))
         # The button's own text is the question, then its round "+" or "×".
         first = page.locator("#questions ol > li h3 button").first.inner_text().strip().splitlines()[0].strip()
         check(f"{tag}: the questions open on where it is made", first == "Where is Nature Calm made?", first)

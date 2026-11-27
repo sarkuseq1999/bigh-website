@@ -37,7 +37,7 @@ export const natureCalmArt = {
     gold: "/images/products/nature-calm/ink/moon-colour-v1-gold.webp",
   },
   capsules: {
-    src: "/images/products/nature-calm/ink/capsules-v1.webp",
+    src: "/images/products/nature-calm/ink/capsules-v2.webp",
     width: 320,
     height: 143,
   },

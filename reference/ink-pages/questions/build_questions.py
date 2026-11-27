@@ -53,7 +53,7 @@ PRODUCTS = {
     # parcel tied with twine, a lavender sprig under it).
     "nature-calm": (
         "nature-calm",
-        ["made", "take", "month", "capsule", "studied", "doctor", "refund"],
+        ["made", "capsule", "studied", "doctor", "refund"],
     ),
     "turmerific": ("turmerific", ["take", "month", "part", "studied", "doctor"]),
 }

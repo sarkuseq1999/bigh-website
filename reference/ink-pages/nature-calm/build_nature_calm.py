@@ -186,12 +186,13 @@ TAHOE_V = "v1"
 # of even width that runs on past the water's end, down the bare paper to the sheet's foot, so on
 # the page it read as a yellow pole stood in the lake. A reflection lies on the water only, and
 # narrows toward the far shore: the line now tapers from a sliver at the horizon to its full width,
-# thins out through the shallows and is gone where the water ends. The ruffled twin is unchanged.
+# thins out through the shallows and is gone where the water ends. It widens all the way down (a
+# first try reached its full width halfway and still read as a straight rod at the page's size).
 TAHOE_STILL_V = "v2"
-# Rows of the divided still take (1536 tall): the horizon (the line's first gold), the row by which
-# the line has its full width, and the shallows over which it thins away (the water is gone by
-# about 1330). The line stands in columns 470-560.
-LINE_TOP, LINE_FULL, LINE_FADE, LINE_END = 463, 1000, 1150, 1300
+# Rows of the divided still take (1536 tall): the horizon (the line's first gold), the row it would
+# reach its full width (its width measured just above), and the shallows over which it thins away
+# (the water is gone by about 1330). The line stands in columns 470-560.
+LINE_TOP, LINE_FULL, LINE_FADE, LINE_END = 463, 1200, 1150, 1300
 LINE_COLS = (470, 560)
 # With the line gone from the paper below the water, the sheet's last rows are bare paper and the
 # caption stood far under the painting: both layers are cut at this row (the ruffled water's last
@@ -221,7 +222,7 @@ def reflection(still):
         if row.size:
             centre[y] = row.mean()
     centre = cv2.GaussianBlur(centre.reshape(-1, 1), (1, 0), 12).ravel()
-    widths = [np.ptp(xs[ys == y]) / 2 for y in range(LINE_FULL - 80, LINE_FULL) if (ys == y).any()]
+    widths = [np.ptp(xs[ys == y]) / 2 for y in range(1120, 1200) if (ys == y).any()]
     full = float(np.mean(widths))
     yy, xx = np.mgrid[0:h, 0:w]
     near = band & (np.abs(xx - centre[:, None]) < full + 14)
@@ -232,7 +233,7 @@ def reflection(still):
     rng = np.random.default_rng(7)
     ragged = cv2.GaussianBlur(rng.normal(0, 1.6, (h, 1)).astype(np.float32), (1, 0), 3).ravel()
     t = np.clip((np.arange(h) - LINE_TOP) / (LINE_FULL - LINE_TOP), 0, 1)
-    half = 2.5 + (full - 2.5) * t**0.8 + ragged
+    half = 1.5 + (full - 1.5) * t**1.15 + ragged * (0.4 + 0.6 * t)
     core = (np.abs(xx - centre[:, None]) <= half[:, None]).astype(np.float32)
     core = cv2.GaussianBlur(core, (0, 0), 0.8) * (gone_mask > 0)
     fade = np.clip((np.arange(h) - LINE_FADE) / (LINE_END - LINE_FADE), 0, 1).astype(np.float32)
@@ -314,33 +315,42 @@ def supply(moon_img):
     h, w, _ = a.shape
     ink = (cv2.GaussianBlur(a.min(axis=2).astype(np.float32), (0, 0), 2) < 228).astype(np.uint8)
     n, lab, st, _ = cv2.connectedComponentsWithStats(ink, 8)
-    boxes = []
+    boxes, ids = [], []
     for i in range(1, n):
         x, y, bw, bh, area = (int(v) for v in st[i])
         if y > h * 0.6 and x + bw / 2 > w * 0.5 and bh < h * 0.1 and bw < w * 0.2 and area > 400:
             boxes.append((x, y, x + bw, y + bh))
+            ids.append(i)
     if not boxes:
         raise SystemExit("supply: no capsules found under the glass")
     x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
     x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
     print(f"supply: {len(boxes)} capsule marks in ({x0}, {y0})-({x1}, {y1})")
     m = 18
-    crop = Image.fromarray(a).crop((max(0, x0 - m), max(0, y0 - m), min(w, x1 + m), min(h, y1 + m)))
-    # Faded to white away from its own ink, so no glass shadow comes with it.
+    box = (max(0, x0 - m), max(0, y0 - m), min(w, x1 + m), min(h, y1 + m))
+    crop = Image.fromarray(a).crop(box)
+    # Faded to white away from the capsules' own ink, so no glass or its shadow comes with it
+    # (November 26, 2026: v1 kept all the ink in the box, and a dark corner of the glass's foot
+    # showed at the card's left like a broken capsule).
     c = np.asarray(crop).astype(np.float32)
-    mark = (c.mean(axis=2) < 235).astype(np.uint8) * 255
+    own = np.isin(lab[box[1] : box[3], box[0] : box[2]], ids)
+    mark = (own & (c.mean(axis=2) < 235)).astype(np.uint8) * 255
     keep = cv2.GaussianBlur(cv2.dilate(mark, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 5) / 255
     c = c * keep[..., None] + 255 * (1 - keep[..., None])
     img = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8))
     img = img.resize((320, round(img.height * 320 / img.width)), Image.LANCZOS)
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"capsules-{V}.webp"
+    path = OUT / f"capsules-{CAPSULES_V}.webp"
     grey = np.asarray(img.convert("L")).astype(np.float32)
     rgba = np.zeros((*grey.shape, 4), np.uint8)
     rgba[..., 3] = np.clip(255 - grey, 0, 255).astype(np.uint8)
     Image.fromarray(rgba, "RGBA").save(path, "WEBP", quality=90, method=6)
     print(f"{path.relative_to(REPO)}  {img.width}x{img.height}")
-    return {"src": f"{URL}/capsules-{V}.webp", "width": img.width, "height": img.height}
+    return {"src": f"{URL}/capsules-{CAPSULES_V}.webp", "width": img.width, "height": img.height}
+
+
+# v2 (November 26, 2026): only the capsules' own ink, no corner of the glass.
+CAPSULES_V = "v2"
 
 
 # The Buy scene: the lavender take's ground line, from its bottom, as a share of its height (the

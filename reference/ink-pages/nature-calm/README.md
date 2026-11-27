@@ -118,7 +118,8 @@ on past the water's end, down the bare paper to the sheet's foot: on the page it
 pole stood in the lake. `reflection()` in `build_nature_calm.py` keeps the take and changes only
 the line: the water under it is first filled in from the water round it with the whole line gone
 (`cv2.inpaint`), then the line's core is laid back from the take, a sliver at the horizon (row
-463) widening to its full width by row 1000, with a ragged edge like the leaf's own; it thins out
+463) widening all the way down (a first try was full width by row 1000 and still read as a rod),
+with a ragged edge like the leaf's own; it thins out
 through the shallows (rows 1150 to 1300) and is gone where the water ends. Inpainting only the
 line's outer part pulled gold from the core back into it (the first try barely tapered), and the
 paint's warm tinge round it is taken too, or a pale ghost of the line stayed on the paper. Ships as
@@ -127,6 +128,9 @@ were bare paper and the caption stood far under the painting, so both layers are
 (`LAKE_ROWS`; the ruffled water's last faint ripples go into the feathered edge) and the ruffled
 lake ships as `tahoe-ruffled-v2`, still registered as before. Before and after:
 `../mockups/nature-calm-superb/`.
+
+The opening card's three capsules (`capsules-v2`) are cut with only their own ink: v1 kept a
+dark corner of the glass's foot, which showed at the card's left like a broken capsule.
 
 The same pass's new strings: `translations-nature-calm-superb.cjs` (m1400-m1406, draft
 translations; the page's questions, study notes and ingredient lines stay English in every

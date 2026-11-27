@@ -166,7 +166,9 @@ function IngredientRows({
 /**
  * The ingredients in groups (Nature Calm, November 26, 2026): what the amounts are per, once, right
  * under the chapter's heading, then each group under its own small heading, one table each (named
- * by its heading). A compact group's rows are smaller, so the group before it leads.
+ * by its heading). A compact group's rows are smaller, so the group before it leads; with a summary
+ * the group names its ingredients in one line and its rows open under "Show their amounts" (a
+ * <details>: no script needed, and closed it keeps the chapter about two screens on a computer).
  */
 function IngredientGroups({ product }: { product: InkProduct }) {
   const copy = useCopy();
@@ -177,6 +179,18 @@ function IngredientGroups({ product }: { product: InkProduct }) {
       {(product.ingredientGroups ?? []).map((group, index) => {
         const id = `${titleId("inside")}-group-${index + 1}`;
         const items = group.keys.flatMap((key) => byKey.get(key) ?? []);
+        const table = (
+          <table
+            className={`${styles.ingredients} ${group.compact ? groups.compact : ""}`}
+            role="table"
+            aria-labelledby={id}
+          >
+            <ColumnHeads />
+            <tbody role="rowgroup">
+              <IngredientRows items={items} compact={group.compact} />
+            </tbody>
+          </table>
+        );
         return (
           <section
             key={group.title}
@@ -187,16 +201,20 @@ function IngredientGroups({ product }: { product: InkProduct }) {
             <h3 id={id} className={groups.title}>
               {copy(group.title)}
             </h3>
-            <table
-              className={`${styles.ingredients} ${group.compact ? groups.compact : ""}`}
-              role="table"
-              aria-labelledby={id}
-            >
-              <ColumnHeads />
-              <tbody role="rowgroup">
-                <IngredientRows items={items} compact={group.compact} />
-              </tbody>
-            </table>
+            {group.summary ? (
+              <>
+                <p className={groups.summary}>{copy(group.summary)}</p>
+                <details className={groups.more} data-ingredient-more="">
+                  <summary className={`${base.pill} ${base.pillGhost} ${groups.show}`}>
+                    <span className={groups.whenClosed}>{copy("Show their amounts")}</span>
+                    <span className={groups.whenOpen}>{copy("Hide their amounts")}</span>
+                  </summary>
+                  {table}
+                </details>
+              </>
+            ) : (
+              table
+            )}
           </section>
         );
       })}

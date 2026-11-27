@@ -10,6 +10,30 @@
   padding-left: 0;
 }
 
+/* Round two (an independent look, November 26, 2026). The lake fills its picture (it has no
+   lantern's halo of paper beside it), so its "Illustration" sits at the painting's right edge like
+   every other chapter's, not centred. The two-class root outranks the template's
+   `.page [data-lantern] figcaption.caption`. */
+.natureCalm.natureCalm[data-look="ink"] [data-lantern] figcaption {
+  text-align: right;
+}
+
+/* How to take it: the label's direction in even lines (a phone broke it "once a / day"). */
+.natureCalm[data-look="ink"] [data-chapter="daily"] h2 + p {
+  text-wrap: balance;
+}
+
+/* Questions: their two lines even ("tested in a / clinical trial?" left two words alone). */
+.natureCalm[data-look="ink"] #questions h3 button > span:first-child {
+  text-wrap: balance;
+}
+
+/* Buy: "45 days to decide..." on the same left edge as the credit under it (centred, the two
+   lines stood in two alignments). */
+.natureCalm[data-look="ink"] [data-chapter="buy"] p[data-buy-promise] {
+  text-align: left;
+}
+
 /* How to take it has one figure, what a day costs: its line takes the whole width under it (the
    template's two columns for figures left it half the width, so on a phone "A day, at $80" and "a
    bottle." broke onto two lines). */

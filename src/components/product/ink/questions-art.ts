@@ -67,8 +67,6 @@ export const questionsArt = {
   },
   natureCalm: {
     made: { src: "/images/products/nature-calm/ink/q-made-v2.webp", width: 1200, height: 800 },
-    take: { src: "/images/products/nature-calm/ink/q-take-v2.webp", width: 1200, height: 800 },
-    month: { src: "/images/products/nature-calm/ink/q-month-v2.webp", width: 1200, height: 800 },
     capsule: {
       src: "/images/products/nature-calm/ink/q-capsule-v2.webp",
       width: 1200,
