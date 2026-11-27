@@ -1,0 +1,48 @@
+# Green Bee Propolis, ready for launch (November 26, 2026)
+
+Mo's goal: the page ready to go live, its "aesthetic, content, marketing, UI, design ... superb";
+Add to cart comes later.
+
+## How it was looked at
+
+`shoot.py <base-url> <round>` scrolls the page like a visitor (1440x900 with a mouse wheel, a
+390x844 phone at 2x) and photographs every screen after it settles: `before/` is the built site
+at `main` `cf4d8b26` (the live site of that morning), `after/` the built site with this pass.
+`shoot_chapters.py` takes one picture per chapter (menu bar hidden): quick looks while building
+(`work1/` to `work3/`: dev site; 1440, 1024, 768 and 390 px) and the review page's pairs
+(`before-chapters/` from the public demo, `after-chapters/` from the final build). All of these
+are in `scripts/qa/out/propolis-superb/` (git-ignored). Kept here: `review/` (the page Mo saw:
+`index.html` and its pictures, gathered by `build_review.py`) and `capsule/` (the buy card with
+a pale and a yellow capsule, `mock_capsule.py`: a mockup, nothing on the site changed).
+
+## Scores before (Claude, out of 10)
+
+| Part                    | Score | Why                                                                                                                             |
+| ----------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Opening                 | 9     | The name, the real bottle and Minas Gerais; price, supply and the 45 days on the first screen.                                  |
+| 01 Why green propolis   | 8.5   | The gold running into the cracks; short words; the bee's 7 minutes.                                                             |
+| 02 What's inside        | 6.5   | One row, then three loose grey notes; a heavy black ink dish on a color page; half the screen empty.                            |
+| 03 The research         | 8     | Clear list. Its heading said "the ingredients" on a one-ingredient page, under a label that had just said "The research".       |
+| 04 How to take it       | 5.5   | "Take 1 capsule a day." and nothing else; the buy box under it and the first question say the same.                             |
+| 05 Buy                  | 8.5   | The real bottle in its painted scene. The page's last Add to cart had no word of the 45 days.                                   |
+| Questions, More, footer | 8.5   | A painting per answer; nothing to fix.                                                                                          |
+
+## What changed
+
+1. Research heading: "Seven studies, in plain words."
+2. What's inside: the label's other lines as one card ("Also on the label"); the dish repainted
+   in soft color with a yellow capsule (`resin-colour-b`).
+3. How to take it: the label's direction in full as its lead; "60¢ a day, at $36 a bottle"
+   (worked out from the shop's price); "Store in a cool, dry place."
+4. Buy: "45 days to decide. Not right for you? Send it back for a refund." under Add to cart.
+
+Left out on purpose: the label's "VEGAN" badge (propolis is made by bees), "100% natural" and "No
+artificial flavor, color..." (the capsule is colored with titanium dioxide and yellow iron
+oxide), and the label's "Supports immune system*" lines (health claims: Mo's and his lawyer's
+call).
+
+## Scores after
+
+Inside 8.5, research 8.5, daily 8, buy 9; the page 8.5. What still holds it back is Mo's to
+decide: the opening card's pale capsule beside the paintings' yellow one, no plain line on what
+the product is for, no real customer words.

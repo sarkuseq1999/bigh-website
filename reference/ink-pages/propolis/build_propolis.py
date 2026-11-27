@@ -22,7 +22,10 @@ Buy: the painted scene Mo picked (round 7 A) with its painted bottle taken out b
 (buy-painted-empty); the real bottle photo stands in its place (Mo, October 14: the bottle is never
 redrawn). `bottle` is where it stands, `front` the painting's lowest share laid again in front of it.
 
-usage: python -X utf8 reference/ink-pages/propolis/build_propolis.py
+What's inside: the dish of raw green propolis and its capsule, a Codex colour take since November
+26, 2026 (resin-colour-b; the opening card's pale capsule is still cut from October's take).
+
+usage: python -X utf8 reference/ink-pages/propolis/build_propolis.py [--only=resin]
 """
 
 import json
@@ -52,6 +55,8 @@ CAPSULE_V = "v2"
 # The colour takes (Codex, no gpt25- prefix; paint_colour.sh).
 HIVE_TAKE, HIVEOPEN_TAKE = "hive-colour-a", "hiveopen-colour-a"
 SPECIMEN_TAKE, MUG_TAKE = "specimen-colour-a", "mug-colour-a"
+# The dish of raw green propolis (November 26, 2026; of two takes, b: the cleaner bowl).
+RESIN_TAKE = "resin-colour-b"
 TAKES = {
     "hive-gold": "why-hive-gold",
     "hive-open": "why-hive-open",
@@ -212,17 +217,42 @@ def capsule_mask(shape):
     return cv2.GaussianBlur(mask.astype(np.float32) / 255, (0, 0), 2.5)
 
 
-def resin():
+def resin_october():
+    """October's take (grey ink, a white capsule) and where its capsule lies: the opening card's
+    pale capsule is still cut from it (supply())."""
     flat = bd.feathered(bd.levelled(cropped("resin")), EDGE)
     flat = flat.resize((1100, round(flat.height * 1100 / flat.width)), Image.LANCZOS)
-    a = np.asarray(flat).astype(np.float32)
-    m = capsule_mask(a.shape)[..., None]
-    a = a * (1 - m) + a * YELLOW * m
-    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-    art = bd.art_of(img, f"resin-{V}", 1100)
-    ba.gold_mask(f"resin-{V}")
-    art["gold"] = f"{URL}/resin-{V}-gold.webp"
-    return art, flat, m[..., 0]
+    return flat, capsule_mask(np.asarray(flat).shape)
+
+
+def resin():
+    """What's inside: the dish of raw green propolis and one capsule. Since November 26, 2026 a
+    Codex colour take (paint_colour.sh resin-b): October's heavy black ink rim was the last black
+    ink on the page, and its capsule was painted white and tinted yellow here; this one is painted
+    yellow. The light mask keeps to the propolis's gold-leaf edges: the yellow capsule passes the
+    gold test too, and is paint, plain at rest (as the mug's capsule is)."""
+    flat = bd.feathered(bd.levelled(codex_cropped(RESIN_TAKE)), EDGE)
+    flat = flat.resize((1100, round(flat.height * 1100 / flat.width)), Image.LANCZOS)
+    name = f"resin-colour-{V}"
+    art = bd.art_of(flat, name, 1100)
+    ba.gold_mask(name)
+    path = OUT / f"{name}-gold.webp"
+    mask = np.asarray(Image.open(path).convert("RGBA")).copy()
+    # The capsule is the gold test's island farthest right, clear of the dish: taken out.
+    solid = cv2.dilate((mask[..., 3] > 40).astype(np.uint8), np.ones((9, 9), np.uint8))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(solid, 8)
+    big = [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] > 0.002 * solid.size]
+    capsule = max(big, key=lambda i: cen[i][0])
+    x, y, w, h = (st[capsule, k] for k in (cv2.CC_STAT_LEFT, cv2.CC_STAT_TOP, cv2.CC_STAT_WIDTH, cv2.CC_STAT_HEIGHT))
+    others = max(st[i, cv2.CC_STAT_LEFT] + st[i, cv2.CC_STAT_WIDTH] for i in big if i != capsule)
+    assert x > others, "the capsule's island is not clear of the dish: look at the gold mask"
+    mask[..., 3][lab == capsule] = 0
+    mask[..., 3][y : y + h, x : x + w] = 0
+    Image.fromarray(mask, "RGBA").save(path, "WEBP", quality=80, method=6)
+    left = float((mask[..., 3] > 128).mean())
+    print(f"resin: capsule ({x},{y} {w}x{h} of {mask.shape[1]}x{mask.shape[0]}) out of the light mask; gold {left:.1%}")
+    art["gold"] = f"{URL}/{name}-gold.webp"
+    return art
 
 
 def supply(resin_img, mask):
@@ -343,15 +373,34 @@ def write_ts(art):
     print(TS.relative_to(REPO))
 
 
+def only_resin():
+    """--only=resin: the dish alone, its entry replaced in the generated file. The other pictures
+    are live under their names; building them again could change their bytes under the same URL."""
+    import re
+
+    art = resin()
+    text = TS.read_text(encoding="utf-8")
+    block = "resin: " + json.dumps(art, indent=2) + ","
+    text, count = re.subn(r"resin: \{.*?\},", lambda _: block, text, count=1, flags=re.S)
+    assert count == 1, "no resin entry in propolis-art.ts"
+    TS.write_text(text, encoding="utf-8", newline="\n")
+    prettier = REPO / "node_modules/prettier/bin/prettier.cjs"
+    subprocess.run(["node", str(prettier), "--write", str(TS)], cwd=REPO, check=True, capture_output=True)
+    print(TS.relative_to(REPO))
+
+
 if __name__ == "__main__":
+    if "--only=resin" in sys.argv:
+        only_resin()
+        sys.exit(0)
     unlit, lit, spread = hive()
-    resin_art, resin_img, mask = resin()
+    resin_img, mask = resin_october()
     write_ts(
         {
             "hiveOpen": unlit,
             "hiveGold": lit,
             "hiveSpread": spread,
-            "resin": resin_art,
+            "resin": resin(),
             "capsule": supply(resin_img, mask),
             "specimen": finish(codex_cropped(SPECIMEN_TAKE), "specimen-colour", 1100),
             "mug": mug(),

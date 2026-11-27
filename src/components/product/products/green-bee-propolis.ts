@@ -14,15 +14,15 @@ const moreStudies: ProductStudy[] = [
   {
     year: "2004",
     kind: "Lab study",
-    title: "Artepillin C comes from the shrub",
+    title: "Artepillin C, traced to the alecrim shrub",
     journal: "J Agric Food Chem",
-    note: "Found artepillin C in both green propolis and the resin of alecrim, the shrub bees gather it from. It was the most plentiful compound measured in each.",
+    note: "Researchers found artepillin C in both green propolis and the resin of alecrim, the shrub the bees gather from. It was the most plentiful compound measured in each.",
     url: `${P}14995105/`,
   },
   {
     year: "2005",
     kind: "Field study",
-    title: "Watching bees gather green propolis",
+    title: "Watching bees gather the resin",
     journal: "Evid Based Complement Alternat Med",
     note: "In Minas Gerais, researchers watched bees snip resin from alecrim shoot tips and pack it on their legs, then found traces of the shrub in the propolis.",
     url: `${P}15841282/`,
@@ -48,7 +48,7 @@ const moreStudies: ProductStudy[] = [
     kind: "Human trial",
     title: "Artepillin C reaches the blood",
     journal: "J Sci Food Agric",
-    note: "133 healthy adults took Brazilian green propolis or a placebo each day. Artepillin C showed up in the blood of almost everyone taking propolis, and of no one on placebo.",
+    note: "133 healthy adults took Brazilian green propolis or a placebo each day. Artepillin C showed up in the blood of almost everyone taking propolis, and of no one taking the placebo.",
     url: `${P}33543484/`,
   },
 ];
@@ -92,7 +92,7 @@ const greenBeePropolis: ProductPage = {
     title: "Gathered by bees, from one Brazilian shrub.",
     lines: [
       "Bees make propolis from the resin they gather from plants. They line their hive with it and seal its cracks.",
-      "In Minas Gerais, they snip it from the shoot tips of one shrub, alecrim, and carry it home on their legs.",
+      "In Minas Gerais, they snip the resin from the shoot tips of one shrub, alecrim-do-campo, and carry it home on their legs.",
       "That resin carries artepillin C, the compound green propolis is known for.",
     ],
     visual: {
@@ -119,14 +119,32 @@ const greenBeePropolis: ProductPage = {
       form: "Green Bee Propolis Extract",
       amount: 200,
       unit: "mg",
-      role: "Made by bees from the resin of alecrim, a shrub that grows in Minas Gerais. Its characteristic compound is artepillin C.",
+      role: "Made by bees from the resin of alecrim, a shrub that grows in Minas Gerais. Green propolis is known for artepillin C, a compound in that resin.",
     },
   ],
   // The 2019 label spells it "silicone dioxide"; the web page of that year listed a plain
   // hydroxypropyl methylcellulose capsule. The bottle's own panel is followed here.
   otherIngredients:
     "Other ingredients: rice flour, silicon dioxide and magnesium stearate. Capsule: hypromellose, titanium dioxide and yellow iron oxide.",
+  // The ink page shows the label's other lines as a card (November 26, 2026), as NuriCell's does:
+  // three grey notes under one ingredient read as loose ends. Every line is on the 2019 label
+  // (its supplement facts panel, its side badges "NON GMO" and "GLUTEN FREE", "MADE IN U.S.A.").
+  // Left out on purpose: the label's "VEGAN" badge (propolis is made by bees; the capsule itself
+  // is vegetarian) and "No artificial flavor, color..." (the capsule is colored with titanium
+  // dioxide and yellow iron oxide).
+  labelCard: [
+    { term: "Other ingredients", value: "Rice flour, silicon dioxide and magnesium stearate" },
+    {
+      term: "Capsule",
+      value: "Vegetarian: hypromellose, titanium dioxide and yellow iron oxide",
+    },
+    { term: "Dietary", value: "Non-GMO and gluten free" },
+    { term: "Made in", value: "U.S.A., with propolis from Brazil" },
+  ],
   studies: [...moreStudies, ...studies(["33152464/", "34444688/"])],
+  // One ingredient, so not "The research on the ingredients"; its numbered label over it already
+  // says "The research". Seven is the length of `studies` (qa_propolis_ink checks the two agree).
+  researchTitle: "Seven studies, in plain words.",
   people: [],
   faq: [
     {
@@ -142,7 +160,7 @@ const greenBeePropolis: ProductPage = {
     {
       question: "What is the capsule made of?",
       answer:
-        "The capsule is vegetarian: hypromellose, with titanium dioxide and yellow iron oxide for its color. The other ingredients are rice flour, silicon dioxide and magnesium stearate.",
+        "The capsule is vegetarian: hypromellose, which is made from plant cellulose, with titanium dioxide and yellow iron oxide for its color. The other ingredients are rice flour, silicon dioxide and magnesium stearate.",
       art: questionsArt.propolis.capsule,
     },
     {
@@ -154,7 +172,7 @@ const greenBeePropolis: ProductPage = {
     {
       question: "Has Green Bee Propolis itself been tested in a clinical trial?",
       answer:
-        "The research we share is about Brazilian green propolis, not the finished product. Each study says what kind of study it was.",
+        "The research we share is about propolis, most of it Brazilian green propolis, not the finished product. Each study says what kind of study it was.",
       art: questionsArt.propolis.studied,
     },
     {
@@ -167,8 +185,10 @@ const greenBeePropolis: ProductPage = {
     "As with any supplement, ask your doctor before taking Green Bee Propolis, especially if you have a health condition. Do not take if pregnant or breastfeeding. Use with caution if you are allergic to bee products. Keep out of reach of children.",
   notes: {
     label: "Amount per serving of 1 capsule, as printed on the Green Bee Propolis label.",
-    science:
-      "Each line describes what the ingredient does in general. Ingredient research does not establish the effects of the finished product.",
+    // Under the label card since November 26, 2026: "Each line describes what the ingredient
+    // does in general." before it read as if it spoke of the card's lines (rice flour...), and
+    // the one ingredient's line says where it comes from, not what it does.
+    science: "Ingredient research does not establish the effects of the finished product.",
     research:
       "These studies are about propolis, not the finished product. Each one says what kind of study it was.",
     fda: "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
@@ -191,11 +211,18 @@ const greenBeePropolis: ProductPage = {
       ...propolisArt.specimen,
       alt: "A sprig of alecrim pressed on a botanist’s specimen sheet, painted in watercolor",
     },
+    // "Take 1 capsule a day" alone was thin for a chapter (the buy box under it and the first
+    // question say it too; Mo found the same on NuriCell, October 27, 2026). Since November 26,
+    // 2026 it carries what the page said nowhere else: the label's direction in full, what a day
+    // costs (from the shop's price, never typed here) and how to keep the bottle.
     daily: {
       picture: {
         ...propolisArt.mug,
-        alt: "A mug of tea with one gold capsule beside it, painted in watercolor",
+        alt: "A mug of tea with one yellow capsule beside it, painted in watercolor",
       },
+      lead: "Take 1 capsule a day, or as your healthcare professional advises.",
+      costLine: "A day, at {price} a bottle.",
+      note: "Store in a cool, dry place.",
     },
     buy: {
       scene: {
@@ -204,6 +231,8 @@ const greenBeePropolis: ProductPage = {
       },
     },
     supply: propolisArt.capsule,
+    // The 45 days and the refund again at the page's last Add to cart (November 26, 2026).
+    buyPromise: true,
   },
 };
 

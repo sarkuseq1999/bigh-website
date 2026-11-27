@@ -22,10 +22,10 @@ export const propolisArt = {
     y: 0.543,
   },
   resin: {
-    src: "/images/products/green-bee-propolis/ink/resin-v1.webp",
+    src: "/images/products/green-bee-propolis/ink/resin-colour-v1.webp",
     width: 1100,
     height: 716,
-    gold: "/images/products/green-bee-propolis/ink/resin-v1-gold.webp",
+    gold: "/images/products/green-bee-propolis/ink/resin-colour-v1-gold.webp",
   },
   capsule: {
     src: "/images/products/green-bee-propolis/ink/capsule-v2.webp",

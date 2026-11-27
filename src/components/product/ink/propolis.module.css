@@ -344,28 +344,63 @@
   );
 }
 
-.propolis[data-look="ink"] [data-chapter="why"] dl {
+/* One big figure a chapter: the bee's 7 minutes, the capsule's 200 mg, and what a day costs
+   (November 26, 2026), each set the same way. */
+.propolis[data-look="ink"] :is([data-chapter="why"], [data-chapter="daily"]) dl {
   grid-template-columns: minmax(0, 1fr);
   margin-top: 30px;
   padding-top: 24px;
 }
 
-.propolis[data-look="ink"] [data-chapter="why"] dl > div {
+.propolis[data-look="ink"] :is([data-chapter="why"], [data-chapter="daily"]) dl > div {
   display: flex;
   align-items: center;
   gap: 26px;
 }
 
-.propolis[data-look="ink"] [data-chapter="why"] dt {
+.propolis[data-look="ink"] :is([data-chapter="why"], [data-chapter="daily"]) dt {
   font-family: var(--sans);
   font-size: 88px;
   font-weight: 300;
 }
 
-.propolis[data-look="ink"] [data-chapter="why"] dd {
+.propolis[data-look="ink"] :is([data-chapter="why"], [data-chapter="daily"]) dd {
   max-width: 18em;
   margin: 0;
   font-size: 18px;
+}
+
+/* How to take it: the label's direction as the chapter's lead, then the day's cost, then how to
+   keep the bottle. The lead is the kit's (a step under the heading, in ink); here it follows the
+   heading directly, so it needs no extra room above. */
+.propolis[data-look="ink"] [data-chapter="daily"] [data-words] > h2 + p {
+  margin-top: 0;
+  max-width: 19em;
+}
+
+.propolis[data-look="ink"] [data-chapter="daily"] dl + p {
+  margin-top: 22px;
+}
+
+/* What's inside: the label's other lines as one card on the words' left edge (NuriCell centres
+   its card under a plate; here it sits under the one ingredient's row). */
+.propolis[data-look="ink"] [data-chapter="inside"] [data-label-card] {
+  justify-self: start;
+  width: min(100%, 560px);
+  margin-inline: 0;
+}
+
+.propolis[data-look="ink"] [data-chapter="inside"] [data-label-card] + p {
+  margin-top: 18px;
+}
+
+/* The promise under the buy chapter's Add to cart reads on the button's left edge, with the
+   credit under it (the opening's is centred under a centred card). */
+.propolis[data-look="ink"] [data-chapter="buy"] [data-buy-promise] {
+  margin: 14px 0 6px;
+  color: var(--ink);
+  font-size: 16px;
+  text-align: left;
 }
 
 .propolis[data-look="ink"] [data-chapter="inside"] td:first-child {

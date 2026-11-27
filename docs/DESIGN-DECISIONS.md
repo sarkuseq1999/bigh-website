@@ -403,6 +403,40 @@ These sit on top of `DESIGN.md`.
 - **Green Bee Propolis bee tree (Mo, November 20, 2026).** In “Why green propolis,” the trunk
   should feel like it continues above and below the hollow. Let the bark and its gold cracks
   trail into the paper at both ends, including while the gold is spreading.
+- **Green Bee Propolis, ready for launch (Mo's goal, November 26, 2026: its "aesthetic, content,
+  marketing, UI, design ... superb"; Add to cart comes later).** Claude's choices after an honest
+  look at every screen (desktop and phone); **Mo has not picked among them yet**, so they are a
+  proposal until he says so. The opening, the bee tree, the specimen, the buy scene and the
+  questions are unchanged. Changed: (1) the research heading is "Seven studies, in plain words."
+  (one ingredient, so never "the ingredients"; the number is the list's length); (2) "What's
+  inside" shows the label's other lines as one card, "Also on the label" (other ingredients, the
+  vegetarian capsule, "Non-GMO and gluten free", "Made in U.S.A., with propolis from Brazil": the
+  page says "from Minas Gerais, Brazil" everywhere else), in place of three grey notes.
+  The card never repeats the label's "VEGAN" badge (propolis is made by bees) or its "No
+  artificial flavor, color..." line (the capsule is colored with titanium dioxide and yellow
+  iron oxide); the chapter's last line is just "Ingredient research does not establish the
+  effects of the finished product." (under the card, "Each line describes..." read as if it
+  spoke of the card); (3) the dish of raw propolis is a soft color repaint (its heavy black ink rim was
+  the page's last black ink), its capsule painted yellow; (4) "How to take it" carries the
+  label's direction in full as its lead, what a day costs as its figure ("60¢ a day, at $36 a
+  bottle", worked out from the shop's price, never typed) and "Store in a cool, dry place."; one
+  big figure a chapter (7 minutes, 200 mg, 60¢); (5) "45 days to decide. Not right for you? Send
+  it back for a refund." again under the page's last Add to cart; (6) a copy editor's pass (a
+  subagent) on the words: the shrub is named in full once, "alecrim-do-campo" ("alecrim" alone is
+  Portuguese for rosemary), then "alecrim"; bees gather resin and make propolis (never "gather
+  propolis"); the ingredient's line speaks of green propolis in general ("known for artepillin C,
+  a compound in that resin": the label states no artepillin C amount); hypromellose is "made from
+  plant cellulose"; capsules are yellow, never "gold", in a painting's description. The editor's
+  points left for Mo: "one ingredient" over a card that lists "Other ingredients" (the label's own
+  term, as on NuriCell); the trial question's answer never says a plain "No" (all five pages);
+  the 2016 trial's 900 mg a day beside the capsule's 200 mg; the "Artepillin C" chip by the
+  price. Still Mo's to decide: the
+  opening card's capsule is pale (his pick of October 16, "for now") while every painting shows
+  the real yellow capsule; and the page says nowhere what the product is for (the label's own
+  "Supports immune system\*" lines wait for his lawyer, with the disease-population studies).
+  `green-bee-propolis.ts`, `inside.tsx`, `daily.tsx`, `buy.tsx`, `propolis.module.css`;
+  picture `build_propolis.py --only=resin` (Codex take `resin-colour-b`); before and after
+  `reference/ink-pages/mockups/propolis-superb/`.
 - **FDA footer sign: the redwood park sign, on every page (Mo, October 19, 2026).** The brown
   trail sign (October 13) and the taupe sign (October 18) looked drawn (pen outlines, wood grain)
   next to the homepage's soft ink wash. After trying painted signs on real pages, Mo liked the

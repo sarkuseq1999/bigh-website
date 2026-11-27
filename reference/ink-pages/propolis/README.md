@@ -153,3 +153,21 @@ over its foot (`front`). The page draws it as wide as the window from 960px, 858
 wide phone) centred on the bottle in one column, 1150px on a tablet (0.6 of it left of the
 bottle). Unused takes: `bigh-archive\propolis-opening-unused-2026-11-18\`.
 
+
+## The dish in color (November 26, 2026)
+
+Mo's goal for the page ("ready to go live ... superb"). The dish of raw propolis was October's
+grey ink take: a heavy black brush rim, the darkest thing on a page that had otherwise turned to
+soft color, and a capsule painted white that the build tinted yellow. Codex repainted it with the
+composition kept (`paint_colour.sh resin-a resin-b`, prompt `prompts/resin-colour.txt`; the mug's
+color take and the buy scene as color references): a pale cream stoneware dish with a soft warm
+grey-brown rim, the same olive and amber propolis with its gold-leaf edges, a closed yellow
+capsule. Of two takes `resin-colour-b` ships (the cleaner bowl) as `resin-colour-v1`;
+`build_propolis.py --only=resin` builds it alone and rewrites its entry in `propolis-art.ts` (the
+other pictures are live under their names, so they are not built again). Its light mask keeps to
+the propolis: the yellow capsule passes the gold test too and is taken out of the mask. The
+opening card's pale capsule (`capsule-v2`, Mo's pick of October 16) is still cut from October's
+take (`resin_october()`). The description m613 is still true. The `a` take is in
+`codes/bigh-archive/propolis-resin-unused-2026-11-26/`. New words of the same pass (the label
+card, the daily chapter, the research heading): `translations-propolis-superb.cjs` (m1274-m1289,
+draft translations). Before and after: `../mockups/propolis-superb/`.

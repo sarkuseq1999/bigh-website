@@ -88,6 +88,13 @@ export function Buy({ product }: { product: InkProduct }) {
         ) : null}
       </dl>
       <AddToCart slug={product.slug} wide />
+      {/* The opening's promise again at the page's last Add to cart (Green Bee Propolis, November
+          26, 2026): the two lines the catalogs already have, read as one. */}
+      {product.ink.buyPromise ? (
+        <p className={styles.refund} data-buy-promise="">
+          {copy("45 days to decide.")} {copy("Not right for you? Send it back for a refund.")}
+        </p>
+      ) : null}
       {product.credit ? <p className={styles.small}>{copy(product.credit)}</p> : null}
     </InkChapter>
   );

@@ -50,12 +50,22 @@ export type ProductInk = {
      *  heading, a lead in ink and a note on the painting (NuriCell's redwood round, Mo picked "the
      *  same formula for about 20 years", October 27, 2026). The chapter then shows no sum. */
     story?: { title: string; lead: string; note: string };
+    /** Green Bee Propolis (November 26, 2026), whose one capsule a day has no sum: the label's
+     *  direction in full as a lead in ink (in place of the plain `serving.use` line), what one day
+     *  costs as the chapter's figure (`{price}` is the shop's price; shown only when the product
+     *  has one) and a small last line (how to store it). */
+    lead?: string;
+    costLine?: string;
+    note?: string;
   };
   /** The buy chapter: the real bottle on one brush stroke (NuriCell), or standing inside a painted
    *  scene (Green Bee Propolis, October 14, 2026: the bottle photo is never redrawn). */
   buy: { stroke: InkArt } | { scene: InkScene };
   /** The opening's "One bottle" card: a small painted picture beside the supply (decorative). */
   supply?: InkArt;
+  /** The opening's promise ("45 days to decide", the refund) again under the buy chapter's Add to
+   *  cart, the page's last (Green Bee Propolis, November 26, 2026). */
+  buyPromise?: boolean;
 };
 
 export type ProductIngredient = {

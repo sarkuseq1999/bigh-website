@@ -94,7 +94,9 @@ export function Inside({ product, motion }: { product: InkProduct; motion: boole
           ))}
         </tbody>
       </table>
-      {own && product.labelCard ? (
+      {/* The label's other lines as a card: NuriCell's, and Green Bee Propolis's since November 26,
+          2026 (three grey notes under its one ingredient read as loose ends). */}
+      {product.labelCard ? (
         <div className={inside.labelCard} data-label-card="">
           <p className={inside.cardTitle}>{copy("Also on the label")}</p>
           <dl>

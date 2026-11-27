@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { Fragment, useSyncExternalStore } from "react";
+import { CountUp } from "@/components/about/count-up";
 import base from "@/components/ink/ink.module.css";
+import { formatPrice, priceOf } from "@/components/shop/shop";
 import { useCopy } from "@/i18n/use-copy";
 import type { InkProduct } from "../product-types";
 import { monthPlan, titleFor } from "../template-chapters-model";
@@ -35,7 +37,10 @@ function useSumFixture() {
 // the sum is set in type, three cells each with its numeral and its caption under it, so a changed
 // label can never show a wrong painting, nor a caption under the wrong number. The "x" and "=" are
 // shown only when the numbers really make that sum. A product with a `story` (NuriCell) says that
-// instead: its heading, a lead in ink and a note on its painting, no label and no sum.
+// instead: its heading, a lead in ink and a note on its painting, no label and no sum. Green Bee
+// Propolis (November 26, 2026), with no sum, says the label's direction in full as a lead in ink,
+// what one day costs as its figure (the Why chapter's "7 minutes" set the same way) and how to
+// store the bottle.
 export function Daily({ product }: { product: InkProduct }) {
   const copy = useCopy();
   const fixture = useSumFixture();
@@ -57,6 +62,10 @@ export function Daily({ product }: { product: InkProduct }) {
       </InkChapter>
     );
   }
+  const { lead, costLine, note } = product.ink.daily;
+  // What one day costs, from the shop's price: whole cents under a dollar ("60¢"), else dollars.
+  const price = priceOf(product.slug);
+  const cents = price !== null && plan.days > 0 ? Math.round((price * 100) / plan.days) : null;
   const numbers = [plan.perDay, plan.days, plan.total];
   const painted =
     !!sum &&
@@ -138,7 +147,22 @@ export function Daily({ product }: { product: InkProduct }) {
           )}
         </figure>
       ) : null}
-      <p className={styles.text}>{copy(product.serving.use)}</p>
+      {lead ? (
+        <p className={styles.chapterLead}>{copy(lead)}</p>
+      ) : (
+        <p className={styles.text}>{copy(product.serving.use)}</p>
+      )}
+      {costLine && price !== null && cents !== null ? (
+        <dl className={styles.factList} data-day-cost="">
+          <div>
+            <dt className={styles.figureNumber}>
+              {cents < 100 ? <CountUp to={cents} suffix="¢" /> : formatPrice(cents / 100)}
+            </dt>
+            <dd>{copy(costLine, { price: formatPrice(price) })}</dd>
+          </div>
+        </dl>
+      ) : null}
+      {note ? <p className={styles.small}>{copy(note)}</p> : null}
     </InkChapter>
   );
 }

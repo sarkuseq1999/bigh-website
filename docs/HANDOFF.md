@@ -5,6 +5,46 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Green Bee Propolis, ready for launch, November 26, 2026 (Claude Code; built and committed
+  locally on `studio`, NOT pushed: waiting for Mo's yes).** Mo's goal: the page ready to go live,
+  its "aesthetic, content, marketing, UI, design ... superb" (Add to cart comes later). Claude
+  photographed every screen like a visitor (1440 and 390 px; `shoot.py` in
+  `reference/ink-pages/mockups/propolis-superb/`, pictures in `scripts/qa/out/propolis-superb/`)
+  and scored the parts: opening 9, bee tree 8.5, "What's inside" 6.5, research 8, "How to take
+  it" 5.5, buy 8.5, questions 8.5. Fixed: the research heading ("The research on the
+  ingredients" on a one-ingredient page) is "Seven studies, in plain words."; "What's inside" has
+  the label's other lines as one card (other ingredients, vegetarian capsule, Non-GMO and gluten
+  free, Made in U.S.A. with propolis from Brazil) in place of three grey notes, and its dish
+  repainted in soft color (Codex, `resin-colour-b`); "How to take it" has the label's direction
+  as its lead, "60¢ a day, at $36 a bottle" (from `shop.ts`) and "Store in a cool, dry place.";
+  the 45 days and the refund again under the last Add to cart. Then a copy editor's pass (a
+  subagent): the shrub named in full once ("alecrim-do-campo"; "alecrim" alone is rosemary), bees
+  gather resin (not propolis), the ingredient's line about green propolis in general,
+  hypromellose explained, the mug's capsule "yellow" in its description. New strings m1274-m1289
+  (no m1283; draft translations; four are NuriCell's label card's too, English in every language
+  until now). `studio` first merged `origin/main` (`cf4d8b26`, the homepage lantern's sparks).
+  Design notes and what was left for Mo: `docs/DESIGN-DECISIONS.md` ("Green Bee Propolis, ready
+  for launch"). Built site (`npm run build` + `npm start`), sequentially: `qa_propolis_ink`
+  361/361, `qa_home_ink` 291/291, `qa_nav` 326/326, `qa_nuricell_ink` 665/665,
+  `qa_turmerific_ink` 269/269, `qa_nature_calm_ink` 273/273 (the other product pages because
+  `inside.tsx`, `daily.tsx` and `buy.tsx` are shared; every chapter of their English pages is
+  also the same markup as the live site's, compared by script); lint, type-check and prettier
+  clean; built page looked at (1440, 1024, 768 and 390 px). **`qa_opc_ink` is out of date, and
+  not from this work:** Advanced OPC's "What's inside" was redesigned on November 19 (`7e952f9e`)
+  and its checker (last touched November 18) still looks for the old painting and heading: it
+  fails two `chapters` checks, crashes in `multiply` and fails four `languages` checks; its
+  `buy`, `size`, `deep_links` and `sum` sections pass. That checker needs bringing up to the
+  redesign. Review page
+  (before and after, the open choices): https://claude.ai/artifact/HdLSFbT4zufvpUDxfvRLs6
+  (`reference/ink-pages/mockups/propolis-superb/review/`). Claude's score after: 8.5 (inside 8.5,
+  research 8.5, daily 8, buy 9). **Waiting on Mo:** (1) the opening card's capsule: pale (his
+  October 16 pick) or yellow like the real one (mocked in `capsule/`; Claude's pick); (2) does
+  the trial question's answer start with a plain "No" (all five product pages); (3) a line on
+  what the product is for (the label's "Supports immune system\*": his lawyer's call; Claude's
+  pick is to wait); (4) the push. To go live on his yes: `git fetch`, merge `origin/main`,
+  rebuild and re-check, `git push origin studio:main`, move the demo alias, public checks,
+  `docs/public-demo.md`.
+
 - **NuriCell research, November 20, 2026 (live, `main` `f222b0d5`).** Mo chose the
   Berkeley watercolor bookshelf with seven plain clothbound spines. Dates are in the study
   list. On phones the instructions introduce the painting before the list. Desktop, phone and

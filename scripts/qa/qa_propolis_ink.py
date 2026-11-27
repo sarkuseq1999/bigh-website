@@ -10,7 +10,9 @@ Sections (all, or --only=a,b):
               Keyboard chapter navigation and the honest checkout preview.
   chapters    overview, why, inside, research, daily, buy (no people, no sum); each its own painting;
               "Inside every capsule, one ingredient."; 200 mg; every study; the questions; the
-              paintings in colour (November 18)
+              paintings in colour (November 18; the dish November 26); since November 26: the
+              research heading counts its studies, the label's other lines in one card, the day's
+              cost worked out from the shown price, the promise under the last Add to cart
   spread      the gold waits, then fills the cracks from their middle; reduced motion and no script:
               filled from the first paint; its glint mask follows
   opening     the hills of Minas Gerais behind the name and bottle (November 18, 2026): the painting
@@ -177,10 +179,19 @@ EXPECT = [
     "Inside every capsule, one ingredient.",
     "Green propolis extract",
     "Amount per serving of 1 capsule, as printed on the Green Bee Propolis label.",
-    "Other ingredients: rice flour, silicon dioxide and magnesium stearate.",
+    "Also on the label",
+    "Rice flour, silicon dioxide and magnesium stearate",
+    "Vegetarian: hypromellose, titanium dioxide and yellow iron oxide",
+    "Non-GMO and gluten free",
+    "U.S.A., with propolis from Brazil",
+    "they snip the resin from the shoot tips of one shrub, alecrim-do-campo,",
+    "Seven studies, in plain words.",
     "These studies are about propolis, not the finished product.",
     "One bottle, two months.",
+    "Take 1 capsule a day, or as your healthcare professional advises.",
+    "Store in a cool, dry place.",
     "Take 1 capsule a day.",
+    "45 days to decide. Not right for you? Send it back for a refund.",
     "Developed under the direction and guidance of Dr.",
     "I’m allergic to bee products. Can I take it?",
     "These statements have not been evaluated by the Food and Drug Administration.",
@@ -218,13 +229,41 @@ def chapters(browser):
     # The paintings in colour (Mo, November 17-18, 2026: the same pictures in color, page by page):
     # the hive's two layers, the specimen and the mug are the colour takes, the six questions v2.
     srcs = page.evaluate("""() => [...document.querySelectorAll('main img')].map((i) => decodeURIComponent(i.currentSrc || i.src).split('/').pop().split('&')[0])""")
-    colour = [n for n in ["hive-open-colour-v1.webp", "hive-gold-colour-v1.webp", "specimen-colour-v1.webp", "mug-colour2-v1.webp"] if n not in srcs]
-    check("chapters: the hive, the specimen and the mug in colour", not colour, "missing " + ", ".join(colour))
+    # The dish of raw propolis too since November 26, 2026 (its black ink rim was the page's last).
+    colour = [n for n in ["hive-open-colour-v1.webp", "hive-gold-colour-v1.webp", "resin-colour-v1.webp", "specimen-colour-v1.webp", "mug-colour2-v1.webp"] if n not in srcs]
+    check("chapters: the hive, the dish, the specimen and the mug in colour", not colour, "missing " + ", ".join(colour))
     qs = page.evaluate("""() => [...document.querySelectorAll('#questions img')].map((i) => decodeURIComponent(i.currentSrc || i.src).split('/').pop().split('&')[0])""")
     old_q = [q for q in qs if not q.endswith("-v2.webp")]
     check("chapters: the question paintings in colour", len(set(qs)) == 6 and not old_q, ", ".join(sorted(set(qs))))
     studies = page.locator("[data-study]").count()
     check("chapters: all seven studies", studies == 7, f"{studies}")
+    # November 26, 2026: one ingredient, so the heading counts its studies instead of saying "the
+    # ingredients"; the count is typed in the product's data, so it is held to the list here.
+    title = " ".join(page.locator("#chapter-research-title").inner_text().split())
+    words = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
+    check("chapters: the research heading counts the studies shown", studies < 10 and title.startswith(words[studies] + " studies"), title)
+    check("chapters: no 'the ingredients' on a one-ingredient page", "the ingredients" not in title, title)
+    # The label's other lines as one card under the ingredient (no loose grey sentence).
+    card = page.locator('[data-chapter="inside"] [data-label-card]')
+    rows = card.locator("dt").all_inner_texts() if card.count() == 1 else []
+    check("chapters: the label card's four lines", rows == ["Other ingredients", "Capsule", "Dietary", "Made in"], ", ".join(rows))
+    check("chapters: no loose 'Other ingredients:' sentence", "Other ingredients: rice flour" not in text)
+    said = card.inner_text() if card.count() == 1 else ""
+    check("chapters: the card leaves out the label's vegan and no-artificial-color marks", bool(said) and not any(w in said.lower() for w in ["vegan", "artificial", "natural"]), said[:80])
+    # How to take it: what a day costs is worked out from the price the buy chapter shows.
+    price = page.evaluate("""() => { const d = [...document.querySelectorAll('[data-chapter="buy"] dl div')].find((r) => r.querySelector('dt').textContent.trim() === 'Price');
+                                 return d ? d.querySelector('dd').textContent.trim() : null; }""")
+    cost = page.locator('[data-chapter="daily"] [data-day-cost] dt')
+    shown = cost.inner_text().strip() if cost.count() == 1 else None
+    cents = round(float(price.lstrip("$")) * 100 / 60) if price else None
+    check("chapters: the day's cost is the shown price over 60 days", shown == f"{cents}\u00a2", f"{shown} for {price}")
+    line = page.locator('[data-chapter="daily"] [data-day-cost] dd')
+    check("chapters: the day's cost names its price", line.count() == 1 and price is not None and price in line.inner_text(), line.inner_text() if line.count() else "")
+    # The promise again at the last Add to cart: after the button, before the credit.
+    order = page.evaluate("""() => { const w = document.querySelector('[data-chapter="buy"] [data-words]');
+                                 const kids = [...w.children]; const at = (s) => kids.findIndex((k) => k.matches(s));
+                                 return [at('dl'), at('[data-buy-promise]'), kids.length - 1]; }""")
+    check("chapters: the promise under the last Add to cart, over the credit", order[0] >= 0 and order[0] < order[1] < order[2], str(order))
     alts = page.evaluate("() => [...document.querySelectorAll('main figure img[alt]')].map(i => i.alt).filter(Boolean)")
     check("chapters: every painting described", len(alts) >= 5, "; ".join(a[:30] for a in alts))
     ctx.close()
@@ -484,6 +523,13 @@ NEW = {
     "cns": "每粒胶囊，只有一种成分。",
     "vn": "Mỗi viên nang, một thành phần.",
 }
+# November 26, 2026: the research heading (translations-propolis-superb.cjs, drafts).
+NEW_RESEARCH = {
+    "kr": "일곱 편의 연구, 쉬운 말로.",
+    "jp": "7つの研究を、わかりやすい言葉で。",
+    "cns": "七项研究，用平实的话讲。",
+    "vn": "Bảy nghiên cứu, bằng lời giản dị.",
+}
 
 
 def languages(browser):
@@ -494,6 +540,11 @@ def languages(browser):
         check(f"{tag}: no console errors", not errors, "; ".join(errors[:2]))
         check(f"{tag}: the one-ingredient heading translated", page.locator("#chapter-inside-title").inner_text().strip() == heading,
               page.locator("#chapter-inside-title").inner_text().strip())
+        research = "".join(page.locator("#chapter-research-title").inner_text().split())
+        check(f"{tag}: the research heading translated", research == "".join(NEW_RESEARCH[locale].split()), research)
+        left = page.evaluate("""() => [...document.querySelectorAll('[data-label-card] dt, [data-label-card] dd, [data-day-cost] dd, [data-chapter="daily"] [data-words] > p')]
+                                  .map((e) => e.textContent.trim()).filter((t) => /^(Other ingredients|Capsule|Dietary|Made in|Rice flour|Vegetarian|Non-GMO and|A day|Store in|Take 1)/.test(t))""")
+        check(f"{tag}: the label card and the daily lines translated", not left, "; ".join(left[:3]))
         english = page.evaluate("() => [...document.querySelectorAll('main figure img[alt]')].map(i => i.alt).filter(a => /painted in|bee flying/.test(a))")
         check(f"{tag}: the paintings described in {locale}", not english, "; ".join(english[:2]))
         ctx.close()

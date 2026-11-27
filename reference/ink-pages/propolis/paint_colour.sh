@@ -9,6 +9,9 @@
 #                  in register; set HIVE, e.g. HIVE=hive-colour-a; portrait)
 #        specimen (the alecrim specimen sheet, from plates/colour/research-specimen.png; square)
 #        mug (the mug of tea and its capsule, from plates/colour/daily-mug-v2.png; square)
+#        resin (the dish of raw green propolis and its capsule, from the October original itself;
+#               square. November 26, 2026: the dish's heavy black ink rim was the last black ink
+#               on the page; the mug's colour take and the buy scene are the colour reference)
 # The October takes are padded with their own paper (plates/colour/, git-ignored).
 # Out: originals/<key>-colour-<take>.png. stdin must be /dev/null, or codex exec waits on it.
 set -u
@@ -26,6 +29,7 @@ for name in "$@"; do
     hiveopen) refs=(-i "$HERE/originals/${HIVE:?set HIVE to the hive take to edit}.png"); size="portrait 1024x1536" ;;
     specimen) refs=(-i "$HERE/plates/colour/research-specimen.png" -i "$RESIN" -i "$SCENE"); size="square 1024x1024" ;;
     mug) refs=(-i "$HERE/plates/colour/daily-mug-v2.png" -i "$RESIN" -i "$SCENE"); size="square 1024x1024" ;;
+    resin) refs=(-i "$RESIN" -i "$HERE/originals/mug-colour-a.png" -i "$SCENE"); size="square 1024x1024" ;;
     *) echo "unknown key $key" >&2; continue ;;
   esac
   codex exec --skip-git-repo-check -C "$HERE" -s workspace-write -c model_reasoning_effort="low" \
