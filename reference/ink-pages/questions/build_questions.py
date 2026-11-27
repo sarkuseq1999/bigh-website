@@ -50,13 +50,20 @@ PRODUCTS = {
     ),
     # Nature Calm's "made" and "refund" (November 26, 2026, its launch pass): Codex takes
     # nature-calm-made-colour-a (a Sierra foothill in spring) and nature-calm-refund-colour-a (a
-    # parcel tied with twine, a lavender sprig under it).
+    # parcel tied with twine, no plants).
     "nature-calm": (
         "nature-calm",
         ["made", "capsule", "studied", "doctor", "refund"],
     ),
     "turmerific": ("turmerific", ["take", "month", "part", "studied", "doctor"]),
 }
+
+
+# A question whose painting is a later take than its product's colour pass: (slug, key) -> (the
+# take's name after the prefix, its version). Nature Calm's clinical-trial question without its
+# lavender sprig (Mo picked B, November 27, 2026: no lavender anywhere on the page, since Nature Calm
+# has none): the open book and hand lens, nothing growing.
+TAKE = {("nature-calm", "studied"): ("studiednl-colour-a", 3)}
 
 
 def crop_box(out: np.ndarray) -> tuple[int, int, int, int]:
@@ -122,8 +129,9 @@ for slug, (prefix, keys) in PRODUCTS.items():
     lines.append(f"  {camel(prefix)}: {{")
     suffix, version = COLOUR.get(slug, ("", VERSION))
     for key in keys:
-        picture = ink(HERE / "originals" / f"{prefix}-{key}{suffix}.png")
-        name = f"q-{key}-v{version}.webp"
+        take, ver = TAKE.get((slug, key), (f"{key}{suffix}", version))
+        picture = ink(HERE / "originals" / f"{prefix}-{take}.png")
+        name = f"q-{key}-v{ver}.webp"
         picture.save(out_dir / name, quality=82, method=6)
         size = (out_dir / name).stat().st_size // 1024
         print(f"{slug}/{name} {picture.width}x{picture.height} {size} KB")

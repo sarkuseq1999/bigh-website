@@ -63,8 +63,17 @@ const entries = [
     "Dòng mô tả mỗi thành phần chỉ mang tính chung. Nghiên cứu về thành phần không khẳng định tác dụng của sản phẩm hoàn chỉnh.",
     "各成分の説明は一般的な内容です。成分に関する研究は、最終製品の効果を示すものではありません。",
   ],
+  // November 27, 2026: the buy scene's new painting (meadow grass, no lavender).
+  [
+    "Tall grass in a high Sierra meadow, painted in watercolor",
+    "内华达山脉高山草甸上的高草，水彩绘成。",
+    "시에라네바다 고산 초원의 키 큰 풀을 수채로 그린 그림.",
+    "Cỏ cao trên một đồng cỏ núi cao Sierra, vẽ bằng màu nước.",
+    "シエラネバダの高原の草地に伸びる草を水彩で描いた絵。",
+  ],
 ];
 const retired = [
+  "Rows of lavender in a California field, painted in watercolor",
   "Eight nutrients at the heart of the formula",
   "Take 3 capsules once a day, with or after a meal, or as your healthcare professional advises.",
   "Take 3 capsules once a day, with or after a meal, or as your\u00a0healthcare professional advises.",

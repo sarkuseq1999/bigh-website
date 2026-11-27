@@ -387,7 +387,8 @@ const natureCalm: ProductPage = {
   related: ["nuricell", "green-bee-propolis", "advanced-opc", "turmerific"],
   // The ink page (Mo, October 16, 2026; picks in reference/ink-pages/nature-calm/README.md). Why:
   // the lake, ruffled then still, the light gathering (the lantern's cross-fade). No painted sum
-  // (3 × 30 = 90 is NuriCell's). Buy: the real bottle standing between lavender rows.
+  // (3 × 30 = 90 is NuriCell's). Buy: the real bottle standing in high Sierra meadow grass (a
+  // lavender field until November 27, 2026: Mo picked no lavender, since Nature Calm has none).
   ink: {
     why: {
       unlit: natureCalmArt.lakeRuffled,
@@ -417,8 +418,8 @@ const natureCalm: ProductPage = {
     },
     buy: {
       scene: {
-        ...natureCalmArt.lavender,
-        alt: "Rows of lavender in a California field, painted in watercolor",
+        ...natureCalmArt.meadow,
+        alt: "Tall grass in a high Sierra meadow, painted in watercolor",
       },
     },
     supply: natureCalmArt.capsules,

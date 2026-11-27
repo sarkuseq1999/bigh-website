@@ -2,7 +2,8 @@
 reference/ink-pages/nature-calm/README.md). The template is NuriCell's (qa_nuricell_ink.py); this
 checks what Nature Calm brings: its name fitted round the bottle, the lake going still as the light
 gathers (the lantern's cross-fade with this painting's own meaning), eighteen ingredients beside the
-pine cone, Dr. Liu's painting reused, no painted sum, the real bottle between lavender rows.
+pine cone, Dr. Liu's painting reused, no painted sum, the real bottle in high Sierra meadow grass
+(a lavender field until November 27, 2026; Mo picked no lavender, since Nature Calm has none).
 
 Sections (all, or --only=a,b):
   shell       200 in the ink look, one h1 (Nature Calm), the real bottle, no canvas, no console
@@ -20,7 +21,7 @@ Sections (all, or --only=a,b):
   light       the lake is ruffled until seen, then the still water fades up over it; its glint
               follows; reduced motion and no script: still from the first paint
   multiply    every painting multiplies onto the paper with no box
-  buy         the real bottle (nature-calm.png) stands inside the lavender scene, centred; the front
+  buy         the real bottle (nature-calm.png) stands inside the meadow scene, centred; the front
               layer multiplies over its foot and changes nothing beside it; captioned; Add to cart
   size        both bottles exactly NuriCell's size (1440, 1024, 390)
   layout      sizes 1536 to 360: no sideways scroll, painting on its own side of its words from 960px (alternating) and above
@@ -707,6 +708,20 @@ def launch(browser):
         # The button's own text is the question, then its round "+" or "×".
         first = page.locator("#questions ol > li h3 button").first.inner_text().strip().splitlines()[0].strip()
         check(f"{tag}: the questions open on where it is made", first == "Where is Nature Calm made?", first)
+        # No lavender anywhere (Mo picked B, November 27, 2026: Nature Calm has none, and a calming
+        # herb in a picture would suggest it does): the buy scene is meadow grass, the clinical-trial
+        # question's painting the book and hand lens with no sprig.
+        page.locator('[id="questions"] h3 button', has_text="tested in a clinical trial").first.click()
+        page.wait_for_timeout(400)
+        pics = page.evaluate("""() => [...document.querySelectorAll('img')].map((i) =>
+                                  decodeURIComponent((i.getAttribute('src') || '') + ' ' + (i.getAttribute('srcset') || '') + ' ' + i.alt))""")
+        lav = [x[:90] for x in pics if "lavender" in x.lower()]
+        check(f"{tag}: no lavender in any picture or its words", not lav, str(lav[:2]))
+        scene = page.locator('[data-chapter="buy"] img').evaluate_all("(imgs) => imgs.map((i) => decodeURIComponent(i.getAttribute('src') || ''))")
+        check(f"{tag}: the buy scene is the meadow (meadow-v1, its front band meadow-front-v1)",
+              any("meadow-v1.webp" in x for x in scene) and any("meadow-front-v1.webp" in x for x in scene), str([x[-50:] for x in scene]))
+        check(f"{tag}: the clinical-trial question's painting has no sprig (q-studied-v3)",
+              any("nature-calm/ink/q-studied-v3.webp" in x for x in pics), "")
         check(f"{tag}: no console errors", not errors, "; ".join(errors[:2]))
         ctx.close()
 

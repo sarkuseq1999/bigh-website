@@ -73,7 +73,7 @@ export const questionsArt = {
       height: 800,
     },
     studied: {
-      src: "/images/products/nature-calm/ink/q-studied-v2.webp",
+      src: "/images/products/nature-calm/ink/q-studied-v3.webp",
       width: 1200,
       height: 800,
     },
