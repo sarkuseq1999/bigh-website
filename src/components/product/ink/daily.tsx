@@ -152,7 +152,13 @@ export function Daily({ product }: { product: InkProduct }) {
       ) : (
         <p className={styles.text}>{copy(product.serving.use)}</p>
       )}
-      {costLine && price !== null && cents !== null ? (
+      {costLine && price !== null && cents !== null && sum ? (
+        // A chapter that already has its sum (Advanced OPC Formula, November 26, 2026) keeps one big
+        // figure: the cost is a plain line, "{cost} a day, at {price} a bottle."
+        <p className={styles.dayCostLine} data-day-cost="">
+          {copy(costLine, { cost: formatCents(cents), price: formatPrice(price) })}
+        </p>
+      ) : costLine && price !== null && cents !== null ? (
         <dl className={styles.factList} data-day-cost="">
           <div>
             <dt className={styles.figureNumber}>

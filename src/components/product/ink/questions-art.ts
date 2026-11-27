@@ -26,12 +26,14 @@ export const questionsArt = {
       width: 1200,
       height: 800,
     },
+    made: { src: "/images/products/advanced-opc/ink/q-made-v2.webp", width: 1200, height: 800 },
     studied: {
       src: "/images/products/advanced-opc/ink/q-studied-v2.webp",
       width: 1200,
       height: 800,
     },
     doctor: { src: "/images/products/advanced-opc/ink/q-doctor-v2.webp", width: 1200, height: 800 },
+    refund: { src: "/images/products/advanced-opc/ink/q-refund-v2.webp", width: 1200, height: 800 },
   },
   propolis: {
     take: {

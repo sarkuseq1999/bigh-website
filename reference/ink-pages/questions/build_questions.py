@@ -34,6 +34,11 @@ COLOUR = {
     "green-bee-propolis": ("-colour-a", 2),
     "nuricell": ("-colour-a", 2),
 }
+# A take other than the product's own suffix, for one question. Advanced OPC Formula's launch pass
+# (November 26, 2026) added "Where is it made?" (a wild grapevine on a split-rail fence, take b) and
+# "What if it isn't right for me?" (a parcel tied with twine beside a grape leaf, take a), new
+# pictures from paint_new_opc.sh.
+TAKES = {("advanced-opc", "made"): "-colour-b"}
 
 # Each product's questions, in the order of its `faq` (the keys name the files and the exports).
 PRODUCTS = {
@@ -43,7 +48,11 @@ PRODUCTS = {
         "nuricell",
         ["take", "month", "capsule", "made", "studied", "doctor", "pregnancy", "refund"],
     ),
-    "advanced-opc": ("opc", ["what", "take", "month", "capsule", "studied", "doctor"]),
+    # Advanced OPC Formula's two new ones (its launch pass, the same day): `TAKES` above.
+    "advanced-opc": (
+        "opc",
+        ["what", "take", "month", "capsule", "made", "studied", "doctor", "refund"],
+    ),
     "green-bee-propolis": (
         "propolis",
         ["take", "month", "capsule", "bees", "studied", "pregnancy"],
@@ -59,11 +68,12 @@ PRODUCTS = {
 }
 
 
-# A question whose painting is a later take than its product's colour pass: (slug, key) -> (the
-# take's name after the prefix, its version). Nature Calm's clinical-trial question without its
-# lavender sprig (Mo picked B, November 27, 2026: no lavender anywhere on the page, since Nature Calm
-# has none): the open book and hand lens, nothing growing.
-TAKE = {("nature-calm", "studied"): ("studiednl-colour-a", 3)}
+# Nature Calm's clinical-trial question without its lavender sprig (Mo picked B, November 27, 2026:
+# no lavender anywhere on the page, since Nature Calm has none): take
+# nature-calm-studiednl-colour-a (the open book and hand lens, nothing growing), shipped as v3
+# (`VERSIONS`: a question's own version, when its picture changed after its product's colour pass).
+TAKES[("nature-calm", "studied")] = "nl-colour-a"
+VERSIONS = {("nature-calm", "studied"): 3}
 
 
 def crop_box(out: np.ndarray) -> tuple[int, int, int, int]:
@@ -129,9 +139,9 @@ for slug, (prefix, keys) in PRODUCTS.items():
     lines.append(f"  {camel(prefix)}: {{")
     suffix, version = COLOUR.get(slug, ("", VERSION))
     for key in keys:
-        take, ver = TAKE.get((slug, key), (f"{key}{suffix}", version))
-        picture = ink(HERE / "originals" / f"{prefix}-{take}.png")
-        name = f"q-{key}-v{ver}.webp"
+        take = TAKES.get((slug, key), suffix)
+        picture = ink(HERE / "originals" / f"{prefix}-{key}{take}.png")
+        name = f"q-{key}-v{VERSIONS.get((slug, key), version)}.webp"
         picture.save(out_dir / name, quality=82, method=6)
         size = (out_dir / name).stat().st_size // 1024
         print(f"{slug}/{name} {picture.width}x{picture.height} {size} KB")

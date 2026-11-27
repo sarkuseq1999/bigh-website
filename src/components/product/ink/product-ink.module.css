@@ -864,6 +864,18 @@
 }
 
 /* The Why chapter's figures (2% / 20%), as a list of terms. */
+/* What a day costs, as a plain line under a chapter's lead when the chapter already has its big
+   figure (Advanced OPC Formula's sum, November 26, 2026). */
+.page p.dayCostLine {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+  max-width: 26em;
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
 .page dl.factList {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1113,6 +1125,31 @@
   display: block;
   color: var(--muted);
   font-size: 15px;
+}
+
+/* A journal's name never breaks inside itself ("J" over "Psychopharmacol" on a phone, November 26,
+   2026). On a phone the journal has its own line under the kind of study, with no dot (a line that
+   began or ended on the dot read as a slip). */
+.page .meta .journal {
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .page .meta .metaDot {
+    display: none;
+  }
+
+  .page .meta .journal {
+    display: block;
+  }
+}
+
+/* Advanced OPC Formula's lines sit flush under their heading, as its sources line and Dr. Wang's
+   title do (its launch pass, November 26, 2026: indented between two flush lines they read as a
+   slip). */
+.page [data-product-ink="advanced-opc"] p.text,
+.page [data-product-ink="advanced-opc"] p.personNote {
+  padding-left: 0;
 }
 
 .page .toggle {

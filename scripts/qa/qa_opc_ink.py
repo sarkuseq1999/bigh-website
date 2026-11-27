@@ -16,13 +16,18 @@ Sections (all, or --only=a,b):
               under the last grass, no sideways scroll; without scripts too; Green Bee Propolis keeps
               its own opening
   chapters    overview, why, inside, research, people, daily, buy; each its own painting; "thirteen
-              ingredients"; 300 mg; What's inside paints the nine plants; Dr. Wang's words with a work painting captioned Illustration; the
-              painted sum; every study; the questions, their six paintings in colour
+              ingredients"; 300 mg; What's inside as a field guide (November 19, 2026): the nine plants
+              each on its own plate, and since its launch pass (November 26) no label, index or third
+              grape bunch over it, the amounts in the title face, the label's other lines as one card;
+              Dr. Wang's words with a work painting captioned Illustration; the painted sum, then the
+              label's direction, the day's cost as a plain line (one big figure) and the storage line;
+              "Five studies, in plain words." over five studies; the 45 days at the last Add to cart;
+              the questions, their eight paintings in colour (where it is made, the refund)
   spread      the Why painting (Mo picked B, November 17, 2026: grapes and a cut grape): the gold
               waits, then spreads from the seeds; plain brown seeds before, gold leaf after, and no
               gold anywhere but the seeds; reduced motion and no script: gold from the first paint;
               no band of light on the seeds (plain gold leaf at rest)
-  multiply    every painting multiplies onto the paper with no box
+  multiply    every painting multiplies onto the paper with no box (What's inside: its nine plates)
   buy         the real bottle (advanced-opc.png) stands inside the scene, centred; the front layer
               multiplies over its foot and changes nothing beside it; captioned; Add to cart
   size        both bottles exactly NuriCell's size (1440, 1024, 390)
@@ -57,7 +62,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 SLUG = "advanced-opc"
 PATH = f"/en/products/{SLUG}"
 CHAPTERS = ["overview", "why", "inside", "research", "people", "daily", "buy"]
-PAINTED = ["why", "inside", "research", "people", "daily"]
+# What's inside has no chapter painting since November 19, 2026: its nine plants are plates.
+PAINTED = ["why", "research", "people", "daily"]
 PREFETCH_CSS = re.compile(r"was preloaded using link preload but not used")
 # next dev (Turbopack, Next 16.2.6) logs a 404 for one chunk preload on old-template pages; this page
 # has none, but the dev server is excused the same way qa_nuricell_ink.py excuses it.
@@ -198,16 +204,64 @@ EXPECT = [
     "Grape seed extract",
     "Selenium",
     "Amounts per serving of 2 capsules, as printed on the Advanced OPC Formula label.",
-    "Other ingredients: rice flour, magnesium stearate and silica.",
+    "Each line describes the ingredient in general.",
+    "green tea 45% and black tea 20% polyphenols",
+    "Also on the label",
+    "Rice flour, magnesium stearate and silica",
+    "Vegetarian: hydroxypropyl methylcellulose (HPMC)",
+    "Vegan, non-GMO and gluten free",
+    "Natural pigments called anthocyanins give it its deep color.",
+    "A fat-soluble antioxidant, in its natural form.",
+    "the most common one in American diets",
+    "Five studies, in plain words.",
     "These studies are about antioxidants and this formula",
+    "Systematic review",
+    "Nine trials, pooled: grape seed extract lowered systolic blood pressure, the top number, by about 1.5 points",
+    "130 adults with raised heart risk took 200 mg of pine bark extract a day, eight times the pine bark in this formula",
+    "1,641 people with 10 long-term conditions",
+    "Nat Rev Mol Cell Biol",
     "Dr. Iris Wang",
     "Formulation guidance",
-    "In animal studies with Dr. Liu, she has researched oxidative damage",
+    "chief scientific advisor, she studied oxidative damage in animals in the 1990s",
+    "Vitamins & selenium",
+    "Antioxidants: how they work in the body",
+    "Small effects, in short trials at their own doses, not this formula’s 25 mg.",
+    "1 to 2 a day",
+    "Advanced OPC Formula was formulated under her guidance.",
+    "60 days at 2 capsules a day, or 120 days at 1.",
+    "hydroxypropyl methylcellulose (HPMC), made from plant cellulose. The other ingredients",
+    "Each study says what kind of study it was.",
+    "Keep out of reach of children.",
     "One bottle, two months.",
+    "Take 1 to 2 capsules once a day, with or after a meal, or as your healthcare professional advises.",
+    "$1.08 a day, at $65 a bottle.",
+    "Store in a cool, dry place.",
     "Take 1 to 2 capsules once a day, with or after a meal.",
+    "45 days to decide. Not right for you? Send it back for a refund.",
     "Formulated under the guidance of Dr. Iris Wang.",
     "What does OPC mean?",
+    "Where is Advanced OPC Formula made?",
+    "In California, by a GMP-certified manufacturer.",
+    "What if Advanced OPC Formula isn’t right for me?",
+    "You have 45 days to decide. If it isn’t right for you, send it back for a full refund",
     "These statements have not been evaluated by the Food and Drug Administration.",
+]
+# Off the page since its launch pass (November 26, 2026): the typewriter label over What's inside
+# (the product's name), its "In this chapter" index, the green tea line without its percent sign,
+# the research list's "Cochrane review · Cochrane"; then the copy edit's slips (a count under 10 in
+# words, an answer about animal studies on a page that shows none, jargon).
+GONE_LAUNCH = [
+    "How do I take Advanced OPC Formula?",
+    "how they really work",
+    "Vitamins & minerals",
+    "In this chapter",
+    "Vitis vinifera\n",
+    "green tea 45 and",
+    "Cochrane review · Cochrane",
+    "ten long-term",
+    "in people or in animals",
+    "A null result",
+    "or longer if you take 1",
 ]
 
 
@@ -225,9 +279,58 @@ def chapters(browser):
     rows = page.locator('[data-chapter="inside"] tbody tr').count()
     check("chapters: thirteen ingredient rows", rows == 13, f"{rows}")
     check("chapters: 300 mg", page.locator('[data-chapter="inside"]').get_by_text("300").count() >= 1)
-    # What's inside shows the nine plant sources (Mo picked B, November 17, 2026), not the six in ink.
-    plants = page.locator('[data-chapter="inside"] figure img[src*="plants-"]').count()
-    check("chapters: What's inside paints the nine plants", plants == 1, f"{plants}")
+    # What's inside as a field guide (November 19, 2026): the nine plant sources (Mo picked B,
+    # November 17) each on its own plate.
+    plates = page.evaluate("""() => [...document.querySelectorAll('[data-chapter="inside"] ol li img')]
+        .map((i) => decodeURIComponent(i.currentSrc || i.src).split('url=').pop().split('&')[0])""")
+    check("chapters: What's inside paints the nine plants, each on its own plate",
+          len(plates) == 9 and len(set(plates)) == 9 and all("/field-v1/" in s for s in plates), ", ".join(plates))
+    # Its launch pass (November 26, 2026): no label over its heading (Mo, November 16), no index,
+    # no third bunch of grapes beside the heading; the amounts and numerals in the title face; the
+    # label's other lines as one card.
+    field = page.evaluate("""() => { const c = document.querySelector('[data-chapter="inside"]');
+        const h = c.querySelector('h2'); const before = [];
+        for (let e = h.previousElementSibling; e; e = e.previousElementSibling) before.push(e.textContent.trim());
+        const fonts = [...c.querySelectorAll('*')].map((e) => getComputedStyle(e).fontFamily);
+        const ink = getComputedStyle(h).color;
+        const amounts = [...c.querySelectorAll('[class*=amount]')].map((e) => getComputedStyle(e).color);
+        const weights = [...new Set([...c.querySelectorAll('*')].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+          .map((e) => getComputedStyle(e).fontWeight))];
+        const coloured = [...c.querySelectorAll('h2 *, h3, h3 *, h4, p, dt, dd, summary, summary *, th, td')]
+          .filter((e) => e.offsetParent && !e.closest('[class*=gold]') && ![ink, getComputedStyle(c.querySelector('p[class*=intro]')).color].includes(getComputedStyle(e).color))
+          .map((e) => e.textContent.trim().slice(0, 20));
+        const toggle = c.querySelector('summary [class*=toggle]');
+        const card = c.querySelector('[data-label-card]');
+        return { before, nav: c.querySelectorAll('nav').length, grapes: c.querySelectorAll('img[src*="grape-study"]').length,
+                 courier: fonts.filter((f) => /courier|monospace|georgia/i.test(f)).length,
+                 amounts: amounts.length, inInk: amounts.filter((col) => col === ink).length, weights, coloured,
+                 toggle: toggle ? getComputedStyle(toggle).borderRadius : null,
+                 edges: card ? [card.getBoundingClientRect().left, h.getBoundingClientRect().left] : null,
+                 terms: card ? [...card.querySelectorAll('dt')].map((e) => e.textContent.trim()) : null,
+                 made: card ? card.querySelector('dt:last-of-type + dd')?.textContent.trim() : null }; }""")
+    check("chapters: What's inside starts with its heading (no label over it)", not field["before"], "; ".join(field["before"]))
+    check("chapters: What's inside has no index and no third grape bunch", field["nav"] == 0 and field["grapes"] == 0, f"nav {field['nav']}, grapes {field['grapes']}")
+    check("chapters: What's inside uses no typewriter or Georgia type", field["courier"] == 0, f"{field['courier']}")
+    # The site's type (DESIGN.md: Switzer at 400, 450 and 500; the Ink Interface Rule): after an
+    # independent review, November 26, 2026 (weight 740 headings, ochre amounts and toggle before).
+    check("chapters: What's inside's type at weights 400 to 500", set(field["weights"]) <= {"400", "450", "500"}, ", ".join(field["weights"]))
+    check("chapters: the amounts in ink", field["amounts"] == 13 and field["inInk"] == 13, f"{field['inInk']} of {field['amounts']}")
+    check("chapters: no colour in What's inside's type but the heading's gold", not field["coloured"], "; ".join(field["coloured"][:4]))
+    check("chapters: the full list opens with the round toggle", field["toggle"] == "50%", f"{field['toggle']}")
+    # The built site honours the shared card's justify-self: center (November 26, 2026): the card
+    # must start at the chapter's left edge, under the heading.
+    check("chapters: the label card at the chapter's left edge", field["edges"] and abs(field["edges"][0] - field["edges"][1]) <= 2, f"{field['edges']}")
+    check("chapters: the label card's four lines",field["terms"] == ["Other ingredients", "Capsule", "Dietary", "Made in"] and field["made"] == "U.S.A.", f"{field['terms']} {field['made']}")
+    heading = page.locator("#chapter-research-title").inner_text().strip()
+    count = page.locator("[data-study]").count()
+    words = {"Five": 5, "Six": 6, "Seven": 7, "Four": 4}
+    check("chapters: the research heading counts its studies", heading == "Five studies, in plain words." and words.get(heading.split()[0]) == count, f"{heading} / {count}")
+    # How to take it: one big figure (the painted sum); the day's cost a plain line, from the price.
+    daily = page.evaluate("""() => { const c = document.querySelector('[data-chapter="daily"]'); const d = c.querySelector('[data-day-cost]');
+        return { tag: d && d.tagName, text: d && d.textContent.trim(), figures: c.querySelectorAll('[class*=figureNumber]').length }; }""")
+    check("chapters: the day's cost is a plain line under the sum", daily["tag"] == "P" and daily["figures"] == 0 and daily["text"] == f"${65 / 60:.2f} a day, at $65 a bottle.", f"{daily}")
+    promise = page.locator('[data-chapter="buy"] [data-buy-promise]')
+    check("chapters: the 45 days at the last Add to cart", promise.count() == 1 and "45 days" in promise.inner_text(), "")
     people = page.locator('[data-chapter="people"]')
     check("chapters: Dr. Wang's painting is of her work, captioned Illustration",
           people.locator("figure[data-picture] figcaption").inner_text().strip() == "Illustration"
@@ -253,17 +356,21 @@ def chapters(browser):
     )
     missing = [e for e in EXPECT if e not in text]
     check("chapters: the page's words", not missing, "; ".join(missing))
-    # The six question paintings are in colour (v2, Mo picked A, November 17, 2026; the capsule one
-    # two closed capsules on a leaf, no powder).
+    # The question paintings are in colour (v2, Mo picked A, November 17, 2026; the capsule one two
+    # closed capsules on a leaf, no powder); two more since the launch pass (November 26): where it
+    # is made and the refund.
     qs = page.evaluate("""() => [...document.querySelectorAll('#questions img')].map((i) => decodeURIComponent(i.currentSrc || i.src).split('/').pop().split('&')[0])""")
     old_q = [q for q in qs if not q.endswith("-v2.webp")]
-    check("chapters: the question paintings in colour", len(set(qs)) == 6 and not old_q, ", ".join(sorted(set(qs))))
+    # Seven since the review (the dose question repeated the daily chapter word for word).
+    check("chapters: the seven question paintings in colour", len(set(qs)) == 7 and not old_q and {"q-made-v2.webp", "q-refund-v2.webp"} <= set(qs) and "q-take-v2.webp" not in qs, ", ".join(sorted(set(qs))))
     # No small label over a chapter's heading (Mo, November 16, 2026; NuriCell's since October 26):
     # each chapter starts with its heading; the buy chapter's line is the product's tagline.
     labels = page.evaluate("""() => [...document.querySelectorAll('[data-chapter]:not([data-chapter="overview"]):not([data-chapter="buy"]) [data-words] > p[class*="label"]')].map((p) => p.textContent.trim())""")
     check("chapters: no small label over the chapters' headings", not labels, "; ".join(labels))
     gone = [g for g in GONE if g in text]
     check("chapters: the old labels are gone", not gone, "; ".join(gone))
+    gone = [g for g in GONE_LAUNCH if g in text]
+    check("chapters: the launch pass's leftovers are gone", not gone, "; ".join(gone))
     studies = page.locator("[data-study]").count()
     check("chapters: all five studies", studies == 5, f"{studies}")
     alts = page.evaluate("() => [...document.querySelectorAll('main figure img[alt]')].map(i => i.alt).filter(Boolean)")
@@ -361,6 +468,8 @@ def multiply(browser):
         inside, outside = patch(img, x + 2, y + 2), patch(img, max(0, x - 14), y + 2)
         diff = max(abs(a - b) for a, b in zip(inside, outside))
         check(f"multiply {chapter}: no box at its corner", diff <= 6, f"{inside} vs {outside}")
+    blends = page.evaluate("""() => [...document.querySelectorAll('[data-chapter="inside"] ol li img')].map((i) => getComputedStyle(i).mixBlendMode)""")
+    check("multiply inside: the nine plates multiply onto the paper", len(blends) == 9 and set(blends) == {"multiply"}, ", ".join(blends))
     ctx.close()
 
 
@@ -459,7 +568,9 @@ def layout(browser):
         check(f"{tag}: no sideways scroll", wide <= 0, f"{wide}px")
         bad = page.evaluate(
             """([two, right]) => [...document.querySelectorAll('[data-chapter]:not([data-chapter="overview"])')].map(c => {
-                 const f = c.querySelector('figure[data-picture]').getBoundingClientRect();
+                 const figure = c.querySelector('figure[data-picture]');
+                 if (!figure) return c.dataset.chapter === 'inside' ? null : c.dataset.chapter;
+                 const f = figure.getBoundingClientRect();
                  const t = c.querySelector('[data-words]').getBoundingClientRect();
                  const ok = !two ? f.bottom <= t.top + 1
                    : right.includes(c.dataset.chapter) ? t.right <= f.left + 1 : f.right <= t.left + 1;
@@ -499,10 +610,17 @@ def languages(browser):
         tag = f"languages {locale}"
         check(f"{tag}: 200", response is not None and response.status == 200)
         check(f"{tag}: no console errors", not errors, "; ".join(errors[:2]))
-        heading = page.locator("#chapter-inside-title").inner_text().strip()
+        # Its two halves are blocks since November 19, 2026 (a line break, not a space, between them).
+        heading = " ".join(page.locator("#chapter-inside-title").inner_text().split())
         check(f"{tag}: the thirteen-ingredient heading as NuriCell's (English for now)", heading == HEADING, heading)
         english = page.evaluate("() => [...document.querySelectorAll('main figure img[alt]')].map(i => i.alt).filter(a => /painted in/.test(a))")
         check(f"{tag}: the paintings described in {locale}", not english, "; ".join(english[:2]))
+        # The launch pass's heading and label card (November 26, 2026) in the page's language.
+        research = page.locator("#chapter-research-title").inner_text().strip()
+        card = page.locator('[data-chapter="inside"] [data-label-card] dd').all_inner_texts()
+        check(f"{tag}: the research heading and the label card translated",
+              research != "Five studies, in plain words." and len(card) == 4 and "U.S.A." not in card and "Rice flour, magnesium stearate and silica" not in card,
+              f"{research} / {card}")
         ctx.close()
 
 
