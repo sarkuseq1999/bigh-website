@@ -5,10 +5,38 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Advanced OPC Formula, ready for launch, November 26-27, 2026 (Claude Code; pushed to `main`
+  on Mo's "Yes, push it" of November 27; the deployment, the demo alias and the public checks are
+  in [the public demo log](public-demo.md)).** Mo's goal: the page ready to go live, its
+  "aesthetic, content, marketing, UI, design ... superb" (Add to cart comes later). Built apart
+  (branch `opc-superb`, then `opc-release` on `origin/main` `8a119338`, Propolis round two)
+  because the Turmerific, NuriCell and Propolis sessions were editing this folder at the same
+  time. Scores before (visitor photos, 1440 and 390): opening 8.5, why 8, inside 6.5, research
+  7.5, Dr. Wang 7.5, daily 6.5, buy 8, questions 8.5. A copy editor and then an independent
+  reviewer (subagents) went over it; the reviewer scored the first version 7, mostly for "What's
+  inside" breaking DESIGN.md's type (weights 740/680, ochre amounts and toggle); fixed. Claude's
+  score after: 8.5. Changes and reasons: `docs/DESIGN-DECISIONS.md` ("Advanced OPC Formula, ready
+  for launch", points 1-8); notes `reference/ink-pages/mockups/opc-superb/README.md`; review page
+  Mo saw `reference/ink-pages/mockups/opc-superb/review/`. Shared code touched (the other pages
+  render as before, their checkers green): `daily.tsx` (a chapter with its sum says the day's
+  cost as a plain line, `.dayCostLine`), `research.tsx` + `product-ink.module.css` (a journal
+  name never breaks inside itself; on phones it has its own line; OPC's lines flush),
+  `opening.tsx` + `product-types.ts` (`serving.perDay`, "1 to 2 a day"), `build_questions.py`
+  (`TAKES`, two OPC questions). New strings m1400-m1408 (draft translations;
+  `reference/ink-pages/opc/copy_launch.py`). `qa_opc_ink` brought up to the November 19 redesign
+  (it had crashed since) and this pass. Release build (`npm run build` + `npm start`, one checker
+  at a time): `qa_opc_ink` 331/331, `qa_propolis_ink` 365/365,
+  `qa_turmerific_ink` 269/269, `qa_nature_calm_ink` 273/273, `qa_nuricell_ink` 715/715, and on
+  November 27 (the same code over `8a119338`) `qa_opc_ink` 331/331, `qa_home_ink` 291/291, `qa_nav`
+  326/326. Lint, type-check and prettier clean on the changed files. **Waiting on
+  Mo:** the trial answer's plain "No" (all five pages), whether the red wine extract is
+  alcohol-free. For his lawyer: the approved bottle photo says "Organic" and "Super Antioxidant".
+
 - **Green Bee Propolis, round two, built November 26, 2026 (Claude Code; LIVE since November 27,
   when Mo said "Push it live": `main` `8a119338`, production `dpl_6szD6QW46EXzoYdR3cHs5Kdtr3DZ`,
-  the demo alias on it; the public checks are in [the public demo log](public-demo.md)).** Round
-  one went live the day before (the entry after NuriCell's). Mo's goal asks
+  the demo alias on it until Advanced OPC's release half an hour later, which contains it; the
+  public checks are in [the public demo log](public-demo.md)).** Round one went live the day
+  before (the entry after NuriCell's). Mo's goal asks
   for "superb", and Claude's own 8.5 is not proof, so an independent reviewer (a subagent, given
   only the 27 live screens, `PRODUCT.md` and `DESIGN.md`) scored the live page: 7.5, with a list
   of defects. Fixed here, each a small flaw a visitor could read as a slip: the opening's two

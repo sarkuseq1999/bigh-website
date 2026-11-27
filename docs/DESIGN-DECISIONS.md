@@ -493,6 +493,70 @@ These sit on top of `DESIGN.md`.
   capsule was his October 16 pick "for now". `capsule-v3`, cut from the colour dish painting.
   Still Mo's: a credit line under the opening's first Add to cart, a study line to close "Why
   green propolis", the trial answer's plain "No".
+- **Advanced OPC Formula, ready for launch (Mo's goal, November 26, 2026: its "aesthetic,
+  content, marketing, UI, design ... superb"; Add to cart comes later).** Claude's choices after an
+  honest look at every screen (desktop and phone); Mo saw them on the review page and said
+  "Yes, push it" (November 27, 2026). The opening, the gold seeds, the research lens, Dr. Wang's
+  mortar, the plate and the buy scene are unchanged. Changed: (1) "What's inside" (the field
+  guide of November 19) loses what broke the site's rules: the small typewriter line over its
+  heading (the product's name; no labels over product chapter headings), the "In this chapter"
+  index in the same typewriter type, and a third bunch of grapes beside the heading (the Why
+  chapter's grapes are one screen up, the red wine plate's one screen down); the label's line
+  now sits at the heading's foot on the right; the amounts and the I./II. numerals lose Georgia
+  italic (their type: (8) below); the full ingredient list is 15px on phones
+  (13px before); the label's other lines are one block, "Also on the label" (other ingredients,
+  the HPMC capsule, "Vegan, non-GMO and gluten free", "Made in U.S.A.": the label's words only,
+  the card's title says so), with "Each line describes the ingredient in general..." said once under the lines it
+  speaks of. The label's "Organic", "100% natural" and "Supports ..." lines are left out (claims
+  the page cannot show; Mo's and his lawyer's call). (2) The research heading is "Five studies,
+  in plain words." (as Green Bee Propolis's seven), and the Cochrane review reads "Systematic
+  review · Cochrane", not "Cochrane review · Cochrane"; a journal's name never breaks inside
+  itself on a phone (all product pages). (3) "How to take it" keeps its painted sum as its one
+  big figure, then the label's direction in full as its lead, what a day costs as a plain line
+  ("$1.08 a day, at $65 a bottle", worked out from the shop's price at the sum's 2 capsules) and
+  "Store in a cool, dry place." (4) "45 days to decide. Not right for you? Send it back for a
+  refund." under the page's last Add to cart. (5) Two new questions with Codex paintings in the
+  page's color: "Where is Advanced OPC Formula made?" (California, by a GMP-certified
+  manufacturer; a wild grapevine on a split-rail fence in the golden hills) and "What if it
+  isn't right for me?" (the 45 days, as the returns page says them; a parcel tied with twine by a
+  grape leaf). (6) The tea line quotes the bottle's own "green tea 45%". (7) A copy editor's pass
+  (a subagent; its study points checked against the abstracts at Europe PMC): the caution ends
+  with the label's "Keep out of reach of children."; "10 long-term conditions" (10 and up in
+  figures); the trial question's answer says "Each study says what kind of study it was." (no
+  animal studies on this page; the plain "No" stays Mo's call on all five pages); three shared
+  studies get this page's own notes (`OWN_NOTES`; the homepage keeps its wording): the pine bark
+  trial says who took part and its 200 mg ("eight times the pine bark in this formula") in place
+  of "A null result, shown because honesty matters", the grape seed pooling gives its small
+  numbers (about 1.5 points, 1.4 beats a minute) in place of "modest" twice, Halliwell's review
+  is in "Nat Rev Mol Cell Biol" and no longer says what its abstract does not ("weaker than the
+  marketing"); bilberry's anthocyanins are "natural pigments"; vitamin E is "in its natural form"; gamma-tocopherol is the most common form "in American diets", not "in vegetable oils";
+  "60 days at 2 capsules a day, or 120 days at 1"; Dr. Wang's research comes first ("formulated
+  under her guidance" read twice under "Formulation guidance"). (8) An independent reviewer (a
+  subagent, from the built site's photos) scored the page 7; fixed from its list: "What's inside"
+  now keeps DESIGN.md's type (Switzer at 400 to 500 only: its headings were 740 and 680 with
+  tight tracking; the chapter heading takes every chapter's heading style) and the Ink Interface
+  Rule (amounts, numerals and the full list's toggle in ink, the toggle the studies' round one;
+  the one colour in its type is the heading's "13 ingredients." in the site's gold ink); the
+  label's lines are rows on the chapter's hairlines, not a half-width box; "Vitamins & selenium"
+  (one mineral); OPC's lines sit flush under their headings (the shared 22px indent read as a
+  slip between flush lines; Advanced OPC only, the other product pages keep it); on phones a
+  study's journal has its own line under its kind, no dot (all product pages); the opening card
+  says "1 to 2 a day" as the label does (`serving.perDay`); the dose question is gone (its
+  answer was the daily chapter's lead word for word); Dr. Wang's line names "Dr. Jiankang Liu,
+  BiGH's chief scientific advisor" and "in the 1990s" (her 1994 and 1996 studies with him; her
+  public name only, as RESEARCH-NOTES.md asks); the grape seed pooling says its trials used
+  their own doses, not this formula's 25 mg; Halliwell's title is "Antioxidants: how they work in
+  the body" on this page. Left for Mo from that review: the approved bottle photo itself says
+  "Organic", "Super Antioxidant", "Support Healthy Aging" and "Promotes Well Being" (the words
+  avoid these; for his lawyer, with the opening's approved "Focused on your cells."); the trial
+  answer's plain "No"; whether the red wine extract is alcohol-free (ask the maker before saying
+  anything). Not changed (shared by all product pages, live and approved): the caution after
+  "More from BiGH", the "Illustration" captions' place, the buy box's centred refund line.
+  `advanced-opc.ts`, `opc-inside.tsx`, `opc-inside.module.css`, `daily.tsx` (the plain day-cost
+  line when a chapter has its sum), `research.tsx`, `opening.tsx`, `product-ink.module.css`;
+  pictures `reference/ink-pages/questions/` (`paint_new_opc.sh`,
+  `build_questions.py` `TAKES`); translations `reference/ink-pages/opc/copy_launch.py`; before and
+  after `reference/ink-pages/mockups/opc-superb/`.
 - **FDA footer sign: the redwood park sign, on every page (Mo, October 19, 2026).** The brown
   trail sign (October 13) and the taupe sign (October 18) looked drawn (pen outlines, wood grain)
   next to the homepage's soft ink wash. After trying painted signs on real pages, Mo liked the

@@ -53,7 +53,9 @@ function TemplateResearch({ product }: { product: InkProduct }) {
                 <span>
                   <span className={styles.studyTitle}>{copy(study.title)}</span>
                   <span className={styles.meta}>
-                    {copy(study.kind)} · {study.journal}
+                    {copy(study.kind)}
+                    <span className={styles.metaDot}> · </span>
+                    <span className={styles.journal}>{study.journal}</span>
                   </span>
                 </span>
                 <span className={styles.toggle} aria-hidden="true">

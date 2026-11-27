@@ -1,0 +1,439 @@
+<title>OPC Launch Review</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
+/>
+<style>
+  /* Layout: one reading column for a phone; each change is a short note, then one picture frame
+     with a Before / After switch (same frame, so the eye sees only what changed). */
+  :root {
+    --bg: #f6f7f2;
+    --panel: #ffffff;
+    --fg: #1b1e17;
+    --muted: #5b6152;
+    --line: #d9dccf;
+    --accent: #5a6b1f;
+    --accent-fg: #ffffff;
+    --good: #2f6b3a;
+    --warn: #8a5a00;
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14160f;
+      --panel: #1d2017;
+      --fg: #eef0e6;
+      --muted: #a9af9c;
+      --line: #343829;
+      --accent: #b9cc6a;
+      --accent-fg: #14160f;
+      --good: #8fd09a;
+      --warn: #e6b862;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14160f;
+    --panel: #1d2017;
+    --fg: #eef0e6;
+    --muted: #a9af9c;
+    --line: #343829;
+    --accent: #b9cc6a;
+    --accent-fg: #14160f;
+    --good: #8fd09a;
+    --warn: #e6b862;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 56px;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    gap: 36px;
+  }
+  h1,
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  h2 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  p {
+    margin: 0;
+  }
+  .lede {
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .scores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .score {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .score b {
+    display: block;
+    font-family: var(--display);
+    font-size: 34px;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .score span {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .score.after b {
+    color: var(--good);
+  }
+  section {
+    display: grid;
+    gap: 12px;
+  }
+  .tag {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  ul.plain {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+  }
+  .frame {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .switch {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .switch .where {
+    color: var(--muted);
+    margin-right: auto;
+  }
+  .switch button {
+    font: inherit;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .switch button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .switch button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .pair {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 620px) {
+    .pair.phones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .choice {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    display: grid;
+    gap: 10px;
+  }
+  .choice ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .choice li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .choice li b {
+    font-family: var(--display);
+  }
+  .pick {
+    color: var(--good);
+    font-weight: 600;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .mini {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .mini figure {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .mini img {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .mini figcaption {
+    font-size: 15px;
+  }
+</style>
+<main>
+  <header>
+    <p class="tag">Advanced OPC Formula · November 26, 2026</p>
+    <h1>The OPC page, before and after</h1>
+    <p class="lede">
+      I looked at every screen like a first-time visitor, on a computer and a phone. Five parts were
+      weak, and some words were off. I fixed them. Nothing is live yet.
+    </p>
+  </header>
+
+  <div class="scores">
+    <div class="score">
+      <b>7.5</b>
+      <span>Before, out of 10</span>
+    </div>
+    <div class="score after">
+      <b>8.5</b>
+      <span>Now, out of 10</span>
+    </div>
+  </div>
+
+  <section>
+    <p class="tag">Fix 1 · What's inside</p>
+    <h2>The busiest chapter, calmed down</h2>
+    <ul class="plain">
+      <li>Before: a small typewriter label over the heading (you said no labels over headings), an “In this chapter” menu, a third bunch of grapes, and two loose grey notes at the end.</li>
+      <li>Now: the heading comes first, in the same style as every other chapter. Bold, squeezed type and gold numbers are gone: the site's rule is ink type, color only in the paintings.</li>
+      <li>New facts from the bottle's label, as tidy rows: vegan, non-GMO, gluten free, made in the U.S.A.</li>
+    </ul>
+    <div class="pair">
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Computer</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/inside-1440-before.jpg" alt="What's inside on a computer, before: a typewriter label, a chapter menu and a grape bunch beside the heading" hidden />
+        <img data-kind="after" src="img/inside-1440-after.jpg" alt="What's inside on a computer, after: the heading first and one label card at the end" />
+      </div>
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Phone (top of the chapter)</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/inside-390-before.jpg" alt="What's inside on a phone, before" hidden />
+        <img data-kind="after" src="img/inside-390-after.jpg" alt="What's inside on a phone, after" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 2 · How to take it</p>
+    <h2>It now says something new</h2>
+    <ul class="plain">
+      <li>Before: the painted sum, then the same short line the buy box says.</li>
+      <li>Now: the label's full direction, then “$1.08 a day, at $65 a bottle.” and “Store in a cool, dry place.”</li>
+      <li>The cost is worked out from the shop's price, so it changes by itself if the price does.</li>
+    </ul>
+    <div class="pair">
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Computer</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/daily-1440-before.jpg" alt="How to take it on a computer, before: the sum and one short line" hidden />
+        <img data-kind="after" src="img/daily-1440-after.jpg" alt="How to take it on a computer, after: the full direction, the cost of a day and how to store it" />
+      </div>
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Phone</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/daily-390-before.jpg" alt="How to take it on a phone, before" hidden />
+        <img data-kind="after" src="img/daily-390-after.jpg" alt="How to take it on a phone, after" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 3 · The research</p>
+    <h2>“Five studies, in plain words.”</h2>
+    <ul class="plain">
+      <li>Same heading style as Green Bee Propolis.</li>
+      <li>Each study now says who took part, the dose next to this formula's, and the result in plain numbers. I checked each one against the real study summary.</li>
+    </ul>
+    <div class="frame" data-flip>
+      <div class="switch">
+        <span class="where">Computer</span>
+        <button type="button" data-show="before" aria-pressed="false">Before</button>
+        <button type="button" data-show="after" aria-pressed="true">After</button>
+      </div>
+      <img data-kind="before" src="img/research-1440-before.jpg" alt="The research on a computer, before" hidden />
+      <img data-kind="after" src="img/research-1440-after.jpg" alt="The research on a computer, after: Five studies, in plain words" />
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 4 · Buy</p>
+    <h2>The 45 days again at the last Add to cart</h2>
+    <div class="frame" data-flip>
+      <div class="switch">
+        <span class="where">Computer</span>
+        <button type="button" data-show="before" aria-pressed="false">Before</button>
+        <button type="button" data-show="after" aria-pressed="true">After</button>
+      </div>
+      <img data-kind="before" src="img/buy-1440-before.jpg" alt="The buy chapter, before" hidden />
+      <img data-kind="after" src="img/buy-1440-after.jpg" alt="The buy chapter, after: 45 days to decide under Add to cart" />
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 5 · Questions</p>
+    <h2>Two questions buyers ask, each with its own painting</h2>
+    <div class="mini">
+      <figure>
+        <img src="img/q-made.jpg" alt="A wild grapevine on an old split-rail fence in golden California hills" />
+        <figcaption><b>Where is it made?</b> In California, by a GMP-certified maker.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/q-refund.jpg" alt="A parcel tied with twine beside a grape leaf" />
+        <figcaption><b>What if it isn't right for me?</b> 45 days, full refund.</figcaption>
+      </figure>
+    </div>
+    <div class="frame" data-flip>
+      <div class="switch">
+        <span class="where">Computer</span>
+        <button type="button" data-show="before" aria-pressed="false">Before</button>
+        <button type="button" data-show="after" aria-pressed="true">After</button>
+      </div>
+      <img data-kind="before" src="img/questions-1440-before.jpg" alt="The questions, before: six" hidden />
+      <img data-kind="after" src="img/questions-1440-after.jpg" alt="The questions, after: eight" />
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 6 · Words</p>
+    <h2>A copy editor read every line</h2>
+    <ul class="plain">
+      <li>Added the label's “Keep out of reach of children.”</li>
+      <li>One answer mentioned animal studies. This page has none, so it now says what kind each study is.</li>
+      <li>Jargon out: “A null result”, “modest… modest”, “Anthocyanins” with no word on what they are.</li>
+      <li>The tea line now says “green tea 45%”, as the bottle prints it.</li>
+      <li>Dr. Wang: her research first, and Dr. Liu named in full.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="tag">Second opinion</p>
+    <h2>A fresh reviewer scored my first version 7. I fixed its list.</h2>
+    <ul class="plain">
+      <li>The ingredients chapter broke the site's type rules. Fixed (Fix 1).</li>
+      <li>Body lines sat oddly indented under their headings. Now flush.</li>
+      <li>On phones, study lines broke in odd places. Now the journal gets its own line.</li>
+      <li>The first screen said “2 a day”; the label says “1 to 2”. Now it matches.</li>
+      <li>One question repeated the dose word for word. Removed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="tag">Your call</p>
+    <h2>Three quick answers</h2>
+
+    <div class="choice">
+      <p><b>1. Start the trial answer with “No”?</b> “Has Advanced OPC Formula itself been tested in a clinical trial?” The answer talks around it.</p>
+      <p class="note">Same answer on all five product pages, so one word from you fixes five. (yes or no)</p>
+    </div>
+
+    <div class="choice">
+      <p><b>2. Is the red wine extract alcohol-free?</b> Some buyers will wonder. If you know it is, I'll say so on the page. If you don't know, I leave it.</p>
+    </div>
+
+    <div class="choice">
+      <p><b>3. Put it live?</b> Built and checked on this computer. Say “push” and it goes to the demo site.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Honest notes</p>
+    <h2>What still holds it at 8.5</h2>
+    <ul class="plain">
+      <li>No real customer words yet. Same on every product page.</li>
+      <li>The page never says plainly what it is for. The label's own “Support Healthy Aging*” waits for your lawyer.</li>
+      <li>For your lawyer too: the approved bottle photo itself says “Organic” and “Super Antioxidant”. The page's words avoid both.</li>
+      <li>In the other four languages most of this page is still English, as before. Only the new headings and the label card are translated (drafts).</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+  document.querySelectorAll("[data-flip]").forEach(function (frame) {
+    var buttons = frame.querySelectorAll("button[data-show]");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var kind = button.getAttribute("data-show");
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === button));
+        });
+        frame.querySelectorAll("img[data-kind]").forEach(function (img) {
+          img.hidden = img.getAttribute("data-kind") !== kind;
+        });
+      });
+    });
+  });
+</script>

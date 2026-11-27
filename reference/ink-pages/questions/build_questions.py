@@ -34,6 +34,11 @@ COLOUR = {
     "green-bee-propolis": ("-colour-a", 2),
     "nuricell": ("-colour-a", 2),
 }
+# A take other than the product's own suffix, for one question. Advanced OPC Formula's launch pass
+# (November 26, 2026) added "Where is it made?" (a wild grapevine on a split-rail fence, take b) and
+# "What if it isn't right for me?" (a parcel tied with twine beside a grape leaf, take a), new
+# pictures from paint_new_opc.sh.
+TAKES = {("advanced-opc", "made"): "-colour-b"}
 
 # Each product's questions, in the order of its `faq` (the keys name the files and the exports).
 PRODUCTS = {
@@ -43,7 +48,11 @@ PRODUCTS = {
         "nuricell",
         ["take", "month", "capsule", "made", "studied", "doctor", "pregnancy", "refund"],
     ),
-    "advanced-opc": ("opc", ["what", "take", "month", "capsule", "studied", "doctor"]),
+    # Advanced OPC Formula's two new ones (its launch pass, the same day): `TAKES` above.
+    "advanced-opc": (
+        "opc",
+        ["what", "take", "month", "capsule", "made", "studied", "doctor", "refund"],
+    ),
     "green-bee-propolis": (
         "propolis",
         ["take", "month", "capsule", "bees", "studied", "pregnancy"],
@@ -116,7 +125,8 @@ for slug, (prefix, keys) in PRODUCTS.items():
     lines.append(f"  {camel(prefix)}: {{")
     suffix, version = COLOUR.get(slug, ("", VERSION))
     for key in keys:
-        picture = ink(HERE / "originals" / f"{prefix}-{key}{suffix}.png")
+        take = TAKES.get((slug, key), suffix)
+        picture = ink(HERE / "originals" / f"{prefix}-{key}{take}.png")
         name = f"q-{key}-v{version}.webp"
         picture.save(out_dir / name, quality=82, method=6)
         size = (out_dir / name).stat().st_size // 1024
