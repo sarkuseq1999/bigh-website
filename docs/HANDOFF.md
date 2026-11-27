@@ -5,9 +5,9 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
-- **NuriCell's chapters in California color, November 26, 2026 (Claude Code; built and committed
-  on the branch `nuricell-superb`, not merged into `studio`, not pushed, not live: waiting for
-  Mo's yes).** Mo's goal that day: the NuriCell page ready to go live, its "aesthetic, content,
+- **NuriCell's chapters in California color, November 26, 2026 (Claude Code; pushed to `main`
+  on Mo's yes of the same day, "NuriCell only"; the deployment, the demo alias and the public
+  checks are in [the public demo log](public-demo.md)).** Mo's goal that day: the NuriCell page ready to go live, its "aesthetic, content,
   marketing, UI, design" superb (Add to cart is his, later). Claude's honest look at the live page
   (1440 and 390 px, scrolled like a visitor): 8.5. What held it back: its middle chapters were the
   site's last grey ink (between a color opening, the color bookshelf of November 20 and color
@@ -20,22 +20,22 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   [`DESIGN-DECISIONS.md`](DESIGN-DECISIONS.md), "NuriCell's chapters in California color".
   Review page for Mo (before and after, on the real page):
   https://claude.ai/artifact/H4Ys7Q5jBJf3NgocM9GKoE; the same pictures in
-  `reference/ink-pages/mockups/nuricell-colour/`. Built in a scratch worktree, because the Green
-  Bee Propolis session was working in this folder at the same time (it also edits `buy.tsx`,
-  `product-types.ts` and the catalogs: rebase this branch on its commit, take its catalogs and run
-  `python -X utf8 reference/ink-pages/nuricell/copy_colour.py` again). Checked on the branch's
+  `reference/ink-pages/mockups/nuricell-colour/`. Built in a scratch worktree (branch
+  `nuricell-superb`), because the Green Bee Propolis session was working in this folder at the
+  same time; rebased on its release (`main` `4cffc9bf`) before the push, the catalogs redone by
+  `python -X utf8 reference/ink-pages/nuricell/copy_colour.py`. Checked on the released tree's
   built site (`npm run build` + `npm start`), one suite at a time: `qa_nuricell_ink` 715/715 (new
-  sections `colour`, `buy_scene`, `new_questions`), `qa_home_ink` 291/291, `qa_nav` 326/326,
-  `qa_turmerific_ink` 269/269, `qa_nature_calm_ink` 273/273, `qa_propolis_ink` 345/345; lint,
-  type-check and prettier clean. `qa_opc_ink` gives the same result on this build as on the live
+  sections `colour`, `buy_scene`, `new_questions`), `qa_propolis_ink` 361/361, `qa_home_ink`
+  291/291, `qa_nav` 326/326; and on the tree before the last Propolis commit also
+  `qa_turmerific_ink` 269/269 and `qa_nature_calm_ink` 273/273; lint, type-check and prettier
+  clean. `qa_opc_ink` gives the same result on this build as on the live
   site, and that result is not green: its `chapters`, `multiply`, `layout` and `languages`
   sections have been stale since the November 19 redesign of Advanced OPC's ingredients (six
   failing lines and two crashes on the public demo too); its `buy` and `size` sections pass here.
   Someone should bring that checker in step with the page. Claude's score 9: no real customer
   reviews on the page, the opening painting a little soft on a wide 2x screen (as before), Add to
   cart still the placeholder, and the two new questions (like the other six) in English in every
-  language. To go live on Mo's yes: rebase on `studio` and `origin/main`, rebuild, run the suites
-  again, then push as AGENTS.md says.
+  language.
 - **Green Bee Propolis, ready for launch, November 26, 2026 (Claude Code; built and committed
   locally on `studio`, NOT pushed: waiting for Mo's yes).** Mo's goal: the page ready to go live,
   its "aesthetic, content, marketing, UI, design ... superb" (Add to cart comes later). Claude

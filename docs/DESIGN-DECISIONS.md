@@ -151,8 +151,9 @@ These sit on top of `DESIGN.md`.
 - **NuriCell's chapters in California color (Claude, November 26, 2026, on Mo's goal that day:
   "the aesthetic, content, marketing, UI, design of the NuriCell product page to be superb").**
   Built on the branch `nuricell-superb` and shown to Mo as one set, before and after, for one
-  yes, as the other four pages' sets were on November 17-18; Mo had not yet seen it when this was
-  written (change this line when he has). After the color bookshelf (November 20) NuriCell's
+  yes, as the other four pages' sets were on November 17-18 (review page
+  https://claude.ai/artifact/H4Ys7Q5jBJf3NgocM9GKoE); asked the same day whether to put it on
+  the public demo, Mo answered "NuriCell only", and it went live. After the color bookshelf (November 20) NuriCell's
   middle was the site's last grey ink: a color opening, then a grey lighthouse, grey ranch scenes,
   a color bookshelf, a grey bay. Every approved composition is kept; Codex repainted each in thin
   watercolor (`reference/ink-pages/nuricell/paint_colour.sh`, takes `<key>-colour-a`):
