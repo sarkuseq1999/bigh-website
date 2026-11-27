@@ -248,7 +248,9 @@ export function Opening({ product }: { product: ProductPage }) {
                   {keepTogether(copy(product.serving.supply))}
                 </p>
                 <p className={styles.bottleCardDaily}>
-                  {copy("{count} a day", { count: product.serving.capsules })}
+                  {product.serving.perDay
+                    ? copy(product.serving.perDay)
+                    : copy("{count} a day", { count: product.serving.capsules })}
                 </p>
                 <p className={styles.promise}>
                   {seal}

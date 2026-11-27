@@ -46,8 +46,11 @@ When the shop is live, also change the Support page's "Orders and shipping" line
   blood-pressure study. Each is labeled honestly, but 21 CFR 101.93 can read a disease study shown
   next to a product as an implied disease claim. Worth the same lawyer's look (or keep them in the
   Science page's library only).
-- **Two label quotes to check** against the printed Advanced OPC Formula label: "green tea 45" (no
-  %) and "d-alpha-tocopherol succinate" (usually "tocopheryl").
+- **Two label quotes, checked November 26, 2026** against the bottle's own back label (the 2019
+  render `old-storage/.../uploads/2019/03/1140_1183_opc_2.png`): it prints "green tea 45%", so the
+  page now says 45% (the supplement facts card had dropped the sign), and "d-alpha-Tocopherol
+  Succinate", as the page quotes it. If the bottle printed today differs from that render, check
+  these two again against a real bottle.
 - **Customer stories**: still the three fictional samples (Mo, November 16: keep them), labeled
   "Illustrative stories: the people and names below are fictional, not real customers." Replace them
   with real customers' words (with permission) when there are some.

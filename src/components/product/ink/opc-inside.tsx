@@ -1,11 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import { Fragment } from "react";
+import base from "@/components/ink/ink.module.css";
 import { useCopy } from "@/i18n/use-copy";
 import type { InkProduct } from "../product-types";
 import { WORDS } from "../template-chapters-model";
 import { InkChapter, titleId } from "./ink-chapter";
 import styles from "./opc-inside.module.css";
+import ink from "./product-ink.module.css";
 
 const imageRoot = "/images/products/advanced-opc/ink/field-v1/";
 const plates: Record<string, readonly [number, number]> = {
@@ -22,6 +25,14 @@ const plates: Record<string, readonly [number, number]> = {
 type Item = InkProduct["ingredients"][number];
 const amount = (item: Item) => item.amount.toLocaleString("en-US") + " " + item.unit;
 
+// The ingredients as a field guide (November 19, 2026): the nine plants on plates, then the
+// vitamins and selenium as rows, then the label. Its launch pass (November 26, 2026) took off what
+// broke the site's rules: the small typewriter line over the heading (Mo, November 16: no labels
+// over product chapter headings), the "In this chapter" index, and a third bunch of grapes beside the
+// heading (the Why chapter's and the red wine plate's grapes are a screen away); then, after an
+// independent review, its type joined the site's (Switzer at 400 to 500, the chapters' heading
+// style, figures and controls in ink, the studies' round toggle) and the label's other lines
+// became rows on the chapter's hairlines.
 export function OpcInside({ product }: { product: InkProduct }) {
   const copy = useCopy();
   const count = product.ingredients.length;
@@ -32,40 +43,18 @@ export function OpcInside({ product }: { product: InkProduct }) {
   return (
     <InkChapter id="inside" picture={null} className={styles.chapter}>
       <div className={styles.opener}>
-        <div className={styles.lead}>
-          <p className={styles.kicker}>{copy(product.name)}</p>
-          <h2 id={titleId("inside")} className={styles.heading}>
-            {heading.startsWith(prefix) ? (
-              <>
-                <span>{prefix.trim()}</span>{" "}
-                <span className={styles.gold}>{heading.slice(prefix.length)}</span>
-              </>
-            ) : (
-              heading
-            )}
-          </h2>
-          <p className={styles.intro}>{copy(product.notes.label)}</p>
-        </div>
-        <figure className={styles.heroArt}>
-          <Image
-            src={imageRoot + "grape-study.webp"}
-            alt=""
-            width={770}
-            height={603}
-            sizes="(max-width: 680px) 110px, 420px"
-          />
-          <figcaption>
-            <i lang="la">Vitis vinifera</i>
-            <span>{copy("Illustration")}</span>
-          </figcaption>
-        </figure>
+        <h2 id={titleId("inside")} className={`${base.display} ${ink.heading} ${styles.heading}`}>
+          {heading.startsWith(prefix) ? (
+            <>
+              <span>{prefix.trim()}</span>{" "}
+              <span className={styles.gold}>{heading.slice(prefix.length)}</span>
+            </>
+          ) : (
+            heading
+          )}
+        </h2>
+        <p className={styles.intro}>{copy(product.notes.label)}</p>
       </div>
-      <nav className={styles.index} aria-label={copy("In this chapter")}>
-        <span className={styles.indexTitle}>{copy("In this chapter")}</span>
-        <a href="#opc-botanicals">{copy("Botanicals")}</a>
-        <a href="#opc-nutrients">{copy("Vitamins & minerals")}</a>
-        <a href="#opc-label">{copy("Label notes")}</a>
-      </nav>
       <section className={styles.group} id="opc-botanicals" aria-labelledby="opc-botanicals-title">
         <h3 className={styles.groupHeading} id="opc-botanicals-title">
           <i aria-hidden="true">I.</i>
@@ -104,7 +93,7 @@ export function OpcInside({ product }: { product: InkProduct }) {
       >
         <h3 className={styles.groupHeading} id="opc-nutrients-title">
           <i aria-hidden="true">II.</i>
-          {copy("Vitamins & minerals")}
+          {copy("Vitamins & selenium")}
         </h3>
         <ol className={styles.vitamins} start={10} role="list">
           {product.ingredients
@@ -117,12 +106,17 @@ export function OpcInside({ product }: { product: InkProduct }) {
               </li>
             ))}
         </ol>
+        {/* Said once, under the lines it speaks of (under the card it read as if it spoke of the
+            card, as on Green Bee Propolis). */}
+        <p className={styles.small}>{copy(product.notes.science)}</p>
       </section>
       <section className={styles.label} id="opc-label" aria-label={copy("Label notes")}>
         <details className={styles.labelBlock}>
           <summary>
             {copy("Read the complete ingredient list")}
-            <span aria-hidden="true">+</span>
+            <span className={ink.toggle} aria-hidden="true">
+              +
+            </span>
           </summary>
           <table className={styles.labelTable}>
             <caption>{copy(product.notes.label)}</caption>
@@ -144,8 +138,21 @@ export function OpcInside({ product }: { product: InkProduct }) {
             </tbody>
           </table>
         </details>
-        <p className={styles.small}>{copy(product.otherIngredients)}</p>
-        <p className={styles.small}>{copy(product.notes.science)}</p>
+        {product.labelCard ? (
+          <div className={styles.card} data-label-card="">
+            <h3 className={styles.cardTitle}>{copy("Also on the label")}</h3>
+            <dl>
+              {product.labelCard.map((line) => (
+                <Fragment key={line.term}>
+                  <dt>{copy(line.term)}</dt>
+                  <dd>{copy(line.value)}</dd>
+                </Fragment>
+              ))}
+            </dl>
+          </div>
+        ) : (
+          <p className={styles.small}>{copy(product.otherIngredients)}</p>
+        )}
       </section>
     </InkChapter>
   );

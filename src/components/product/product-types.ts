@@ -53,7 +53,8 @@ export type ProductInk = {
     /** Green Bee Propolis (November 26, 2026), whose one capsule a day has no sum: the label's
      *  direction in full as a lead in ink (in place of the plain `serving.use` line), what one day
      *  costs as the chapter's figure (`{price}` is the shop's price; shown only when the product
-     *  has one) and a small last line (how to store it). */
+     *  has one) and a small last line (how to store it). A chapter that also has its `sum`
+     *  (Advanced OPC Formula) says the cost as a plain line: `{cost}` is the day's cost. */
     lead?: string;
     costLine?: string;
     note?: string;
@@ -192,7 +193,16 @@ export type ProductPage = ProductSummary & {
   credit?: string;
   /** A warm accent used for light and small details. */
   accent: string;
-  serving: { capsules: number; perBottle: number; days: number; use: string; supply: string };
+  /** `perDay`: the opening card's line when the label gives a range ("1 to 2 a day"); without
+   *  it the card says "{capsules} a day". */
+  serving: {
+    capsules: number;
+    perBottle: number;
+    days: number;
+    use: string;
+    supply: string;
+    perDay?: string;
+  };
   photo?: Picture & { line: string };
   /** Why the product exists, in the brand's plain words. */
   why?: ProductWhy;

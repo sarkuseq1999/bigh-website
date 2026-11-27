@@ -16,6 +16,21 @@ const PLANTS = "/images/products/advanced-opc/ingredients";
 // Label facts: the 2019 label and usage card from the old site (old-storage/.../uploads/2019/04/
 // sup_opc.png, ser_opc.png), confirmed current by Mo on September 28, 2026. Credit: Mo, the same
 // day. Everything else is a draft for Mo.
+// This page's notes for three studies it shares with the homepage's research list (see `studies`).
+const OWN_NOTES: Record<string, { note: string; title?: string; journal?: string }> = {
+  "21802563": {
+    note: "Nine trials, pooled: grape seed extract lowered systolic blood pressure, the top number, by about 1.5 points, and heart rate by about 1.4 beats a minute. Cholesterol did not change. Small effects, in short trials at their own doses, not this formula’s 25 mg.",
+  },
+  "20876405": {
+    note: "130 adults with raised heart risk took 200 mg of pine bark extract a day, eight times the pine bark in this formula, or a placebo, for 12 weeks. Their blood pressure, cholesterol and other heart-risk markers did not improve. Shown for balance.",
+  },
+  "37714962": {
+    title: "Antioxidants: how they work in the body",
+    journal: "Nat Rev Mol Cell Biol",
+    note: "A review of how antioxidants work in the body, and where the evidence still has gaps. Free radicals also do useful jobs, and more antioxidant is not automatically better.",
+  },
+};
+
 const advancedOpc: ProductPage = {
   ...opcSummary,
   // Short on purpose: on phones the eyebrow must fit one line above the giant name (360px wide).
@@ -37,6 +52,8 @@ const advancedOpc: ProductPage = {
     days: 60,
     use: "Take 1 to 2 capsules once a day, with or after a meal.",
     supply: "120 vegetarian capsules · 60 servings",
+    // The label says "1-2 capsules": the opening card said "2 a day" (review, November 26, 2026).
+    perDay: "1 to 2 a day",
   },
   // A still life of the plant sources (reference/product-pages/advanced-opc/originals/plants.jpeg).
   photo: {
@@ -104,13 +121,15 @@ const advancedOpc: ProductPage = {
       form: "Bilberry (fruit) extract (Vaccinium myrtillus, 25% anthocyanosides)",
       amount: 25,
       unit: "mg",
-      role: "A small dark berry that looks like a blueberry. Anthocyanins give it its deep color.",
+      role: "A small dark berry that looks like a blueberry. Natural pigments called anthocyanins give it its deep color.",
       picture: { src: `${PLANTS}/bilberry.webp`, width: 320, height: 320 },
     },
     {
       key: "tea",
       name: "Tea blend",
-      form: "Tea (leaf) extract blend from white tea 30%, green tea 45 and black tea 20% polyphenols, Camellia sinensis",
+      // "green tea 45%": the supplement facts card prints "45" with no percent sign; the bottle's
+      // own back label (old-storage/.../2019/03/1140_1183_opc_2.png) prints "45%" (November 26, 2026).
+      form: "Tea (leaf) extract blend from white tea 30%, green tea 45% and black tea 20% polyphenols, Camellia sinensis",
       amount: 40,
       unit: "mg",
       role: "White, green and black tea: three teas from the same plant, each with its own polyphenols.",
@@ -166,7 +185,7 @@ const advancedOpc: ProductPage = {
       form: "Vitamin E (as d-alpha-tocopherol succinate, natural E)",
       amount: 20,
       unit: "IU",
-      role: "A fat-soluble antioxidant. Antioxidants help protect cells from free radicals.",
+      role: "A fat-soluble antioxidant, in its natural form.",
     },
     {
       key: "gamma-tocopherol",
@@ -174,7 +193,9 @@ const advancedOpc: ProductPage = {
       form: "Gamma-tocopherol",
       amount: 5,
       unit: "mg",
-      role: "Another natural form of vitamin E, the one most common in vegetable oils and American diets.",
+      // Not "most common in vegetable oils": olive and sunflower oil are mostly alpha (copy edit,
+      // November 26, 2026); NIH ODS: gamma is the most common form in the American diet.
+      role: "Another natural form of vitamin E, the most common one in American diets, mostly from vegetable oils such as soybean and corn oil.",
     },
     {
       key: "selenium",
@@ -187,8 +208,32 @@ const advancedOpc: ProductPage = {
   ],
   otherIngredients:
     "Other ingredients: rice flour, magnesium stearate and silica. Capsule: hydroxypropyl methylcellulose (HPMC).",
+  // The label's other lines as one card under the full list (its launch pass, November 26, 2026; as
+  // on NuriCell and Green Bee Propolis), in place of two loose grey notes. From the bottle's own
+  // label (old-storage/.../2019/03/1140_1183_opc_2.png and _3.png): its other ingredients, the HPMC
+  // capsule, the "VEGAN", "NON GMO" and "GLUTEN FREE" badges and "MADE IN U.S.A.". Its "Organic" and
+  // "100% natural" are left out (claims the page cannot show), and so are its "Supports ..." lines
+  // (Mo's and his lawyer's call, as on Green Bee Propolis).
+  labelCard: [
+    { term: "Other ingredients", value: "Rice flour, magnesium stearate and silica" },
+    {
+      term: "Capsule",
+      value: "Vegetarian: hydroxypropyl methylcellulose (HPMC)",
+    },
+    { term: "Dietary", value: "Vegan, non-GMO and gluten free" },
+    { term: "Made in", value: "U.S.A." },
+  ],
+  // Five is the length of `studies` (qa_opc_ink checks the two agree), said as Green Bee Propolis
+  // says its seven (November 26, 2026).
+  researchTitle: "Five studies, in plain words.",
   studies: [
-    ...studies(["21802563/", "20876405/", "37714962/"]),
+    // The three shared studies' notes as this page says them (its launch pass, November 26, 2026,
+    // after a copy edit; abstracts read at Europe PMC): who took part, the dose beside this
+    // formula's, the result in plain numbers. The homepage keeps its own wording (research-data.ts).
+    ...studies(["21802563/", "20876405/", "37714962/"]).map((study) => ({
+      ...study,
+      ...OWN_NOTES[study.url.split("/").at(-2) ?? ""],
+    })),
     // Checked at PubMed on September 28, 2026 (abstracts read).
     {
       year: "2008",
@@ -200,10 +245,11 @@ const advancedOpc: ProductPage = {
     },
     {
       year: "2020",
-      kind: "Cochrane review",
+      // Not "Cochrane review": the line read "Cochrane review · Cochrane" (November 26, 2026).
+      kind: "Systematic review",
       title: "Pine bark extract: what 27 trials can tell us",
       journal: "Cochrane",
-      note: "A review of 27 trials in 1,641 people with ten long-term conditions. The trials were small and often poorly reported, so the authors could draw no firm conclusions. Shown for balance.",
+      note: "A review of 27 trials in 1,641 people with 10 long-term conditions. The trials were small and often poorly reported, so the authors could draw no firm conclusions. Shown for balance.",
       url: "https://pubmed.ncbi.nlm.nih.gov/32990945/",
     },
   ],
@@ -220,9 +266,11 @@ const advancedOpc: ProductPage = {
         alt: "A stone mortar and pestle with a few marigold petals beside it, painted in watercolor",
       },
       paintingOf: "work",
+      // Her research first: under "Formulation guidance", "formulated under Dr. Wang's guidance"
+      // read twice in a row (copy edit, November 26, 2026); her studies were in the 1990s.
       lines: [
-        "Advanced OPC Formula was formulated under Dr. Wang’s guidance.",
-        "In animal studies with Dr. Liu, she has researched oxidative damage: the harm free radicals can do inside cells.",
+        "With Dr. Jiankang Liu, BiGH’s chief scientific advisor, she studied oxidative damage in animals in the 1990s: the harm free radicals can do inside cells.",
+        "Advanced OPC Formula was formulated under her guidance.",
       ],
     },
   ],
@@ -233,28 +281,34 @@ const advancedOpc: ProductPage = {
         "OPC stands for oligomeric proanthocyanidins: small chains of plant compounds found in grape seeds and pine bark. Both are in this formula.",
       art: questionsArt.opc.what,
     },
-    {
-      question: "How do I take Advanced OPC Formula?",
-      answer:
-        "Take 1 to 2 capsules once a day, with or after a meal, or as your healthcare professional advises.",
-      art: questionsArt.opc.take,
-    },
+    // "How do I take Advanced OPC Formula?" is gone (review, November 26, 2026): its answer was
+    // word for word the daily chapter's lead, with the buy box's line between them.
     {
       question: "How long does one bottle last?",
       answer:
-        "Each bottle holds 120 vegetarian capsules: 60 days at 2 capsules a day, or longer if you take 1.",
+        "Each bottle holds 120 vegetarian capsules: 60 days at 2 capsules a day, or 120 days at 1.",
       art: questionsArt.opc.month,
     },
     {
       question: "What is the capsule made of?",
       answer:
-        "The capsule is vegetarian: hydroxypropyl methylcellulose (HPMC). The other ingredients are rice flour, magnesium stearate and silica.",
+        "The capsule is vegetarian: hydroxypropyl methylcellulose (HPMC), made from plant cellulose. The other ingredients are rice flour, magnesium stearate and silica.",
       art: questionsArt.opc.capsule,
+    },
+    // Where it is made (its launch pass, November 26, 2026): Mo confirmed on September 25, 2026
+    // that BiGH's products are made in California by a GMP-certified maker (About says it the same
+    // way); the bottle's label says "MADE IN U.S.A.". Painting: a wild grapevine on a split-rail
+    // fence in the golden hills (reference/ink-pages/questions/, `paint_new_opc.sh`).
+    {
+      question: "Where is Advanced OPC Formula made?",
+      answer:
+        "In California, by a GMP-certified manufacturer. GMP means Good Manufacturing Practice: the rules for making supplements with care.",
+      art: questionsArt.opc.made,
     },
     {
       question: "Has Advanced OPC Formula itself been tested in a clinical trial?",
       answer:
-        "The research we share is about its ingredients, not the finished product. Each study says whether it was done in people or in animals.",
+        "The research we share is about its ingredients, not the finished product. Each study says what kind of study it was.",
       art: questionsArt.opc.studied,
     },
     {
@@ -263,9 +317,18 @@ const advancedOpc: ProductPage = {
         "Ask your doctor first, especially if you have a health condition, take medicines, or are pregnant or breastfeeding.",
       art: questionsArt.opc.doctor,
     },
+    // The 45 days as the returns page and the Support page state them (legal-content.ts,
+    // support-content.ts): a full refund, no questions asked; shipping costs are not refunded.
+    // Painting: a parcel tied with twine beside a grape leaf.
+    {
+      question: "What if Advanced OPC Formula isn’t right for me?",
+      answer:
+        "You have 45 days to decide. If it isn’t right for you, send it back for a full refund, no questions asked. Shipping costs aren’t refunded.",
+      art: questionsArt.opc.refund,
+    },
   ],
   caution:
-    "As with any supplement, ask your doctor before taking Advanced OPC Formula, especially if you have a health condition, take medicines, or are pregnant or breastfeeding.",
+    "As with any supplement, ask your doctor before taking Advanced OPC Formula, especially if you have a health condition, take medicines, or are pregnant or breastfeeding. Keep out of reach of children.",
   notes: {
     label: "Amounts per serving of 2 capsules, as printed on the Advanced OPC Formula label.",
     science:
@@ -296,12 +359,18 @@ const advancedOpc: ProductPage = {
       ...opcArt.lens,
       alt: "A magnifying glass over a few grape seeds and a sliver of pine bark, painted in watercolor",
     },
+    // The sum, then (its launch pass, November 26, 2026, as on Green Bee Propolis) the label's
+    // direction in full in place of its short form (the buy box says that one), what a day costs at
+    // the sum's 2 capsules (from the shop's price, never typed here) and how to keep the bottle.
     daily: {
       picture: {
         ...opcArt.plate,
         alt: "An empty plate with the knife and fork laid together, a glass of water and two capsules, painted in watercolor",
       },
       sum: opcArt.sum,
+      lead: "Take 1 to 2 capsules once a day, with or after a meal, or as your healthcare professional advises.",
+      costLine: "{cost} a day, at {price} a bottle.",
+      note: "Store in a cool, dry place.",
     },
     buy: {
       scene: {
@@ -310,6 +379,8 @@ const advancedOpc: ProductPage = {
       },
     },
     supply: opcArt.capsules,
+    // The 45 days and the refund again at the page's last Add to cart (November 26, 2026).
+    buyPromise: true,
   },
 };
 
