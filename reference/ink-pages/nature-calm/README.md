@@ -132,7 +132,7 @@ lake ships as `tahoe-ruffled-v2`, still registered as before. Before and after:
 The opening card's three capsules (`capsules-v2`) are cut with only their own ink: v1 kept a
 dark corner of the glass's foot, which showed at the card's left like a broken capsule.
 
-The same pass's new strings: `translations-nature-calm-superb.cjs` (m1400-m1410, draft
+The same pass's new strings: `translations-nature-calm-superb.cjs` (the first free keys from m1400, draft
 translations; the page's questions, study notes and ingredient lines stay English in every
 language, as they were).
 

@@ -49,9 +49,11 @@ start`), one suite at a time: on the final build `qa_nature_calm_ink` 333/333 (i
   Propolis's "· $2.67 a day" beside the price in Nature Calm's buy chapter; looked at, it fits at
   1440 and 390 px) `qa_nature_calm_ink` 342/342 (new: no lavender in any picture or alt text, the
   meadow scene, `q-studied-v3`), then one at a time `qa_home_ink` 291/291, `qa_nav` 326/326,
-  `qa_propolis_ink` 365/365, `qa_turmerific_ink` 269/269 (it first hung on the local server's
-  picture optimizer, a few stuck sizes; a restart of that server cleared it), `qa_nuricell_ink`
-  715/715; lint and type-check clean. New string m1410 (the meadow's alt text, draft translations).
+  `qa_opc_ink` 331/331, `qa_propolis_ink` 365/365, `qa_nuricell_ink` 715/715 and, on the final
+  merge (Turmerific's release), `qa_turmerific_ink` 278/278 with Nature Calm, home and nav again.
+  `qa_turmerific_ink` hangs on its first page load when it runs after other suites on the same
+  local `next start` (a few picture sizes stick in the local image optimizer forever; new sizes
+  are instant): run it first on a fresh server. Lint and type-check clean. New string m1419 (the meadow's alt text, draft translations).
   **Still Mo's:** (1) does the trial question's answer start with a plain "No" (asked on all five
   product pages; unanswered); (2) the label's front ("Relieve stress, boost energy\*") stays off
   the page until his lawyer says.
