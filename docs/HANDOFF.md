@@ -26,7 +26,8 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   of them, and pass on the build), `qa_home_ink` 291/291, `qa_nav` 326/326, `qa_science_ink`
   943/943; lint, type-check and prettier (changed files) clean. Claude's score after: 8.5 (the
   plain glass of water, 7.5, is now the weakest picture; left as approved). Review page:
-  `reference/ink-pages/mockups/turmerific-superb/review/` (published as an Artifact).
+  https://claude.ai/artifact/SGWgPqfPamtC7z9W1UL97r
+  (`reference/ink-pages/mockups/turmerific-superb/review/`).
   **Waiting on Mo:** the trial answer's plain "No." (same question on the other pages); what
   the product is for (label claims, his lawyer); the liver answer stays out (his research); the
   push. To go live on his yes: merge the branch with `studio` and `origin/main` (expect conflicts
