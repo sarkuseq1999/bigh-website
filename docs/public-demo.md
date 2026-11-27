@@ -4,6 +4,17 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On November 26, 2026, Mo said "Push it live" for Green Bee Propolis's launch pass (the label
+card and the soft-color dish in "What's inside", the daily chapter's direction, cost and storage,
+"Seven studies, in plain words.", the 45 days under the last Add to cart, a copy edit). The demo
+points to production deployment `bigh-website-bkd1egczu-sarkuseq1999s-projects.vercel.app`
+(`dpl_4mMzH6PiMUH3ggVjwYZHoRT3RbxL`) from `main` at `4cffc9bfa999471994b64567952597a858662011`
+(it was on `dpl_44HQgeTS7Cd5zGPrQF6GCrmpnbH6`). `origin/main` had not moved since the tested
+build (`cf4d8b26`), so the push was a fast-forward of the tested commit. On the plain demo
+address a fresh signed-out browser showed the new page on a desktop (1440 px) and a phone
+(390 px). Public checks, sequentially against the demo: `qa_propolis_ink` **361/361**,
+`qa_home_ink` **291/291** and `qa_nav` **326/326**.
+
 On November 20, 2026, Mo approved the Berkeley bookshelf for NuriCell and its public release.
 The demo points to production deployment `bigh-website-bm0fgnwqy-sarkuseq1999s-projects.vercel.app`
 (`dpl_5hegyhF9chfadyEmAmy35fhVBSaC`) from `main` at `f222b0d5279f84927242ab8adb5eaa0b1ec4e9c5`.

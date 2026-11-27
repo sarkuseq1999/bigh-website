@@ -5,8 +5,9 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
-- **Green Bee Propolis, ready for launch, November 26, 2026 (Claude Code; built and committed
-  locally on `studio`, NOT pushed: waiting for Mo's yes).** Mo's goal: the page ready to go live,
+- **Green Bee Propolis, ready for launch, November 26, 2026 (Claude Code; live, `main`
+  `4cffc9bf`, production `dpl_4mMzH6PiMUH3ggVjwYZHoRT3RbxL`, demo alias on it; Mo saw the review
+  page and said "Push it live").** Mo's goal: the page ready to go live,
   its "aesthetic, content, marketing, UI, design ... superb" (Add to cart comes later). Claude
   photographed every screen like a visitor (1440 and 390 px; `shoot.py` in
   `reference/ink-pages/mockups/propolis-superb/`, pictures in `scripts/qa/out/propolis-superb/`)
@@ -44,9 +45,10 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   October 16 pick) or yellow like the real one (mocked in `capsule/`; Claude's pick); (2) does
   the trial question's answer start with a plain "No" (all five product pages); (3) a line on
   what the product is for (the label's "Supports immune system\*": his lawyer's call; Claude's
-  pick is to wait); (4) the push. To go live on his yes: `git fetch`, merge `origin/main`,
-  rebuild and re-check, `git push origin studio:main`, move the demo alias, public checks,
-  `docs/public-demo.md`.
+  pick is to wait). He answered the push only ("Push it live", his button), so the page went
+  live as it was and (1) to (3) are still open. Public checks against the demo, sequentially:
+  `qa_propolis_ink` 361/361, `qa_home_ink` 291/291, `qa_nav` 326/326 (`docs/public-demo.md`).
+  These release notes are a local commit on `studio` (docs only; no second push needed).
 
 - **NuriCell research, November 20, 2026 (live, `main` `f222b0d5`).** Mo chose the
   Berkeley watercolor bookshelf with seven plain clothbound spines. Dates are in the study
