@@ -36,7 +36,8 @@ build). All of these are in `scripts/qa/out/nature-calm-superb/` (git-ignored). 
    A first try set the vitamins two to a line: each wrapped into four to six short lines, so they
    are one to a line, just smaller.
 2. Why: the still lake's gold line (`tahoe-still-v2`) lies on the water only: a sliver at the far
-   shore, widening toward you, thinning out in the shallows. The ruffled lake is unchanged.
+   shore, widening toward you, thinning out in the shallows; both layers trimmed at the same row, so
+   the caption sits under the water, not under bare paper.
 3. The lines of Why and of the scientists start on their heading's left edge (Nature Calm only).
 4. The research heading is "Seven studies on stress and the ingredients." (the seven stars now
    mean something; not "behind the formula": four of the studies are about stress, and some came

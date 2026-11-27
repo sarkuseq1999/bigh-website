@@ -1,0 +1,464 @@
+<title>Nature Calm Launch Review</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
+/>
+<style>
+  /* Layout: one reading column for a phone; each change is a short note, then one picture frame
+     with a Before / After switch (same frame, so the eye sees only what changed). Lavender and
+     meadow green: the page's own lavender field and its green bottle. */
+  :root {
+    --bg: #f5f4f7;
+    --panel: #ffffff;
+    --fg: #1d1b22;
+    --muted: #5d5868;
+    --line: #dcd8e3;
+    --accent: #5b4a8a;
+    --accent-fg: #ffffff;
+    --good: #2f6b3a;
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16141b;
+      --panel: #1f1c26;
+      --fg: #eeebf3;
+      --muted: #aaa4b6;
+      --line: #36313f;
+      --accent: #b9a8ec;
+      --accent-fg: #16141b;
+      --good: #8fd09a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16141b;
+    --panel: #1f1c26;
+    --fg: #eeebf3;
+    --muted: #aaa4b6;
+    --line: #36313f;
+    --accent: #b9a8ec;
+    --accent-fg: #16141b;
+    --good: #8fd09a;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 56px;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    gap: 36px;
+  }
+  h1,
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  h2 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  p {
+    margin: 0;
+  }
+  .lede {
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .scores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .score {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .score b {
+    display: block;
+    font-family: var(--display);
+    font-size: 34px;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .score span {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .score.after b {
+    color: var(--good);
+  }
+  section {
+    display: grid;
+    gap: 12px;
+  }
+  .tag {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  ul.plain {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+  }
+  .frame {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .frame.tall .view {
+    max-height: 1100px;
+    overflow-y: auto;
+  }
+  .switch {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .switch .where {
+    color: var(--muted);
+    margin-right: auto;
+  }
+  .switch button {
+    font: inherit;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .switch button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .switch button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .pair {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 620px) {
+    .pair.phones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .choice {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    display: grid;
+    gap: 10px;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .mini {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .mini figure {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .mini img {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #fbfaf5;
+  }
+  .mini figcaption {
+    font-size: 15px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .switch button {
+      transition: background 0.15s ease;
+    }
+  }
+</style>
+
+<main>
+  <header>
+    <p class="tag">Nature Calm · November 26, 2026</p>
+    <h1>The Nature Calm page, ready for launch</h1>
+    <p class="lede">
+      I looked at every screen like a visitor, on a computer and a phone. I fixed what held it
+      back. Nothing is live yet: it waits for your yes. Add to cart stays yours for later.
+    </p>
+  </header>
+
+  <div class="scores">
+    <div class="score">
+      <b>7</b>
+      <span>My score for the live page, before</span>
+    </div>
+    <div class="score after">
+      <b>SCORE_AFTER</b>
+      <span>My honest score after</span>
+    </div>
+  </div>
+
+  <section>
+    <p class="tag">Fix 1 · What's inside</p>
+    <h2>A wall of 18 rows became two clear groups</h2>
+    <ul class="plain">
+      <li>Before: 18 rows, all the same size. Then three loose grey notes.</li>
+      <li>Now: the 8 main nutrients first, big. Then the 9 vitamins and calcium, smaller.</li>
+      <li>The label sorts them the same way: only the vitamins and calcium have a daily value.</li>
+      <li>The grey notes are one tidy card, “Also on the label”.</li>
+    </ul>
+    <div class="pair phones">
+      <div class="frame tall" data-flip>
+        <div class="switch">
+          <span class="where">Phone</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <div class="view">
+          <img data-kind="before" src="img/inside-390-before.jpg" alt="What's inside on a phone, before: eighteen rows of one size and three grey notes" hidden />
+          <img data-kind="after" src="img/inside-390-after.jpg" alt="What's inside on a phone, after: eight nutrients, then the vitamins and calcium smaller, then a label card" />
+        </div>
+      </div>
+      <div class="frame tall" data-flip>
+        <div class="switch">
+          <span class="where">Computer</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <div class="view">
+          <img data-kind="before" src="img/inside-1440-before.jpg" alt="What's inside on a computer, before" hidden />
+          <img data-kind="after" src="img/inside-1440-after.jpg" alt="What's inside on a computer, after" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 2 · The lake</p>
+    <h2>The gold line now stays on the water</h2>
+    <ul class="plain">
+      <li>Before: the gold line ran past the water, down the bare paper. It looked like a yellow pole.</li>
+      <li>Now: it is a real reflection. Thin at the far shore, wider near you, fading in the shallows.</li>
+      <li>Same painting. Only the line changed.</li>
+      <li>Also: the lines under the heading now start right under it. Before, they sat a little to the right, like a slip.</li>
+    </ul>
+    <div class="pair phones">
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Computer</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/why-1440-before.jpg" alt="The lake on a computer, before: the gold line runs down the bare paper" hidden />
+        <img data-kind="after" src="img/why-1440-after.jpg" alt="The lake on a computer, after: the gold line on the water only" />
+      </div>
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Phone</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/why-390-before.jpg" alt="The lake on a phone, before" hidden />
+        <img data-kind="after" src="img/why-390-after.jpg" alt="The lake on a phone, after" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 3 · How to take it</p>
+    <h2>The thinnest part now says something new</h2>
+    <ul class="plain">
+      <li>Before: only “Take 3 capsules once a day, with or after a meal.” The page says that three times.</li>
+      <li>Now: the label's full direction, and what a day costs: $2.67.</li>
+      <li>The $2.67 is worked out from the shop price ($80 for 30 days). Change the price and it follows.</li>
+    </ul>
+    <div class="pair phones">
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Phone</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/daily-390-before.jpg" alt="How to take it on a phone, before: one short line" hidden />
+        <img data-kind="after" src="img/daily-390-after.jpg" alt="How to take it on a phone, after: the direction and $2.67 a day" />
+      </div>
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Computer</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/daily-1440-before.jpg" alt="How to take it on a computer, before" hidden />
+        <img data-kind="after" src="img/daily-1440-after.jpg" alt="How to take it on a computer, after" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 4 · The research</p>
+    <h2>The seven stars now mean seven studies</h2>
+    <ul class="plain">
+      <li>Before: “The research behind the formula”. Too strong: four studies are about stress, and some came after the formula.</li>
+      <li>Now: “Seven studies on stress and the ingredients.” The painting beside it has seven stars.</li>
+      <li>The button says “Show all seven studies”, in words (your rule: one to nine in words).</li>
+      <li>One study summary said more than the study found. It now says only what the study found.</li>
+    </ul>
+    <div class="frame" data-flip>
+      <div class="switch">
+        <span class="where">Computer</span>
+        <button type="button" data-show="before" aria-pressed="false">Before</button>
+        <button type="button" data-show="after" aria-pressed="true">After</button>
+      </div>
+      <img data-kind="before" src="img/research-1440-before.jpg" alt="The research chapter, before: The research behind the formula" hidden />
+      <img data-kind="after" src="img/research-1440-after.jpg" alt="The research chapter, after: Seven studies on stress and the ingredients." />
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 5 · Questions</p>
+    <h2>Two new questions people ask before they buy</h2>
+    <ul class="plain">
+      <li>“Where is Nature Calm made?” In California, by a GMP-certified maker. It now opens the list.</li>
+      <li>“What if Nature Calm isn't right for me?” 45 days to decide, full refund.</li>
+      <li>Each has its own new painting, in the page's style.</li>
+      <li>Before, the list opened on “How do I take it?”, which the page had just said three times.</li>
+    </ul>
+    <div class="mini">
+      <figure>
+        <img src="img/q-made.jpg" alt="A Sierra foothill in spring, lupine and poppies, one ponderosa pine and a granite dome, painted in watercolor" />
+        <figcaption>Where is it made?</figcaption>
+      </figure>
+      <figure>
+        <img src="img/q-refund.jpg" alt="A parcel tied with twine, a lavender sprig under the bow and a blank tag, painted in watercolor" />
+        <figcaption>What if it isn't right?</figcaption>
+      </figure>
+    </div>
+    <div class="frame" data-flip>
+      <div class="switch">
+        <span class="where">Computer</span>
+        <button type="button" data-show="before" aria-pressed="false">Before</button>
+        <button type="button" data-show="after" aria-pressed="true">After</button>
+      </div>
+      <img data-kind="before" src="img/questions-1440-before.jpg" alt="Questions before: five, opening on how to take it" hidden />
+      <img data-kind="after" src="img/questions-1440-after.jpg" alt="Questions after: seven, opening on where it is made" />
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 6 · The last Add to cart</p>
+    <h2>The 45-day promise, where people decide</h2>
+    <ul class="plain">
+      <li>The first buy box had it. The last one didn't. Now both do.</li>
+    </ul>
+    <div class="frame" data-flip>
+      <div class="switch">
+        <span class="where">Computer</span>
+        <button type="button" data-show="before" aria-pressed="false">Before</button>
+        <button type="button" data-show="after" aria-pressed="true">After</button>
+      </div>
+      <img data-kind="before" src="img/buy-1440-before.jpg" alt="The buy chapter, before: no word of the 45 days" hidden />
+      <img data-kind="after" src="img/buy-1440-after.jpg" alt="The buy chapter, after: 45 days to decide under Add to cart" />
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Fix 7 · The words</p>
+    <h2>A careful check of every line</h2>
+    <ul class="plain">
+      <li>Every amount checked against the real label. All 18 match.</li>
+      <li>The research note gave Dr. Liu and Dr. Wang credit for a review they didn't write. Fixed.</li>
+      <li>Two vitamins said the exact same sentence. Now every line is different.</li>
+      <li>Nothing promises the product works. Study lines say what kind of study they were.</li>
+    </ul>
+    <div class="frame" data-flip>
+      <div class="switch">
+        <span class="where">The scientists</span>
+        <button type="button" data-show="before" aria-pressed="false">Before</button>
+        <button type="button" data-show="after" aria-pressed="true">After</button>
+      </div>
+      <img data-kind="before" src="img/people-1440-before.jpg" alt="The scientists, before: the lines set in from the names" hidden />
+      <img data-kind="after" src="img/people-1440-after.jpg" alt="The scientists, after: the lines on the names' edge" />
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Your calls</p>
+    <h2>What I need from you</h2>
+    <div class="choice">
+      <p><b>1. Push it live?</b> Everything above is built and checked on this computer. Say “push” and it goes to the demo site.</p>
+    </div>
+    <div class="choice">
+      <p><b>2. One answer dodges.</b> “Has Nature Calm itself been tested in a clinical trial?” The answer talks around it.</p>
+      <p>If the true answer is no, I would start it with a plain “No.” <b>Is it no?</b> (yes or no)</p>
+      <p class="note">Same question as on the other four product pages.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Good to know</p>
+    <h2>Left out on purpose</h2>
+    <ul class="plain">
+      <li>The label's front says “Relieve stress, boost energy”. Those are health claims, so they wait for your lawyer.</li>
+      <li>The label's % daily values use the old 2019 numbers (vitamin C shows 100%, today it would be 67%). I did not show them.</li>
+      <li>The translations of the new lines are drafts. A native speaker should check them.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+  for (const frame of document.querySelectorAll("[data-flip]")) {
+    const buttons = frame.querySelectorAll("button[data-show]");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const show = button.dataset.show;
+        for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+        for (const img of frame.querySelectorAll("img[data-kind]")) img.hidden = img.dataset.kind !== show;
+      });
+    }
+  }
+</script>

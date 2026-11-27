@@ -207,7 +207,7 @@ export type ProductPage = ProductSummary & {
    * The ink page's ingredients in groups, each under its own small heading, in place of one long
    * table (Nature Calm, November 26, 2026: eighteen rows read as a wall). `keys` name ingredients
    * in the order shown; together the groups hold every ingredient once. A `compact` group sets its
-   * rows smaller, two to a line from 960px (the vitamins and calcium).
+   * rows smaller (the vitamins and calcium), so the groups before it lead.
    */
   ingredientGroups?: { title: string; keys: string[]; compact?: boolean }[];
   studies: ProductStudy[];

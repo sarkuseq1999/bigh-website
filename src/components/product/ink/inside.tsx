@@ -142,7 +142,7 @@ function IngredientRows({ items }: { items: ProductIngredient[] }) {
 /**
  * The ingredients in groups (Nature Calm, November 26, 2026): what the amounts are per, once, right
  * under the chapter's heading, then each group under its own small heading, one table each (named
- * by its heading). A compact group's rows are smaller, two to a line from 960px.
+ * by its heading). A compact group's rows are smaller, so the group before it leads.
  */
 function IngredientGroups({ product }: { product: InkProduct }) {
   const copy = useCopy();

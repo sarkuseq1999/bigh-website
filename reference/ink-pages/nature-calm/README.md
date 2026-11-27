@@ -122,8 +122,11 @@ the line: the water under it is first filled in from the water round it with the
 through the shallows (rows 1150 to 1300) and is gone where the water ends. Inpainting only the
 line's outer part pulled gold from the core back into it (the first try barely tapered), and the
 paint's warm tinge round it is taken too, or a pale ghost of the line stayed on the paper. Ships as
-`tahoe-still-v2` (and its gold mask); the ruffled lake (`tahoe-ruffled-v1`) and its registration
-are unchanged. Before and after: `../mockups/nature-calm-superb/`.
+`tahoe-still-v2` (and its gold mask). With the line gone from the paper, the sheet's last rows
+were bare paper and the caption stood far under the painting, so both layers are cut at row 1420
+(`LAKE_ROWS`; the ruffled water's last faint ripples go into the feathered edge) and the ruffled
+lake ships as `tahoe-ruffled-v2`, still registered as before. Before and after:
+`../mockups/nature-calm-superb/`.
 
 The same pass's new strings: `translations-nature-calm-superb.cjs` (m1400-m1406, draft
 translations; the page's questions, study notes and ingredient lines stay English in every

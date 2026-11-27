@@ -193,6 +193,11 @@ TAHOE_STILL_V = "v2"
 # about 1330). The line stands in columns 470-560.
 LINE_TOP, LINE_FULL, LINE_FADE, LINE_END = 463, 1000, 1150, 1300
 LINE_COLS = (470, 560)
+# With the line gone from the paper below the water, the sheet's last rows are bare paper and the
+# caption stood far under the painting: both layers are cut at this row (the ruffled water's last
+# faint ripples go into the feathered edge), so the ruffled layer ships as v2 too.
+LAKE_ROWS = 1420
+TAHOE_RUFFLED_V = "v2"
 
 
 def reflection(still):
@@ -244,9 +249,10 @@ def lake():
     still = bd.divided(load(TAHOE["still"]))
     ripple = registered(still, bd.divided(load(TAHOE["ripple"])))
     lift = lambda img: gentle(img, 200, 252)
+    cut = lambda img: img.crop((0, 0, img.width, LAKE_ROWS))
     name = f"tahoe-still-{TAHOE_STILL_V}"
-    lit = bd.art_of(bd.feathered(lift(richer_gold(reflection(still))), EDGE), name, WIDTH)
-    unlit = bd.art_of(bd.feathered(lift(richer_gold(ripple)), EDGE), f"tahoe-ruffled-{TAHOE_V}", WIDTH)
+    lit = bd.art_of(bd.feathered(lift(richer_gold(cut(reflection(still)))), EDGE), name, WIDTH)
+    unlit = bd.art_of(bd.feathered(lift(richer_gold(cut(ripple))), EDGE), f"tahoe-ruffled-{TAHOE_RUFFLED_V}", WIDTH)
     return unlit, gilded(lit, name)
 
 
