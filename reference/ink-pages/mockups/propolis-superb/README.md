@@ -46,3 +46,17 @@ call).
 Inside 8.5, research 8.5, daily 8, buy 9; the page 8.5. What still holds it back is Mo's to
 decide: the opening card's pale capsule beside the paintings' yellow one, no plain line on what
 the product is for, no real customer words.
+
+## Round two (the same day)
+
+Round one went live on Mo's "Push it live". Claude's own 8.5 is not proof of "superb", so a
+second reviewer (a subagent given only the live screens and the brand's two documents) scored
+the live page: 7.5 overall (opening 7.5 and 8, the buy chapter 7, "More from BiGH" 6.5), with
+defects. Fixed in round two: the rule and heavy bar by the opening's two facts, the index arrows,
+"60¢ a day" beside the price and the credit in ink in the buy chapter, the questions' order, the
+citations' line breaks, the room between a caption and the next label on phones. `round2/`
+holds the two ideas left to Mo, drawn on the built page by `mock_round2.py`: the first buy box
+with the scientists' credit under the button (`opening-a`, `opening-c`; the capsule is yellow in
+both: Mo said "Yes, yellow" to it the same day, and it is built), and
+"Why green propolis" ending on one study line (`why-a`, `why-c`). The review page shows round two
+on top.

@@ -5,6 +5,39 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Green Bee Propolis, round two, November 26, 2026 (Claude Code; built and committed locally
+  on `studio`, NOT pushed: waiting for Mo's yes).** Round one is live (next entry). Mo's goal asks
+  for "superb", and Claude's own 8.5 is not proof, so an independent reviewer (a subagent, given
+  only the 27 live screens, `PRODUCT.md` and `DESIGN.md`) scored the live page: 7.5, with a list
+  of defects. Fixed here, each a small flaw a visitor could read as a slip: the opening's two
+  facts lost the rule the "45 days" badge sat 5px under, and their heavy black divider became a
+  hairline; each index arrow now follows its own label (it stood beside the next chapter's
+  number); "60¢ a day" stands beside the price in the buy chapter and the scientists' credit
+  there is in ink; the questions open on the bee allergy, not on "Take 1 capsule a day" (said
+  three times just above); the Why chapter's citations cannot break inside ("Park et / al.");
+  on phones "Illustration" and the next chapter's numbered label have room between them. And on
+  Mo's "Yes, yellow" (his answer to the capsule question, the same day) the opening card's
+  capsule is yellow like the real one (`capsule-v3`, cut from the colour dish by
+  `build_propolis.py`; it was pale, his October 16 pick "for now"). New string m1290 (draft
+  translations). Built site, sequentially: `qa_propolis_ink` 365/365, `qa_home_ink` 291/291,
+  `qa_nav` 326/326 and, after merging `origin/main` `4fb4008f` (NuriCell in color, released by
+  another session the same day), `qa_nuricell_ink` 715/715 with the first three again; every
+  chapter of the four other product pages is the same markup as the live site; lint, type-check
+  and
+  prettier clean; looked at (1440 and 390 px). Review page, round two on top:
+  https://claude.ai/artifact/HdLSFbT4zufvpUDxfvRLs6. **Waiting on Mo:** (1) the scientists'
+  credit under the opening's first Add to cart, as under the last (mocked, `mock_round2.py`;
+  Claude's pick); (2) does the trial question's answer start with a
+  plain "No" (all five product pages); (3) one sourced study line to end "Why green propolis"
+  (the 2021 trial, PubMed 33543484, checked: 133 healthy adults, artepillin C in the blood of
+  almost all who took Brazilian green propolis; mocked; Claude's pick), the label's own health
+  line still waiting for his lawyer; (4) the push. Told to Mo, his to fix: the printed label
+  reads "Strengths Body Defenses"; the caution sits under "More from BiGH" on all five product
+  pages. The reviewer's other points, not acted on: "one ingredient" over the card's "Other
+  ingredients" (the label's term, as on NuriCell), captions at three insets, no "Illustration"
+  under the question paintings, small bottles in "More from BiGH" (all shared with the other
+  product pages).
+
 - **NuriCell's chapters in California color, November 26, 2026 (Claude Code; pushed to `main`
   on Mo's yes of the same day, "NuriCell only"; the deployment, the demo alias and the public
   checks are in [the public demo log](public-demo.md)).** Mo's goal that day: the NuriCell page ready to go live, its "aesthetic, content,

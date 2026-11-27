@@ -473,13 +473,25 @@ These sit on top of `DESIGN.md`.
   points left for Mo: "one ingredient" over a card that lists "Other ingredients" (the label's own
   term, as on NuriCell); the trial question's answer never says a plain "No" (all five pages);
   the 2016 trial's 900 mg a day beside the capsule's 200 mg; the "Artepillin C" chip by the
-  price. Still Mo's to decide: the
-  opening card's capsule is pale (his pick of October 16, "for now") while every painting shows
-  the real yellow capsule; and the page says nowhere what the product is for (the label's own
-  "Supports immune system\*" lines wait for his lawyer, with the disease-population studies).
+  price. Still Mo's to decide after round one: the opening card's pale capsule (his pick of
+  October 16, "for now"; he made it yellow the same day, below), and that the page says nowhere
+  what the product is for (the label's own "Supports immune system\*" lines wait for his
+  lawyer, with the disease-population studies).
   `green-bee-propolis.ts`, `inside.tsx`, `daily.tsx`, `buy.tsx`, `propolis.module.css`;
   picture `build_propolis.py --only=resin` (Codex take `resin-colour-b`); before and after
   `reference/ink-pages/mockups/propolis-superb/`.
+  **Round two, the same day (built locally; Mo has not seen it yet).** Round one went live on
+  Mo's "Push it live". An independent reviewer then scored the live page 7.5 and listed small
+  flaws; fixed: no rule under the opening's two facts (the "45 days" badge sat 5px under it) and
+  a hairline between them, not a heavy bar; each index arrow right after its own label; "60¢ a
+  day" beside the price in the buy chapter and the credit there in ink; the questions open on
+  the bee allergy (what the page has not yet said), ending on the two practical ones; citations
+  that cannot break inside; on phones, room between "Illustration" and the next numbered label.
+  **The opening card's capsule is yellow (Mo, November 26, 2026: "Yes, yellow").** The real
+  capsule is yellow (yellow iron oxide on the label) and every painting shows it so; the pale
+  capsule was his October 16 pick "for now". `capsule-v3`, cut from the colour dish painting.
+  Still Mo's: a credit line under the opening's first Add to cart, a study line to close "Why
+  green propolis", the trial answer's plain "No".
 - **FDA footer sign: the redwood park sign, on every page (Mo, October 19, 2026).** The brown
   trail sign (October 13) and the taupe sign (October 18) looked drawn (pen outlines, wood grain)
   next to the homepage's soft ink wash. After trying painted signs on real pages, Mo liked the
