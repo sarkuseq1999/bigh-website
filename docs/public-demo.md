@@ -4,6 +4,21 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On November 27, 2026, Mo said "Yes, push it" for Advanced OPC Formula's launch pass ("What's
+inside" back to the site's type with the label's lines as rows, the daily chapter's direction,
+"$1.08 a day, at $65 a bottle." and storage line, "Five studies, in plain words.", the 45 days
+under the last Add to cart, two painted questions, a copy edit and an independent review's
+fixes). It was released alone: the same code as the reviewed branch `opc-superb` (`76297f52`),
+committed over `origin/main` `8a119338` (Propolis round two, live minutes before) as `614cbb14`,
+a fast-forward of the tested commit. The demo was pointed to production deployment
+`bigh-website-z5lavegj7-sarkuseq1999s-projects.vercel.app` (`dpl_2sLFxjP42Liz27CyuQW8Snn5Xy8U`)
+from `main` at `614cbb149b1d0c002557c3abba772d3702591165` (it was on
+`dpl_6szD6QW46EXzoYdR3cHs5Kdtr3DZ`, Propolis round two, which this build contains). On the plain
+demo address a fresh signed-out browser showed the new page at 1440 and 390 px ("What's inside"
+with "Also on the label", the day's cost line, the seven questions with "Where is Advanced OPC
+Formula made?"), no page errors. Public checks, sequentially against the demo:
+`qa_opc_ink` **331/331**, `qa_home_ink` **291/291** and `qa_nav` **326/326**.
+
 On November 27, 2026, Mo said "Push it live" for round two of Green Bee Propolis (a second
 reviewer's small flaws fixed: the opening's two facts, the index arrows, "60¢ a day" beside the
 price, the questions opening on the bee allergy; and the opening card's capsule yellow, his "Yes,
