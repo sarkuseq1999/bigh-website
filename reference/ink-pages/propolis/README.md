@@ -166,8 +166,9 @@ capsule. Of two takes `resin-colour-b` ships (the cleaner bowl) as `resin-colour
 `build_propolis.py --only=resin` builds it alone and rewrites its entry in `propolis-art.ts` (the
 other pictures are live under their names, so they are not built again). Its light mask keeps to
 the propolis: the yellow capsule passes the gold test too and is taken out of the mask. The
-opening card's pale capsule (`capsule-v2`, Mo's pick of October 16) is still cut from October's
-take (`resin_october()`). The description m613 is still true. The `a` take is in
+opening card's capsule is cut from this painting too, yellow like the real one (`capsule-v3`,
+`supply_yellow()`): Mo said "Yes, yellow" on November 26, 2026 (it was pale, `capsule-v2`, his
+pick of October 16 "for now", cut from October's take). The description m613 is still true. The `a` take is in
 `codes/bigh-archive/propolis-resin-unused-2026-11-26/`. New words of the same pass (the label
-card, the daily chapter, the research heading): `translations-propolis-superb.cjs` (m1274-m1289,
+card, the daily chapter, the research heading): `translations-propolis-superb.cjs` (m1274-m1290,
 draft translations). Before and after: `../mockups/propolis-superb/`.

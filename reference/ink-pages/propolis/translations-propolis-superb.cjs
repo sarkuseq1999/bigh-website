@@ -61,6 +61,7 @@ const entries = [
     "Mỗi ngày, với giá {price} một chai.",
     "1日あたり（1本 {price} の場合）。",
   ],
+  ["{cost} a day", "每天 {cost}", "하루 {cost}", "{cost} mỗi ngày", "1日あたり {cost}"],
   [
     "Store in a cool, dry place.",
     "请存放于阴凉干燥处。",

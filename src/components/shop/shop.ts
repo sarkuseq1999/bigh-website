@@ -34,6 +34,18 @@ export function priceOf(slug: string): number | null {
   return PRICES[slug] ?? null;
 }
 
+/** What one day costs, in whole cents: a bottle's price over the days it lasts (Green Bee
+ *  Propolis, $36 over 60 days: 60). `null` without a price or a number of days. */
+export function centsPerDay(slug: string, days: number): number | null {
+  const price = priceOf(slug);
+  return price !== null && days > 0 ? Math.round((price * 100) / days) : null;
+}
+
+/** The day's cost as it is written: "60¢" under a dollar, else "$1.33". */
+export function formatCents(cents: number): string {
+  return cents < 100 ? `${cents}¢` : formatPrice(cents / 100);
+}
+
 /** "$80", or "$36.50" when there are cents. Always US dollars: the shop sells in the USA. */
 export function formatPrice(amount: number): string {
   return new Intl.NumberFormat("en-US", {

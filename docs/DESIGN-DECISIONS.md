@@ -473,18 +473,30 @@ These sit on top of `DESIGN.md`.
   points left for Mo: "one ingredient" over a card that lists "Other ingredients" (the label's own
   term, as on NuriCell); the trial question's answer never says a plain "No" (all five pages);
   the 2016 trial's 900 mg a day beside the capsule's 200 mg; the "Artepillin C" chip by the
-  price. Still Mo's to decide: the
-  opening card's capsule is pale (his pick of October 16, "for now") while every painting shows
-  the real yellow capsule; and the page says nowhere what the product is for (the label's own
-  "Supports immune system\*" lines wait for his lawyer, with the disease-population studies).
+  price. Still Mo's to decide after round one: the opening card's pale capsule (his pick of
+  October 16, "for now"; he made it yellow the same day, below), and that the page says nowhere
+  what the product is for (the label's own "Supports immune system\*" lines wait for his
+  lawyer, with the disease-population studies).
   `green-bee-propolis.ts`, `inside.tsx`, `daily.tsx`, `buy.tsx`, `propolis.module.css`;
   picture `build_propolis.py --only=resin` (Codex take `resin-colour-b`); before and after
   `reference/ink-pages/mockups/propolis-superb/`.
+  **Round two, the same day (built locally; Mo has not seen it yet).** Round one went live on
+  Mo's "Push it live". An independent reviewer then scored the live page 7.5 and listed small
+  flaws; fixed: no rule under the opening's two facts (the "45 days" badge sat 5px under it) and
+  a hairline between them, not a heavy bar; each index arrow right after its own label; "60¢ a
+  day" beside the price in the buy chapter and the credit there in ink; the questions open on
+  the bee allergy (what the page has not yet said), ending on the two practical ones; citations
+  that cannot break inside; on phones, room between "Illustration" and the next numbered label.
+  **The opening card's capsule is yellow (Mo, November 26, 2026: "Yes, yellow").** The real
+  capsule is yellow (yellow iron oxide on the label) and every painting shows it so; the pale
+  capsule was his October 16 pick "for now". `capsule-v3`, cut from the colour dish painting.
+  Still Mo's: a credit line under the opening's first Add to cart, a study line to close "Why
+  green propolis", the trial answer's plain "No".
 - **Nature Calm, ready for launch (Mo's goal, November 26, 2026: its "aesthetic, content,
   marketing, UI, design ... superb"; Add to cart comes later).** Claude's choices after an honest
-  look at every screen (desktop and phone); **Mo has not seen them yet**, so they are a proposal
-  until he says so. The opening, the cone, the Big Dipper, the moon, the lavender and Dr. Liu's
-  portrait are unchanged. Changed: (1) "What's inside" in two groups under small headings, "Eight
+  look at every screen (desktop and phone); Mo saw them on the review page and said "Push, with
+  B" (November 27, 2026). The opening, the cone, the Big Dipper, the moon and Dr. Liu's portrait
+  are unchanged. Changed: (1) "What's inside" in two groups under small headings, "Eight
   ingredients at the heart of the formula" (full rows; "ingredients": vanillin is a flavor
   compound) and "With nine vitamins and calcium", named in one line ("Vitamins A, C and E, six B
   vitamins (B1, B3, B5, B6, B12 and folate) and calcium.") with their rows behind "Show their
@@ -513,7 +525,7 @@ These sit on top of `DESIGN.md`.
   $80 a bottle", from the shop's price). (6) "45 days to decide..." under the last Add to cart.
   (7) Two new questions with Codex paintings in the page's hand: "Where is Nature Calm made?" (a
   Sierra foothill in spring; it opens the list) and "What if Nature Calm isn't right for me?" (a
-  parcel tied with twine, a lavender sprig under it); "How do I take Nature Calm?" and "How long
+  parcel tied with twine, no plant); "How do I take Nature Calm?" and "How long
   does one bottle last?" are gone (How to take it, the opening card and the buy rows answer them,
   three times each); the questions' titles in even lines. (8) A copy editor's pass: study
   summaries no stronger than the abstracts, the research note no longer credits every study to Dr.
@@ -532,8 +544,14 @@ These sit on top of `DESIGN.md`.
   the painting); Dr. Liu's line is two plain facts; the research note says what the seven are in
   plain sentences, the NAC review is "N-acetylcysteine and glutathione"; Why ends "They drew on
   that research to develop Nature Calm." (no longer the buy chapter's "life's demanding days");
-  "How to take it" one phrase a line; the ingredients in label order. Mo's to decide: lavender
-  (the buy scene and the clinical-trial question's sprig; Nature Calm has none; both options mocked on the real page, `reference/ink-pages/mockups/nature-calm-superb/lavender/`). Before and after
+  "How to take it" one phrase a line; the ingredients in label order. **(11) No lavender on the
+  page (Mo picked B, November 27, 2026).** Nature Calm contains no lavender, and lavender is a
+  well-known calming herb, so a buyer could think it is inside. The buy scene is high Sierra meadow
+  grass (the opening's meadow, the same ground line and gap; Codex take `buy-meadow-a`, files
+  `meadow-v1`, `meadow-front-v1`; it was a lavender field), and the clinical-trial question's
+  painting is the open book and hand lens without the sprig (`nature-calm-studiednl-colour-a`,
+  `q-studied-v3`). Keep every Nature Calm painting free of lavender and of any calming or
+  medicinal herb; the pine cone stays (nobody takes pine cones for calm). Before and after
   `reference/ink-pages/mockups/nature-calm-superb/`.
 - **FDA footer sign: the redwood park sign, on every page (Mo, October 19, 2026).** The brown
   trail sign (October 13) and the taupe sign (October 18) looked drawn (pen outlines, wood grain)

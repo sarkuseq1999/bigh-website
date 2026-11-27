@@ -37,3 +37,35 @@ for letter, name in (("a", "a-pale"), ("b", "b-yellow")):
     path = OUT / f"capsule-{letter}-390.jpg"
     img.save(path, "JPEG", quality=86, optimize=True)
     print(path.name, img.size, path.stat().st_size // 1024, "KB")
+
+# Round two (the same day, after an independent reviewer's look at the live page): the small fixes
+# before and after, cut from the visitor's screens and the chapter pictures, and the two ideas
+# left to Mo as mockups (mock_round2.py).
+R2 = HERE / "round2"
+
+
+def cut(source, name, box=None, quality=84):
+    img = Image.open(source).convert("RGB")
+    if box:
+        img = img.crop(box)
+    path = OUT / name
+    img.save(path, "JPEG", quality=quality, optimize=True)
+    print(path.name, img.size, path.stat().st_size // 1024, "KB")
+
+
+# Before: the live first screen (1x), from the two facts down to the button, shown at the
+# mockup's size.
+before = Image.open(SHOTS / "after" / "desktop-00.jpg").convert("RGB").crop((888, 644, 1383, 900))
+before = before.resize((before.width * 2, before.height * 2), Image.LANCZOS)
+before.save(OUT / "r2-opening-before.jpg", "JPEG", quality=86, optimize=True)
+print("r2-opening-before.jpg", before.size)
+cut(R2 / "opening-a-1440.jpg", "r2-opening-after.jpg")
+cut(SHOTS / "after" / "desktop-01.jpg", "r2-index-before.jpg", (60, 228, 1380, 348))
+cut(SHOTS / "round2-visitor" / "desktop-01.jpg", "r2-index-after.jpg", (60, 240, 1380, 360))
+cut(SHOTS / "after-chapters" / "1440-buy.jpg", "r2-buy-before.jpg", (720, 90, 1440, 830))
+cut(SHOTS / "round2" / "1440-buy.jpg", "r2-buy-after.jpg", (720, 90, 1440, 830))
+cut(SHOTS / "after" / "desktop-08.jpg", "r2-questions-before.jpg", (60, 88, 1380, 720))
+cut(SHOTS / "round2" / "1440-questions.jpg", "r2-questions-after.jpg", (60, 60, 1380, 720))
+for part in ("opening", "why"):
+    for letter in ("a", "c"):
+        cut(R2 / f"{part}-{letter}-390.jpg", f"r2-{part}-{letter}-390.jpg", quality=86)
