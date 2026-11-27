@@ -269,6 +269,9 @@ def chapters(browser):
     lead = page.evaluate("""() => { const p = document.querySelector('[data-chapter="daily"] p[class*="chapterLead"]');
              return p ? p.textContent.replace(/\\s+/g, ' ').trim() : null; }""")
     check("launch: the daily lead in ink", lead == "Take 1 to 2 capsules a day, or as your healthcare professional advises.", str(lead))
+    # The opening card gives the label's range too ("2 a day" there read as another direction).
+    per_day = page.evaluate("""() => document.querySelector('p[class*="bottleCardDaily"]')?.textContent.trim() ?? null""")
+    check("launch: the opening card says 1 to 2 a day", per_day == "1 to 2 a day", str(per_day))
     # The why lines start on the heading's left edge (the 22px indent was a leftover).
     edges = page.evaluate("""() => { const h = document.querySelector('#chapter-why-title');
              const ps = [...document.querySelectorAll('[data-chapter="why"] p[class*="text"]')];

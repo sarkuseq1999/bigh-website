@@ -292,8 +292,9 @@ These sit on top of `DESIGN.md`.
   Live November 16, 2026 (`main` `1ebc6d2`).
 - **Turmerific, ready for launch (Mo's goal, November 26, 2026: its "aesthetic, content,
   marketing, UI, design ... superb"; Add to cart comes later).** Claude's choices after a look at
-  every screen like a visitor (1440 and 390 px); **Mo has not seen them yet**, so they are a
-  proposal until he says so. The opening, the soaking root, the spoon, the notebook, the glass,
+  every screen like a visitor (1440 and 390 px); Mo saw the review page and said "Yes, go live"
+  (November 27, 2026), without answering the open questions below, so they stay as built. The
+  opening, the soaking root, the spoon, the notebook, the glass,
   the sum, the buy scene and the five earlier question paintings are unchanged. Changed: (1)
   "What's inside" shows the label's other lines as one card, "Also on the label" (other
   ingredients; "Capsule: Vegetarian: vegetable cellulose"; "Seal: Non-GMO Project Verified", the
@@ -316,7 +317,9 @@ These sit on top of `DESIGN.md`.
   (shared with the homepage's research list and the Science page) and the 2018 note give their
   doses (400 mg and 2,000 mg a day); the 2020 study is "A second trial in older adults" (its
   authors call it a partial replication, not a follow-up), its blood sugar "higher than the
-  placebo group's". Still Mo's to decide: the trial answer's "No." (the same question is on all
+  placebo group's"; (8) on the release day the opening card says "1 to 2 a day", the label's
+  range, as the daily lead does (it said "2 a day"; the line Advanced OPC Formula's launch pass
+  added, `serving.perDay`). Still Mo's to decide: the trial answer's "No." (the same question is on all
   five pages); the liver-safety answer (after his research, as on October 2); what the product is
   for (the label's "Promotes Healthy Inflammatory Response\*" lines wait for his lawyer).
   `turmerific.ts`, `research-data.ts`, `product-ink.module.css` (scoped to Turmerific),

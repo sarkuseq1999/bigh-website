@@ -82,6 +82,9 @@ const turmerific: ProductPage = {
     days: 30,
     use: "Take 1 to 2 capsules a day, or as your healthcare professional advises.",
     supply: "60 vegetarian capsules · 30 servings",
+    // The opening card says the label's range, as the daily chapter's lead does ("2 a day" there
+    // read as a different direction; Advanced OPC Formula's line, m1407, November 27, 2026).
+    perDay: "1 to 2 a day",
   },
   // Sources: NCCIH, "Turmeric" (updated April 2025): curcumin gives turmeric its colour; Nelson
   // et al., J Med Chem 2017: curcumin is poorly absorbed; Gota et al. 2010: solid lipid particles.
