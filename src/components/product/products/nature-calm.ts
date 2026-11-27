@@ -100,7 +100,7 @@ const natureCalm: ProductPage = {
       "Under stress, your body releases hormones that get it ready to respond.",
       "Scientists study what stress does inside your cells, including their mitochondria.",
       "In animal studies, Dr.\u00a0Liu and Dr.\u00a0Wang found that stress weakened the body’s antioxidant defenses and raised oxidative damage in the brain.",
-      "Nature Calm brings their research into a formula for life’s demanding days.",
+      "They drew on that research to develop Nature Calm.",
     ],
   },
   // The label lists the vitamins first; here the formula's own nutrients lead, since the first six
@@ -307,7 +307,7 @@ const natureCalm: ProductPage = {
       title: "Chief Scientific Advisor, BiGH",
       // The one thing to know, in ink (November 26, 2026: his two lines read as generic). The facts
       // and their care as the Science page states them (science-content.ts).
-      lead: "Elected to the European Academy of Sciences and Arts in 2025; his university counts more than 280 scientific papers.",
+      lead: "Elected to the European Academy of Sciences and Arts in 2025. He has published more than 280 scientific papers.",
       photo: {
         src: "/images/jiankang-liu.jpg",
         width: 512,
@@ -381,7 +381,7 @@ const natureCalm: ProductPage = {
     science:
       "Each ingredient’s line describes it in general. Ingredient research does not establish the effects of the finished product.",
     research:
-      "Research on stress, including Dr.\u00a0Liu and Dr.\u00a0Wang’s own, and studies of some of Nature Calm’s ingredients. None of them tested Nature Calm itself. Each one says what kind of study it was.",
+      "Four studies of stress, three of them by Dr.\u00a0Liu (two with Dr.\u00a0Wang), and three of Nature Calm’s ingredients. None of them tested Nature Calm itself. Each one says what kind of study it was.",
     fda: "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
   },
   related: ["nuricell", "green-bee-propolis", "advanced-opc", "turmerific"],
@@ -412,7 +412,7 @@ const natureCalm: ProductPage = {
         ...natureCalmArt.moon,
         alt: "A glass of water and three capsules, the moon’s phases above them with the full moon in gold leaf, painted in watercolor",
       },
-      lead: "Take 3 capsules once a day, with or after a meal, or as your\u00a0healthcare professional advises.",
+      lead: "Take 3 capsules once\u00a0a\u00a0day, with\u00a0or\u00a0after\u00a0a\u00a0meal, or\u00a0as\u00a0your\u00a0healthcare professional\u00a0advises.",
       costLine: "A day, at {price} a bottle.",
     },
     buy: {

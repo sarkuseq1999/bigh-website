@@ -76,7 +76,7 @@ EXPECT = [
     "Stress, seen from inside the cell.",
     "Under stress, your body releases hormones that get it ready to respond.",
     "In animal studies, Dr. Liu and Dr. Wang found that stress weakened the body’s antioxidant defenses and raised oxidative damage in the brain.",
-    "Nature Calm brings their research into a formula for life’s demanding days.",
+    "They drew on that research to develop Nature Calm.",
     "Inside every capsule, 18 ingredients.",
     "Coenzyme Q10",
     "N-acetylcysteine",
@@ -101,7 +101,7 @@ EXPECT = [
     "The trial used 200 mg a day; Nature Calm has 100 mg per serving.",
     "Dr. Jiankang Liu",
     "Chief Scientific Advisor, BiGH",
-    "Elected to the European Academy of Sciences and Arts in 2025; his university counts more than 280 scientific papers.",
+    "Elected to the European Academy of Sciences and Arts in 2025. He has published more than 280 scientific papers.",
     "Dr. Iris Wang",
     "Co-developer of Nature Calm",
     "Dr. Wang developed Nature Calm with Dr. Liu.",
@@ -635,7 +635,7 @@ def launch(browser):
                                         const p = document.querySelector('[data-ingredient-group="compact"] h3 + p');
                                         return d ? { open: d.open, summary: d.querySelector('summary').innerText.trim(),
                                                      line: p ? p.textContent.trim() : null,
-                                                     rowsShown: [...d.querySelectorAll('tbody tr')].filter((r) => r.offsetParent).length } : null; }""")
+                                                     rowsShown: [...d.querySelectorAll('tbody tr')].filter((r) => r.checkVisibility()).length } : null; }""")
         check(f"{tag}: the vitamins named in one line, their rows behind Show their amounts (closed)",
               more is not None and not more["open"] and more["rowsShown"] == 0 and more["summary"] == "Show their amounts"
               and more["line"] == "Vitamins A, C and E, six B vitamins (B1, B3, B5, B6, B12 and folate) and calcium.", str(more))

@@ -198,6 +198,9 @@ LINE_COLS = (470, 560)
 # caption stood far under the painting: both layers are cut at this row (the ruffled water's last
 # faint ripples go into the feathered edge), so the ruffled layer ships as v2 too.
 LAKE_ROWS = 1420
+# Its first 270 rows are all but bare paper (the sky over the glow), so on the page a third of a
+# screen of blank stood between the opening and the lake: both layers start at this row.
+LAKE_TOP = 200
 TAHOE_RUFFLED_V = "v2"
 
 
@@ -250,7 +253,7 @@ def lake():
     still = bd.divided(load(TAHOE["still"]))
     ripple = registered(still, bd.divided(load(TAHOE["ripple"])))
     lift = lambda img: gentle(img, 200, 252)
-    cut = lambda img: img.crop((0, 0, img.width, LAKE_ROWS))
+    cut = lambda img: img.crop((0, LAKE_TOP, img.width, LAKE_ROWS))
     name = f"tahoe-still-{TAHOE_STILL_V}"
     lit = bd.art_of(bd.feathered(lift(richer_gold(cut(reflection(still)))), EDGE), name, WIDTH)
     unlit = bd.art_of(bd.feathered(lift(richer_gold(cut(ripple))), EDGE), f"tahoe-ruffled-{TAHOE_RUFFLED_V}", WIDTH)

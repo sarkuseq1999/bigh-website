@@ -12,10 +12,17 @@
 
 /* Round two (an independent look, November 26, 2026). The lake fills its picture (it has no
    lantern's halo of paper beside it), so its "Illustration" sits at the painting's right edge like
-   every other chapter's, not centred. The two-class root outranks the template's
-   `.page [data-lantern] figcaption.caption`. */
+   every other chapter's, not centred, and close under the water (the picture's last rows fade
+   to paper; -4% of the picture's width is about that band). The two-class root outranks the
+   template's `.page [data-lantern] figcaption.caption`. */
 .natureCalm.natureCalm[data-look="ink"] [data-lantern] figcaption {
+  margin-top: -4%;
   text-align: right;
+}
+
+/* The research note in even lines ("it was." stood alone on a phone). */
+.natureCalm[data-look="ink"] [data-chapter="research"] h2 + p {
+  text-wrap: pretty;
 }
 
 /* How to take it: the label's direction in even lines (a phone broke it "once a / day"). */
@@ -23,8 +30,9 @@
   text-wrap: balance;
 }
 
-/* Questions: their two lines even ("tested in a / clinical trial?" left two words alone). */
-.natureCalm[data-look="ink"] #questions h3 button > span:first-child {
+/* Questions: their two lines even ("tested in a / clinical trial?" left two words alone). An
+   attribute, not `#questions`: a CSS module renames ids. */
+.natureCalm[data-look="ink"] [id="questions"] h3 button > span:first-child {
   text-wrap: balance;
 }
 

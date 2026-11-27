@@ -45,3 +45,9 @@ for chapter, width in PAIRS:
 for key in ("made", "refund"):
     img = Image.open(REPO / f"public/images/products/nature-calm/ink/q-{key}-v2.webp").convert("RGB")
     save(img, f"q-{key}.jpg", quality=86, width=900)
+
+# The opening's "One bottle" card, cut from the first computer screen (its capsules picture had a
+# corner of the glass in it), shown at twice its size.
+for kind in ("before", "after"):
+    img = Image.open(SHOTS / kind / "desktop-00.jpg").convert("RGB").crop((916, 620, 1330, 745))
+    save(img.resize((img.width * 2, img.height * 2), Image.LANCZOS), f"card-{kind}.jpg", quality=86)

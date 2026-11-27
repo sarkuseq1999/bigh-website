@@ -50,7 +50,7 @@ const entries = [
     "ストレスと成分に関する7つの研究。",
   ],
   [
-    "Take 3 capsules once a day, with or after a meal, or as your\u00a0healthcare professional advises.",
+    "Take 3 capsules once\u00a0a\u00a0day, with\u00a0or\u00a0after\u00a0a\u00a0meal, or\u00a0as\u00a0your\u00a0healthcare professional\u00a0advises.",
     "每日一次，每次 3 粒，随餐或餐后服用，或遵医嘱。",
     "하루 한 번 3캡슐을 식사와 함께 또는 식후에 드시거나, 전문 의료인의 안내에 따라 드세요.",
     "Uống 3 viên mỗi ngày một lần, trong hoặc sau bữa ăn, hoặc theo hướng dẫn của chuyên gia y tế.",
@@ -67,6 +67,7 @@ const entries = [
 const retired = [
   "Eight nutrients at the heart of the formula",
   "Take 3 capsules once a day, with or after a meal, or as your healthcare professional advises.",
+  "Take 3 capsules once a day, with or after a meal, or as your\u00a0healthcare professional advises.",
 ];
 const path = "src/i18n/copy-keys.json";
 const keys = JSON.parse(fs.readFileSync(path, "utf8"));

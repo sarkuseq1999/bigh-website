@@ -485,9 +485,14 @@ These sit on top of `DESIGN.md`.
   look at every screen (desktop and phone); **Mo has not seen them yet**, so they are a proposal
   until he says so. The opening, the cone, the Big Dipper, the moon, the lavender and Dr. Liu's
   portrait are unchanged. Changed: (1) "What's inside" in two groups under small headings, "Eight
-  nutrients at the heart of the formula" (full rows) and "With nine vitamins and calcium" (smaller
-  rows, one to a line: two to a line wrapped each into four to six short lines); the label itself
-  sets them apart (the vitamins and calcium carry a % Daily Value, the eight have none). What the
+  ingredients at the heart of the formula" (full rows; "ingredients": vanillin is a flavor
+  compound) and "With nine vitamins and calcium", named in one line ("Vitamins A, C and E, six B
+  vitamins (B1, B3, B5, B6, B12 and folate) and calcium.") with their rows behind "Show their
+  amounts" (a `<details>`; each row two lines, the label's form after the name, "Vitamin C as
+  calcium ascorbate"; two to a line was tried and wrapped each into four to six short lines); both
+  groups' names on one edge. The chapter is about two screens on a computer where it was three.
+  The label itself sets the groups apart (the vitamins and calcium carry a % Daily Value, the
+  eight have none). What the
   amounts are per stands once under the heading; the label's other lines are one card (other
   ingredients; the capsule, vegetable cellulose) in place of three grey notes. Never show the
   label's % Daily Values (printed against the pre-2020 values) or "Made in U.S.A." on the card
@@ -496,7 +501,9 @@ These sit on top of `DESIGN.md`.
   at the far shore widening toward the viewer, thinning out in the shallows, never on the bare
   paper below (it read as a yellow pole). Same painting, only the line rebuilt
   (`reflection()` in `build_nature_calm.py`, `tahoe-still-v2`); both layers end a little under
-  the water (`LAKE_ROWS`, `tahoe-ruffled-v2`), so the caption is not far below bare paper. (3) Body lines start on their
+  the water (`LAKE_ROWS`, `tahoe-ruffled-v2`), so the caption is not far below bare paper; the
+  line widens all the way down (reaching its width halfway, it still read as a rod). (3) Body
+  lines start on their
   heading's left edge (the template's 22px indent was room for an ink line no longer drawn;
   `nature-calm.module.css`, Nature Calm only). (4) The research heading is "Seven studies on
   stress and the ingredients." (the seven gold stars now mean something; never "behind the
@@ -505,11 +512,19 @@ These sit on top of `DESIGN.md`.
   take it" leads with the label's direction in full and shows what a day costs ("$2.67 a day, at
   $80 a bottle", from the shop's price). (6) "45 days to decide..." under the last Add to cart.
   (7) Two new questions with Codex paintings in the page's hand: "Where is Nature Calm made?" (a
-  Sierra foothill in spring; it opens the list, since "How do I take Nature Calm?" repeated what
-  the page had said three times) and "What if Nature Calm isn't right for me?" (a parcel tied with
-  twine, a lavender sprig under it). (8) A copy editor's pass: study summaries no stronger than the
-  abstracts, the research note no longer credits every study to Dr. Liu and Dr. Wang, no two
-  ingredient lines alike, American "norepinephrine". Before and after
+  Sierra foothill in spring; it opens the list) and "What if Nature Calm isn't right for me?" (a
+  parcel tied with twine, a lavender sprig under it); "How do I take Nature Calm?" and "How long
+  does one bottle last?" are gone (How to take it, the opening card and the buy rows answer them,
+  three times each); the questions' titles in even lines. (8) A copy editor's pass: study
+  summaries no stronger than the abstracts, the research note no longer credits every study to Dr.
+  Liu and Dr. Wang, no two ingredient lines alike, American "norepinephrine". (9) After an
+  independent reviewer's look (7/10 on the first build): Dr. Liu's chapter leads with one
+  concrete line in ink (the European Academy, 2025; more than 280 papers, as the Science page
+  says it); the opening card's capsules without the corner of the glass (`capsules-v2`); "How
+  N-acetylcysteine works" never breaks after its hyphen; the lake's "Illustration" at the
+  painting's edge; "45 days to decide..." on the credit's left edge. Left as the site has them on
+  every product page (the reviewer's other points): the questions' layout, journal abbreviations,
+  the caution under "More from BiGH", the highlights row, doses as figures. Before and after
   `reference/ink-pages/mockups/nature-calm-superb/`.
 - **FDA footer sign: the redwood park sign, on every page (Mo, October 19, 2026).** The brown
   trail sign (October 13) and the taupe sign (October 18) looked drawn (pen outlines, wood grain)
