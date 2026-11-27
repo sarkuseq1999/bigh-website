@@ -43,6 +43,16 @@
 .groups table.compact tbody th {
   padding-top: 12px;
   font-size: 17px;
+  line-height: 1.35;
+}
+
+/* The label's form after the name ("Vitamin C as calcium ascorbate"), in the role's grey. It moves
+   to the next line whole where the line is short (a phone), never "as / niacinamide". */
+.groups table.compact tbody th > .as {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
 }
 
 .groups table.compact tbody td:last-child {

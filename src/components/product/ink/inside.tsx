@@ -116,27 +116,51 @@ function ColumnHeads() {
   );
 }
 
-function IngredientRows({ items }: { items: ProductIngredient[] }) {
+/** The label's "(as calcium ascorbate)" part of a form, when it has one. */
+const AS_FORM = /\((as [^)]+)\)/;
+
+/**
+ * One row an ingredient. In a compact group (Nature Calm's vitamins and calcium, November 26,
+ * 2026) a form the label gives as "Vitamin C (as calcium ascorbate)" is said after the name, "as
+ * calcium ascorbate", in place of a third line that repeated the name ("On the label: Vitamin C
+ * (as calcium ascorbate)"); every row says the same, in two lines in place of three.
+ */
+function IngredientRows({
+  items,
+  compact = false,
+}: {
+  items: ProductIngredient[];
+  compact?: boolean;
+}) {
   const copy = useCopy();
-  return items.map((item) => (
-    <tr key={item.key} role="row">
-      <td className={styles.amount} role="cell">
-        {item.amount.toLocaleString("en-US")}
-        <span className={styles.unit}> {item.unit}</span>
-      </td>
-      <th scope="row" role="rowheader" className={styles.ingredient}>
-        {copy(item.name)}
-      </th>
-      <td className={styles.about} role="cell">
-        {item.role ? <span className={styles.role}>{copy(item.role)}</span> : null}
-        {item.form !== item.name ? (
-          <span className={styles.form}>
-            {copy("On the label: {form}", { form: copy(item.form) })}
-          </span>
-        ) : null}
-      </td>
-    </tr>
-  ));
+  return items.map((item) => {
+    const as = compact ? AS_FORM.exec(item.form)?.[1] : undefined;
+    return (
+      <tr key={item.key} role="row">
+        <td className={styles.amount} role="cell">
+          {item.amount.toLocaleString("en-US")}
+          <span className={styles.unit}> {item.unit}</span>
+        </td>
+        <th scope="row" role="rowheader" className={styles.ingredient}>
+          {copy(item.name)}
+          {as ? (
+            <>
+              {" "}
+              <span className={groups.as}>{as}</span>
+            </>
+          ) : null}
+        </th>
+        <td className={styles.about} role="cell">
+          {item.role ? <span className={styles.role}>{copy(item.role)}</span> : null}
+          {item.form !== item.name && !as ? (
+            <span className={styles.form}>
+              {copy("On the label: {form}", { form: copy(item.form) })}
+            </span>
+          ) : null}
+        </td>
+      </tr>
+    );
+  });
 }
 
 /**
@@ -170,7 +194,7 @@ function IngredientGroups({ product }: { product: InkProduct }) {
             >
               <ColumnHeads />
               <tbody role="rowgroup">
-                <IngredientRows items={items} />
+                <IngredientRows items={items} compact={group.compact} />
               </tbody>
             </table>
           </section>

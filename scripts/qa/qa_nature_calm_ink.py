@@ -603,6 +603,8 @@ GROUPS = """() => {
     card: card ? [...card.querySelectorAll('dt')].map((d) => d.textContent.trim() + ': ' + d.nextElementSibling.textContent.trim()) : null,
     cardAfterGroups: !!card && !!last && (last.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING) > 0,
     oldNote: [...ch.querySelectorAll('p')].some((p) => p.textContent.startsWith('Other ingredients:')),
+    compactNames: last ? [...last.querySelectorAll('tbody th')].map((th) => th.textContent.replace(/\\s+/g, ' ').trim()) : [],
+    compactOnLabel: last ? [...last.querySelectorAll('tbody td')].filter((td) => td.textContent.includes('On the label')).length : -1,
   };
 }"""
 
@@ -640,6 +642,12 @@ def launch(browser):
         compact_h = (rows[-1]["b"] - rows[0]["t"]) / 10 if rows else 0
         full_h = full[1]["t"] - full[0]["t"] if len(full) == 2 else 0
         check(f"{tag}: a compact line shorter than a full row", 0 < compact_h < full_h, f"{compact_h:.0f} vs {full_h:.0f}px")
+        # Each vitamin's form after its name ("Vitamin C as calcium ascorbate"), no third line that
+        # says the name again (November 26, 2026).
+        names = g["compactNames"]
+        check(f"{tag}: the vitamins' forms after their names, no 'On the label' line",
+              len(names) == 10 and all(" as " in n for n in names) and g["compactOnLabel"] == 0
+              and names[0] == "Vitamin C as calcium ascorbate", f"{names[:2]}, {g['compactOnLabel']}")
         check(f"{tag}: the label card, after the groups",
               g["card"] == ["Other ingredients: Rice flour, silicon dioxide, magnesium stearate and cellulose", "Capsule: Vegetable cellulose"]
               and g["cardAfterGroups"] and not g["oldNote"], str(g["card"]))
