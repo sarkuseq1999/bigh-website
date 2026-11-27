@@ -28,13 +28,16 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   plain glass of water, 7.5, is now the weakest picture; left as approved). Review page:
   https://claude.ai/artifact/SGWgPqfPamtC7z9W1UL97r
   (`reference/ink-pages/mockups/turmerific-superb/review/`).
+  The branch is rebased on the live `main` (`4fb4008f`: Green Bee Propolis's launch pass and
+  NuriCell's color pass), so it is a fast-forward of `main` with only Turmerific's work; the
+  regenerated `questions-art.ts` and catalogs match the scripts (no duplicate keys); the four
+  suites, lint and type-check were run again on that rebased build, all green.
   **Waiting on Mo:** the trial answer's plain "No." (same question on the other pages); what
   the product is for (label claims, his lawyer); the liver answer stays out (his research); the
-  push. To go live on his yes: merge the branch with `studio` and `origin/main` (expect conflicts
-  in `copy-keys.json`, `messages/*`, `questions-art.ts`, `build_questions.py`, this file and
-  DESIGN-DECISIONS with the other launch branches; re-run `build_questions.py` and
-  `translations_superb.py` after taking the others' versions), rebuild, re-run the four suites,
-  `git push origin studio:main`, move the demo alias, public checks, `docs/public-demo.md`.
+  push. To go live on his yes: `git fetch`; if `main` has not moved, `git push origin
+turmerific-superb:main` (else rebase again, rebuild, re-run the four suites first); then move
+  the demo alias, run the public checks, write `docs/public-demo.md`, and merge `origin/main`
+  into `studio`.
 
 - **Advanced OPC Formula, ready for launch, November 26-27, 2026 (Claude Code; pushed to `main`
   on Mo's "Yes, push it" of November 27; the deployment, the demo alias and the public checks are
