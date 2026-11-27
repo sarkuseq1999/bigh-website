@@ -193,8 +193,9 @@ export type ProductPage = ProductSummary & {
   credit?: string;
   /** A warm accent used for light and small details. */
   accent: string;
-  /** `perDay`: the opening card's line when the label gives a range ("1 to 2 a day"); without
-   *  it the card says "{capsules} a day". */
+  /** `perDay`: the opening card's line when the label gives a range ("1 to 2 a day"), or when
+   *  the bare count under the price could be read as a price ("1 a day" under "$36": Green Bee
+   *  Propolis says "1 capsule a day"); without it the card says "{capsules} a day". */
   serving: {
     capsules: number;
     perBottle: number;
@@ -213,6 +214,10 @@ export type ProductPage = ProductSummary & {
    * as term and value, shown there in place of the `otherIngredients` sentence.
    */
   labelCard?: { term: string; value: string }[];
+  /** The ink page's "What's inside" heading in place of "Inside every capsule, one ingredient."
+   *  (Green Bee Propolis, November 27, 2026: right under that heading its label card lists the
+   *  other ingredients, so "one ingredient" read as a slip; it says "one main ingredient"). */
+  insideTitle?: string;
   studies: ProductStudy[];
   /** The research chapter's heading when "The research on the ingredients" is not true of every
    *  study (Nature Calm leads with its scientists' own research on stress). */

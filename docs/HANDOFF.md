@@ -5,6 +5,34 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Green Bee Propolis, round three, November 27, 2026 (Claude Code; built and committed
+  locally on `studio`, NOT pushed: waiting for Mo's yes).** Round two is live (the entry after
+  Advanced OPC's). A second outside reviewer (a subagent: the 27 live screens, `DESIGN.md`,
+  `PRODUCT.md`, the content file; no hints) scored the live page **7**: aesthetic 8, UI 8,
+  design 7.5, content 6.5, marketing 6. Its verdict: looks like an 8, sells like a 6, because
+  the page never says why anyone takes propolis. That is the line waiting for Mo's lawyer (the
+  label's "Supports immune system\*"); no design change settles it, and Mo has been told so.
+  Fixed here, Propolis only: "Inside every capsule, one main ingredient." (`insideTitle`; three
+  reviews in a row read "one ingredient" over the "Other ingredients" card as a slip;
+  **Turmerific has the same heading over its own other ingredients: its session's call**); the
+  opening card says "1 capsule a day" (`serving.perDay`; "1 a day" sat under "$36" on a
+  desktop; the other four cards still say "2 a day" and the like under their prices); the
+  ingredient's line lost its second sentence (the Why chapter's last line turned round); the
+  2016 and 2018 trials name their amounts (900 and 830 mg a day, checked on PubMed and the
+  American Botanical Council's summary) beside one capsule's 200 mg. New strings m1291 and m1292
+  (drafts; `translations-propolis-round3.cjs`). Checked, not true: text under 15px. Built site,
+  sequentially: `qa_propolis_ink` 369/369 (four new checks), `qa_turmerific_ink` 269/269 and
+  `qa_nuricell_ink` 715/715 (they share `inside.tsx`), `qa_home_ink` 291/291, `qa_nav` 326/326;
+  lint, type-check and prettier clean; the four spots looked at on a desktop and a phone
+  (`shoot_round3.py`). Review page, round three on top:
+  https://claude.ai/artifact/HdLSFbT4zufvpUDxfvRLs6. **Waiting on Mo:** the lawyer's answer
+  on what the page may say the product is for; (1) the scientists' credit under the opening's
+  first Add to cart; (2) the trial answer's plain "No" (all five pages); (3) the 2021 study line
+  to end "Why green propolis"; (4) dropping the two questions that repeat the page ("How do I
+  take", "How long does one bottle last"); (5) the push. The reviewer's other points, written
+  up in `docs/DESIGN-DECISIONS.md` (Propolis, round three), are shared with the other product
+  pages or are Mo's taste.
+
 - **Advanced OPC Formula, ready for launch, November 26-27, 2026 (Claude Code; pushed to `main`
   on Mo's "Yes, push it" of November 27; the deployment, the demo alias and the public checks are
   in [the public demo log](public-demo.md)).** Mo's goal: the page ready to go live, its

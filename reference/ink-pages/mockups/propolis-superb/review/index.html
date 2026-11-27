@@ -233,28 +233,130 @@
 
 <main>
   <header>
-    <p class="tag">Green Bee Propolis · November 26, 2026</p>
-    <h1>The Propolis page, round two</h1>
+    <p class="tag">Green Bee Propolis · November 27, 2026</p>
+    <h1>The Propolis page: an honest 7</h1>
     <p class="lede">
-      Round one is live. Then I asked a second reviewer to look at the live page with fresh eyes.
-      They were tougher than me: 7.5, not my 8.5. They found small real flaws. I fixed those here.
-      Round two is not live yet.
+      Round two is live. Then a fresh outside reviewer scored the live page, with no hints from
+      me. Their score is 7 out of 10, not my 8.5. In short: it looks like an 8, but it sells like
+      a 6.
     </p>
   </header>
 
   <div class="scores">
-    <div class="score">
-      <b>7.5</b>
-      <span>The second reviewer, on the live page</span>
-    </div>
     <div class="score after">
-      <b>8+</b>
-      <span>My honest guess after round two</span>
+      <b>8</b>
+      <span>How it looks and works (the reviewer)</span>
+    </div>
+    <div class="score">
+      <b>6</b>
+      <span>How it sells: words 6.5, selling 6 (the reviewer)</span>
     </div>
   </div>
 
   <section>
-    <p class="tag">Round two · Not live yet</p>
+    <p class="tag">The one big gap</p>
+    <h2>The page never says why anyone takes propolis</h2>
+    <ul class="plain">
+      <li>A visitor learns where it comes from, how bees make it, the dose and the price. Not what it is for.</li>
+      <li>That is on purpose so far. The bottle's own line, “Supports immune system*”, waits for your lawyer.</li>
+      <li>I can't fix this with design. Two of the three human studies were in people with a health condition, so quoting them up front is the same lawyer question.</li>
+      <li>Until that is answered, this page tops out around 7 to 8 with any outside judge.</li>
+    </ul>
+    <p class="note">Like a beautiful shop window with no sign saying what the shop sells.</p>
+  </section>
+
+  <section>
+    <p class="tag">Round three · Not live yet</p>
+    <h2>Four small word slips fixed</h2>
+    <ul class="plain">
+      <li>“One ingredient” sat right above a box listing rice flour and four more. It now says “one main ingredient”. Three reviewers in a row read the old line as a slip.</li>
+      <li>On a computer, “1 a day” sat right under “$36”. It could be read as a dollar a day. It now says “1 capsule a day”.</li>
+      <li>One sentence was said twice, one screen apart, just turned round. The second one is gone.</li>
+      <li>Two studies used far more propolis a day than one capsule holds (900 mg and 830 mg, against 200 mg). The page now says so.</li>
+    </ul>
+    <div class="pair">
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Buy box on top</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/r3-card-before.jpg" alt="The first buy box before: 1 a day right under the price" hidden />
+        <img data-kind="after" src="img/r3-card-after.jpg" alt="The first buy box after: 1 capsule a day under the price" />
+      </div>
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">What's inside</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/r3-inside-before.jpg" alt="What's inside before: one ingredient, and a second sentence about artepillin C" hidden />
+        <img data-kind="after" src="img/r3-inside-after.jpg" alt="What's inside after: one main ingredient, and one sentence" />
+      </div>
+      <div class="frame" data-flip>
+        <div class="switch">
+          <span class="where">Two studies, opened</span>
+          <button type="button" data-show="before" aria-pressed="false">Before</button>
+          <button type="button" data-show="after" aria-pressed="true">After</button>
+        </div>
+        <img data-kind="before" src="img/r3-trials-before.jpg" alt="Two studies before: no word on how the amounts compare with one capsule" hidden />
+        <img data-kind="after" src="img/r3-trials-after.jpg" alt="Two studies after: each says one capsule holds 200 mg" />
+      </div>
+    </div>
+    <p class="note">One thing the reviewer got wrong: it guessed some text was smaller than our 15px floor. I measured. None is.</p>
+  </section>
+
+  <section>
+    <p class="tag">Your calls</p>
+    <h2>Five small choices</h2>
+
+    <div class="choice">
+      <p><b>1. The buy box on top.</b> Nobody stands behind the first button. The scientists are only named at the very bottom. The reviewer flagged this too: our own rule says a visitor should see real scientists within ten seconds.</p>
+      <div class="mini">
+        <figure>
+          <img src="img/r2-opening-a-390.jpg" alt="The first buy box as built: yellow capsule, no scientists' line" />
+          <figcaption><b>A.</b> As it is</figcaption>
+        </figure>
+        <figure>
+          <img src="img/r2-opening-c-390.jpg" alt="The first buy box, a mockup: the scientists' line under the button" />
+          <figcaption><b>B.</b> Add the scientists' line <span class="pick">· my pick</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="choice">
+      <p><b>2. One answer dodges.</b> The question is “Has Green Bee Propolis itself been tested in a clinical trial?” The answer talks around it. The reviewer flagged this too.</p>
+      <p>If the true answer is no, I would start it with a plain “No.” <b>Is it no?</b> (yes or no)</p>
+      <p class="note">The same answer is on all five product pages, so one word from you fixes five.</p>
+    </div>
+
+    <div class="choice">
+      <p><b>3. One study line.</b> “Why green propolis” ends without a reason. One honest study line could close it. It makes no health claim: it only says the compound reaches the blood. It does not close the big gap above; it is a small step.</p>
+      <div class="mini">
+        <figure>
+          <img src="img/r2-why-a-390.jpg" alt="Why green propolis as built" />
+          <figcaption><b>A.</b> As it is</figcaption>
+        </figure>
+        <figure>
+          <img src="img/r2-why-c-390.jpg" alt="Why green propolis, a mockup: one more line about a 2021 trial" />
+          <figcaption><b>B.</b> Add the 2021 study line <span class="pick">· my pick</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="choice">
+      <p><b>4. Two questions repeat the page.</b> “How do I take it?” and “How long does one bottle last?” are answered three times just above them. The reviewer counted “1 capsule a day” five times.</p>
+      <p><b>A.</b> Keep all six questions · <b>B.</b> Drop those two, keep four <span class="pick">· my pick</span></p>
+      <p class="note">Their two small paintings would rest unused.</p>
+    </div>
+
+    <div class="choice">
+      <p><b>5. Push round three?</b> The four word fixes are built and checked on this computer. Say “push” and they go to the demo site, with whatever you pick in 1 to 4.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="tag">Round two · Live since November 27</p>
     <h2>Six small flaws fixed, and the capsule is yellow</h2>
     <ul class="plain">
       <li>The capsule on the buy card is yellow, like the real one. You said “Yes, yellow”.</li>
@@ -306,60 +408,17 @@
   </section>
 
   <section>
-    <p class="tag">Your calls</p>
-    <h2>Three small choices, then the push</h2>
-
-    <div class="choice">
-      <p><b>1. The buy box on top.</b> The capsule is yellow now (your “Yes, yellow”). One thing is left: nobody stands behind the first button. The scientists are only named at the very bottom.</p>
-      <div class="mini">
-        <figure>
-          <img src="img/r2-opening-a-390.jpg" alt="The first buy box as built: yellow capsule, no scientists' line" />
-          <figcaption><b>A.</b> As it is</figcaption>
-        </figure>
-        <figure>
-          <img src="img/r2-opening-c-390.jpg" alt="The first buy box, a mockup: the scientists' line under the button" />
-          <figcaption><b>B.</b> Add the scientists' line <span class="pick">· my pick</span></figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="choice">
-      <p><b>2. One answer dodges.</b> The question is “Has Green Bee Propolis itself been tested in a clinical trial?” The answer talks around it.</p>
-      <p>If the true answer is no, I would start it with a plain “No.” <b>Is it no?</b> (yes or no)</p>
-      <p class="note">The same answer is on all five product pages, so one word from you fixes five.</p>
-    </div>
-
-    <div class="choice">
-      <p><b>3. A reason to want it.</b> “Why green propolis” ends without a reason. One honest study line could close it. It makes no health claim: it only says the compound reaches the blood.</p>
-      <div class="mini">
-        <figure>
-          <img src="img/r2-why-a-390.jpg" alt="Why green propolis as built" />
-          <figcaption><b>A.</b> As it is</figcaption>
-        </figure>
-        <figure>
-          <img src="img/r2-why-c-390.jpg" alt="Why green propolis, a mockup: one more line about a 2021 trial" />
-          <figcaption><b>B.</b> Add the 2021 study line <span class="pick">· my pick</span></figcaption>
-        </figure>
-      </div>
-      <p class="note">The label's own “Supports immune system*” line still waits for your lawyer. I am not adding it.</p>
-    </div>
-
-    <div class="choice">
-      <p><b>4. Push round two?</b> The six small fixes are built and checked on this computer. Say “push” and they go to the demo site, with whatever you pick in 1 to 3.</p>
-    </div>
-  </section>
-
-  <section>
     <p class="tag">Good to know</p>
-    <h2>Two things only you can fix</h2>
+    <h2>Three things only you can fix</h2>
     <ul class="plain">
       <li>The bottle's own label has a typo: “Strengths Body Defenses”. It shows large, twice, on this page. That is the printed label, so I can't touch it.</li>
+      <li>The bottle also says “VEGAN” and “Free of artificial ingredients”. Bees make propolis, and the capsule has two colorings. The page says “vegetarian” and names the colorings, so a careful reader can see the two don't match. One for the next label print.</li>
       <li>The safety note (doctor, pregnancy, bee allergy) sits under “More from BiGH” in small grey text on all five product pages. It would read better right under the buy box. Say the word and I'll move it on all five.</li>
     </ul>
   </section>
 
   <section>
-    <p class="tag">Round one · Live now</p>
+    <p class="tag">Round one · Live since November 26</p>
     <h2>What went live on November 26</h2>
     <p>Everything below is on the demo site already.</p>
   </section>

@@ -176,7 +176,7 @@ EXPECT = [
     "Why green propolis",
     "Gathered by bees, from one Brazilian shrub.",
     "Bees make propolis from the resin they gather from plants. They line their hive with it and seal its cracks.",
-    "Inside every capsule, one ingredient.",
+    "Inside every capsule, one main ingredient.",
     "Green propolis extract",
     "Amount per serving of 1 capsule, as printed on the Green Bee Propolis label.",
     "Also on the label",
@@ -250,6 +250,19 @@ def chapters(browser):
     check("chapters: no loose 'Other ingredients:' sentence", "Other ingredients: rice flour" not in text)
     said = card.inner_text() if card.count() == 1 else ""
     check("chapters: the card leaves out the label's vegan and no-artificial-color marks", bool(said) and not any(w in said.lower() for w in ["vegan", "artificial", "natural"]), said[:80])
+    # November 27, 2026 (an outside review): the heading over that card does not say "one
+    # ingredient"; the ingredient's line does not turn the Why chapter's last line round; the
+    # opening card's "a day" cannot be read as a price; a trial's amount stands beside the capsule's.
+    heading = " ".join(page.locator("#chapter-inside-title").inner_text().split())
+    check("chapters: 'one main ingredient' over the other ingredients", heading == "Inside every capsule, one main ingredient.", heading)
+    inside = page.locator('[data-chapter="inside"]').inner_text()
+    check("chapters: artepillin C is not said again under the ingredient", "artepillin" not in inside.lower(), "")
+    daily_line = page.locator('[data-chapter="overview"] [class*="bottleCardDaily"]')
+    said = " ".join(daily_line.inner_text().split()) if daily_line.count() == 1 else ""
+    check("chapters: the card says '1 capsule a day', not '1 a day' under the price", said == "1 capsule a day", said)
+    notes = page.evaluate("() => [...document.querySelectorAll('[data-study]')].map((s) => s.textContent)")
+    dosed = [n for n in notes if "mg of Brazilian green propolis a day" in n]
+    check("chapters: a trial's amount stands beside one capsule's 200 mg", len(dosed) == 2 and all("capsule holds 200 mg" in n for n in dosed), f"{len(dosed)} of {len(notes)}")
     # How to take it: what a day costs is worked out from the price the buy chapter shows.
     price = page.evaluate("""() => { const d = [...document.querySelectorAll('[data-chapter="buy"] dl div')].find((r) => r.querySelector('dt').textContent.trim() === 'Price');
                                  return d ? d.querySelector('dd').textContent.trim() : null; }""")
@@ -536,11 +549,12 @@ def deep_links(browser):
             ctx.close()
 
 
+# "One main ingredient" since November 27, 2026 (translations-propolis-round3.cjs, drafts).
 NEW = {
-    "kr": "캡슐 하나에 성분 하나.",
-    "jp": "1カプセルに、成分はひとつ。",
-    "cns": "每粒胶囊，只有一种成分。",
-    "vn": "Mỗi viên nang, một thành phần.",
+    "kr": "캡슐 하나에 주성분 하나.",
+    "jp": "1カプセルに、主成分はひとつ。",
+    "cns": "每粒胶囊，只有一种主要成分。",
+    "vn": "Mỗi viên nang, một thành phần chính.",
 }
 # November 26, 2026: the research heading (translations-propolis-superb.cjs, drafts).
 NEW_RESEARCH = {

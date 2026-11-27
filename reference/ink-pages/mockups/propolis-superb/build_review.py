@@ -69,3 +69,17 @@ cut(SHOTS / "round2" / "1440-questions.jpg", "r2-questions-after.jpg", (60, 60, 
 for part in ("opening", "why"):
     for letter in ("a", "c"):
         cut(R2 / f"{part}-{letter}-390.jpg", f"r2-{part}-{letter}-390.jpg", quality=86)
+
+# Round three (November 27, 2026, after a second outside review of the live page): four small
+# word slips, before (the live page, `round3-before/` and the visitor's first screen in
+# `live-nov27/`) and after (the build, `round3/`), cut at the same rows (shoot_round3.py).
+R3 = SHOTS / "round3"
+R3B = SHOTS / "round3-before"
+for kind, source in (("before", SHOTS / "live-nov27" / "desktop-00.jpg"), ("after", R3 / "card-1440.jpg")):
+    img = Image.open(source).convert("RGB").crop((888, 644, 1383, 900))
+    img = img.resize((img.width * 2, img.height * 2), Image.LANCZOS)
+    img.save(OUT / f"r3-card-{kind}.jpg", "JPEG", quality=86, optimize=True)
+    print(f"r3-card-{kind}.jpg", img.size)
+for kind, folder in (("before", R3B), ("after", R3)):
+    cut(folder / "inside-1440.jpg", f"r3-inside-{kind}.jpg", (60, 110, 720, 480), quality=86)
+    cut(folder / "trials-1440.jpg", f"r3-trials-{kind}.jpg", (720, 560, 1380, 1090), quality=86)
