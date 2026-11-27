@@ -96,7 +96,7 @@ EXPECT = [
     "Stress and the body’s antioxidant defenses",
     "Stress and oxidative damage in the brain",
     "Stress, aging and oxidative damage",
-    "How N-acetylcysteine works",
+    "N-acetylcysteine and glutathione",
     "L-theanine and everyday stress",
     "The trial used 200 mg a day; Nature Calm has 100 mg per serving.",
     "Dr. Jiankang Liu",
@@ -665,7 +665,7 @@ def launch(browser):
         names = g["compactNames"]
         check(f"{tag}: the vitamins' forms after their names, no 'On the label' line",
               len(names) == 10 and all(" as " in n for n in names) and g["compactOnLabel"] == 0
-              and names[0] == "Vitamin C as calcium ascorbate", f"{names[:2]}, {g['compactOnLabel']}")
+              and names[0] == "Vitamin A as retinyl palmitate", f"{names[:2]}, {g['compactOnLabel']}")
         check(f"{tag}: the label card, after the groups",
               g["card"] == ["Other ingredients: Rice flour, silicon dioxide, magnesium stearate and cellulose", "Capsule: Vegetable cellulose"]
               and g["cardAfterGroups"] and not g["oldNote"], str(g["card"]))
@@ -673,6 +673,17 @@ def launch(browser):
         edges = page.evaluate(EDGES)
         off = [e for e in edges if any(o != 0 for o in e["off"]) or any(pd != "0px" for pd in e["pad"])]
         check(f"{tag}: the why and people lines start on their heading's edge", not off, str(off))
+        # The lake's "Illustration" is seen, under the painting, not under it (November 26, 2026: a
+        # negative margin slid it under the painting's last band).
+        cap = page.evaluate("""() => { const c = document.querySelector('[data-chapter="why"] figcaption');
+                                       c.scrollIntoView({ block: 'center' });
+                                       const r = c.getBoundingClientRect();
+                                       const hit = document.elementFromPoint(r.left + r.width - 4, r.top + r.height / 2);
+                                       const img = c.parentElement.querySelector('img').getBoundingClientRect();
+                                       return { text: c.textContent.trim(), onTop: hit === c || c.contains(hit),
+                                                under: r.top >= img.bottom - 1, align: getComputedStyle(c).textAlign }; }""")
+        check(f"{tag}: the lake's Illustration seen, under the painting, at its right edge",
+              cap["text"] == "Illustration" and cap["onTop"] and cap["under"] and cap["align"] == "right", str(cap))
         lit = page.locator('[data-chapter="why"] figure img[data-lit]').first.get_attribute("src") or ""
         check(f"{tag}: the still lake's line on the water only (tahoe-still-v2)", "tahoe-still-v2" in lit, lit[-60:])
         heading = page.locator("#chapter-research-title").inner_text().strip()

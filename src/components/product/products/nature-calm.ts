@@ -42,7 +42,7 @@ const ownStudies: ProductStudy[] = [
   {
     year: "2014",
     kind: "Review",
-    title: "How N-\u2060acetylcysteine works",
+    title: "N-acetylcysteine and glutathione",
     journal: "Pharmacol Ther",
     note: "N-acetylcysteine’s main role is to help cells make glutathione. The review concludes it helps most where glutathione runs low, not as a strong antioxidant on its own.",
     url: `${P}24080471/`,
@@ -117,7 +117,7 @@ const natureCalm: ProductPage = {
     {
       key: "nac",
       name: "N-acetylcysteine",
-      form: "N-acetyl-L-cysteine",
+      form: "N-\u2060acetyl-\u2060L-\u2060cysteine",
       amount: 100,
       unit: "mg",
       role: "Your body uses it to make glutathione, one of your cells’ own antioxidants.",
@@ -260,7 +260,7 @@ const natureCalm: ProductPage = {
   ingredientGroups: [
     {
       title: "Eight ingredients at the heart of the formula",
-      keys: ["coq10", "nac", "theanine", "tyrosine", "carnosine", "ps", "resveratrol", "vanillin"],
+      keys: ["coq10", "nac", "carnosine", "tyrosine", "theanine", "vanillin", "ps", "resveratrol"],
     },
     {
       title: "With nine vitamins and calcium",
@@ -268,9 +268,9 @@ const natureCalm: ProductPage = {
       // still too long with them always shown).
       summary: "Vitamins A, C and E, six B vitamins (B1, B3, B5, B6, B12 and folate) and calcium.",
       keys: [
+        "vitamin-a",
         "vitamin-c",
         "vitamin-e",
-        "vitamin-a",
         "thiamin",
         "niacin",
         "vitamin-b6",
@@ -381,7 +381,7 @@ const natureCalm: ProductPage = {
     science:
       "Each ingredient’s line describes it in general. Ingredient research does not establish the effects of the finished product.",
     research:
-      "Four studies of stress, three of them by Dr.\u00a0Liu (two with Dr.\u00a0Wang), and three of Nature Calm’s ingredients. None of them tested Nature Calm itself. Each one says what kind of study it was.",
+      "Four are about stress, three of them by Dr.\u00a0Liu (two with Dr.\u00a0Wang). Three are about Nature Calm’s ingredients. None of them tested Nature Calm itself. Each one says what kind of study it was.",
     fda: "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
   },
   related: ["nuricell", "green-bee-propolis", "advanced-opc", "turmerific"],

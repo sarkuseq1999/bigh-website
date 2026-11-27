@@ -12,11 +12,10 @@
 
 /* Round two (an independent look, November 26, 2026). The lake fills its picture (it has no
    lantern's halo of paper beside it), so its "Illustration" sits at the painting's right edge like
-   every other chapter's, not centred, and close under the water (the picture's last rows fade
-   to paper; -4% of the picture's width is about that band). The two-class root outranks the
+   every other chapter's, not centred. (Pulled up into the picture's faded last rows, it slid
+   under the painting: never give it a negative margin.) The two-class root outranks the
    template's `.page [data-lantern] figcaption.caption`. */
 .natureCalm.natureCalm[data-look="ink"] [data-lantern] figcaption {
-  margin-top: -4%;
   text-align: right;
 }
 
@@ -25,8 +24,12 @@
   text-wrap: pretty;
 }
 
-/* How to take it: the label's direction in even lines (a phone broke it "once a / day"). */
+/* How to take it: the label's direction in even lines, one phrase a line ("Take 3 capsules once
+   a day," / "with or after a meal," / "or as your healthcare" / "professional advises."): its
+   phrases are held together by no-break spaces, and at the lead's full width they fell short /
+   long / short. */
 .natureCalm[data-look="ink"] [data-chapter="daily"] h2 + p {
+  max-width: 15.5em;
   text-wrap: balance;
 }
 
