@@ -110,3 +110,21 @@ them, and it would lift the glow), the gold deepened and masked only above `STAR
 (the glow passes the gold test in a few pixels). The other take is in
 `bigh-archive\nature-calm-dusk-unused-2026-11-18\`.
 
+
+## The still lake's line on the water only (November 26, 2026, the launch pass)
+
+In the still take (`why-tahoe-loose-e`) the gold reflection is one stripe of even width that runs
+on past the water's end, down the bare paper to the sheet's foot: on the page it read as a yellow
+pole stood in the lake. `reflection()` in `build_nature_calm.py` keeps the take and changes only
+the line: the water under it is first filled in from the water round it with the whole line gone
+(`cv2.inpaint`), then the line's core is laid back from the take, a sliver at the horizon (row
+463) widening to its full width by row 1000, with a ragged edge like the leaf's own; it thins out
+through the shallows (rows 1150 to 1300) and is gone where the water ends. Inpainting only the
+line's outer part pulled gold from the core back into it (the first try barely tapered), and the
+paint's warm tinge round it is taken too, or a pale ghost of the line stayed on the paper. Ships as
+`tahoe-still-v2` (and its gold mask); the ruffled lake (`tahoe-ruffled-v1`) and its registration
+are unchanged. Before and after: `../mockups/nature-calm-superb/`.
+
+The same pass's new strings: `translations-nature-calm-superb.cjs` (m1400-m1406, draft
+translations; the page's questions, study notes and ingredient lines stay English in every
+language, as they were).

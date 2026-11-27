@@ -13,10 +13,10 @@ export const natureCalmArt = {
     height: 1536,
   },
   lakeStill: {
-    src: "/images/products/nature-calm/ink/tahoe-still-v1.webp",
+    src: "/images/products/nature-calm/ink/tahoe-still-v2.webp",
     width: 1024,
     height: 1536,
-    gold: "/images/products/nature-calm/ink/tahoe-still-v1-gold.webp",
+    gold: "/images/products/nature-calm/ink/tahoe-still-v2-gold.webp",
   },
   cone: {
     src: "/images/products/nature-calm/ink/cone-v1.webp",

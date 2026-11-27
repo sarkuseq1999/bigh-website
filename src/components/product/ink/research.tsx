@@ -1,10 +1,11 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { useId, useMemo, useState } from "react";
 import base from "@/components/ink/ink.module.css";
 import { useCopy } from "@/i18n/use-copy";
 import type { InkProduct } from "../product-types";
-import { byYear } from "../template-chapters-model";
+import { byYear, WORDS } from "../template-chapters-model";
 import { showsChapterLabels } from "./chapter-labels";
 import { InkChapter, InkFigure, titleId } from "./ink-chapter";
 import { isNuricell, nuricellSizes } from "./nuricell-layout";
@@ -23,6 +24,7 @@ export function Research({ product }: { product: InkProduct }) {
 
 function TemplateResearch({ product }: { product: InkProduct }) {
   const copy = useCopy();
+  const locale = useLocale();
   const [all, setAll] = useState(false);
   const listId = useId();
   const studies = useMemo(() => byYear(product.studies), [product.studies]);
@@ -84,7 +86,11 @@ function TemplateResearch({ product }: { product: InkProduct }) {
           aria-controls={listId}
           onClick={() => setAll((open) => !open)}
         >
-          {copy(all ? "Show fewer studies" : "Show all {count} studies", { count: studies.length })}
+          {copy(all ? "Show fewer studies" : "Show all {count} studies", {
+            // In English, one to nine in words (AGENTS.md; November 26, 2026: "Show all 7 studies"
+            // stood under "Seven studies..."); the other languages keep the figure.
+            count: locale === "en" && studies.length < 10 ? WORDS[studies.length] : studies.length,
+          })}
         </button>
       ) : null}
     </InkChapter>

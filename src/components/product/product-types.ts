@@ -203,6 +203,13 @@ export type ProductPage = ProductSummary & {
    * as term and value, shown there in place of the `otherIngredients` sentence.
    */
   labelCard?: { term: string; value: string }[];
+  /**
+   * The ink page's ingredients in groups, each under its own small heading, in place of one long
+   * table (Nature Calm, November 26, 2026: eighteen rows read as a wall). `keys` name ingredients
+   * in the order shown; together the groups hold every ingredient once. A `compact` group sets its
+   * rows smaller, two to a line from 960px (the vitamins and calcium).
+   */
+  ingredientGroups?: { title: string; keys: string[]; compact?: boolean }[];
   studies: ProductStudy[];
   /** The research chapter's heading when "The research on the ingredients" is not true of every
    *  study (Nature Calm leads with its scientists' own research on stress). */

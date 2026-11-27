@@ -1,0 +1,18 @@
+/* Nature Calm's own touches on the painted product page (product-ink.tsx gives the page this class
+   beside the shared `.painted`).
+
+   Its launch pass (November 26, 2026): the chapters' lines start on their heading's left edge. The
+   template indents body lines 22px, room for an ink line the opening no longer draws (NuriCell's
+   note in nuricell.module.css), so under a heading, a name or a title they read as a slip. Four
+   attributes and a class outrank the template's `.page p.text` in whatever order the build puts
+   the two stylesheets. */
+.natureCalm[data-look="ink"] [data-chapter] [data-words] p {
+  padding-left: 0;
+}
+
+/* How to take it has one figure, what a day costs: its line takes the whole width under it (the
+   template's two columns for figures left it half the width, so on a phone "A day, at $80" and "a
+   bottle." broke onto two lines). */
+.natureCalm[data-look="ink"] [data-chapter="daily"] [data-day-cost] {
+  grid-template-columns: minmax(0, 1fr);
+}

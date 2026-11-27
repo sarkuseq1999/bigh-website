@@ -43,7 +43,13 @@ PRODUCTS = {
         "propolis",
         ["take", "month", "capsule", "bees", "studied", "pregnancy"],
     ),
-    "nature-calm": ("nature-calm", ["take", "month", "capsule", "studied", "doctor"]),
+    # Nature Calm's "made" and "refund" (November 26, 2026, its launch pass): Codex takes
+    # nature-calm-made-colour-a (a Sierra foothill in spring) and nature-calm-refund-colour-a (a
+    # parcel tied with twine, a lavender sprig under it).
+    "nature-calm": (
+        "nature-calm",
+        ["made", "take", "month", "capsule", "studied", "doctor", "refund"],
+    ),
     "turmerific": ("turmerific", ["take", "month", "part", "studied", "doctor"]),
 }
 

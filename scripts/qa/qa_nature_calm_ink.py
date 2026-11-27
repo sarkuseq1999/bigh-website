@@ -27,6 +27,12 @@ Sections (all, or --only=a,b):
               them below, text 15px+
   deep_links  #chapter-<id> lands its heading under the menu bar
   languages   kr, jp, cns, vn: 200, no console errors, the paintings described in that language
+  launch      the launch pass (November 26, 2026), 1440, 1024 and 390: the ingredients in two groups
+              (eight, then the ten vitamins and calcium set smaller),
+              what the amounts are per under the heading, the label card; the lines on their
+              heading's edge; the lake's line on the water only (v2); the research heading's number
+              is the studies'; what a day costs; the 45 days under the last Add to cart; seven
+              questions with their paintings, opening on where it is made
 Pictures: scripts/qa/out/nature-calm-ink/.
 
 usage: python -X utf8 scripts/qa/qa_nature_calm_ink.py [base-url] [--only=shell,name,...]
@@ -68,7 +74,7 @@ EXPECT = [
     "30-day supply",
     "Stress, seen from inside the cell.",
     "Under stress, your body releases hormones that get it ready to respond.",
-    "In animal studies, Dr. Liu and Dr. Wang found that stress raised oxidative damage in the brain.",
+    "In animal studies, Dr. Liu and Dr. Wang found that stress weakened the body’s antioxidant defenses and raised oxidative damage in the brain.",
     "Nature Calm brings their research into a formula for life’s demanding days.",
     "Inside every capsule, 18 ingredients.",
     "Coenzyme Q10",
@@ -77,9 +83,13 @@ EXPECT = [
     "Phosphatidylserine",
     "Pantothenic acid (vitamin B5)",
     "Amounts per serving of 3 capsules, as printed on the Nature Calm label.",
-    "Other ingredients: rice flour, silicon dioxide, magnesium stearate and cellulose. Capsule: vegetable cellulose.",
+    "Eight nutrients at the heart of the formula",
+    "With nine vitamins and calcium",
+    "Also on the label",
+    "Rice flour, silicon dioxide, magnesium stearate and cellulose",
+    "Vegetable cellulose",
     "Ingredient research does not establish the effects of the finished product.",
-    "The research behind the formula",
+    "Seven studies on stress and the ingredients.",
     "None of them tested Nature Calm itself.",
     "Stress and the body’s antioxidant defenses",
     "Stress and oxidative damage in the brain",
@@ -95,10 +105,17 @@ EXPECT = [
     "Portrait painting",
     "One bottle, one month.",
     "Take 3 capsules once a day, with or after a meal.",
+    "Take 3 capsules once a day, with or after a meal, or as your healthcare professional advises.",
+    "A day, at $80 a bottle.",
+    "45 days to decide. Not right for you? Send it back for a refund.",
     "Developed by Dr. Jiankang Liu and Dr. Iris Wang.",
     "How do I take Nature Calm?",
     "Has Nature Calm itself been tested in a clinical trial?",
     "Can I take it with medicines or other supplements?",
+    "Where is Nature Calm made?",
+    "In California, by a GMP-certified manufacturer.",
+    "What if Nature Calm isn’t right for me?",
+    "You have 45 days from purchase to decide.",
     "As with any supplement, ask your doctor before taking Nature Calm",
     "Keep out of reach of children.",
 ]
@@ -246,7 +263,8 @@ def chapters(browser):
     check("chapters: the Big Dipper and the moon in colour", not colour, "missing " + ", ".join(colour))
     qs = page.evaluate("""() => [...document.querySelectorAll('#questions img')].map((i) => decodeURIComponent(i.currentSrc || i.src).split('/').pop().split('&')[0])""")
     old_q = [q for q in qs if not q.endswith("-v2.webp")]
-    check("chapters: the question paintings in colour", len(set(qs)) == 5 and not old_q, ", ".join(sorted(set(qs))))
+    # Seven since November 26, 2026 (where it is made; what if it isn't right).
+    check("chapters: the question paintings in colour", len(set(qs)) == 7 and not old_q, ", ".join(sorted(set(qs))))
     # No small label over a chapter's heading (Mo, November 16, 2026; NuriCell's since October 26):
     # each chapter starts with its heading; the buy chapter's line is the product's tagline.
     labels = page.evaluate("""() => [...document.querySelectorAll('[data-chapter]:not([data-chapter="overview"]):not([data-chapter="buy"]) [data-words] > p[class*="label"]')].map((p) => p.textContent.trim())""")
@@ -564,6 +582,97 @@ def meadow(browser):
     ctx.close()
 
 
+GROUPS = """() => {
+  const ch = document.querySelector('[data-chapter="inside"]');
+  const box = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
+  const groups = [...ch.querySelectorAll('[data-ingredient-group]')];
+  const h2 = ch.querySelector('h2');
+  const serving = ch.querySelector('[data-ingredient-groups] > p');
+  const card = ch.querySelector('[data-label-card]');
+  const last = groups.length ? groups[groups.length - 1] : null;
+  return {
+    kinds: groups.map((g) => g.dataset.ingredientGroup),
+    counts: groups.map((g) => g.querySelectorAll('tbody tr').length),
+    titles: groups.map((g) => g.querySelector('h3')?.textContent.trim()),
+    named: groups.map((g) => { const t = g.querySelector('table'); const id = t?.getAttribute('aria-labelledby');
+                               return !!id && document.getElementById(id)?.tagName === 'H3'; }),
+    servingAfterHeading: !!serving && serving.previousElementSibling === null
+      && h2.compareDocumentPosition(serving) & Node.DOCUMENT_POSITION_FOLLOWING ? serving.textContent.trim() : null,
+    compactRows: last ? [...last.querySelectorAll('tbody tr')].map(box) : [],
+    fullRows: groups.length ? [...groups[0].querySelectorAll('tbody tr')].slice(0, 2).map(box) : [],
+    card: card ? [...card.querySelectorAll('dt')].map((d) => d.textContent.trim() + ': ' + d.nextElementSibling.textContent.trim()) : null,
+    cardAfterGroups: !!card && !!last && (last.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING) > 0,
+    oldNote: [...ch.querySelectorAll('p')].some((p) => p.textContent.startsWith('Other ingredients:')),
+  };
+}"""
+
+EDGES = """() => ['why', 'people'].map((id) => {
+  const ch = document.querySelector(`[data-chapter="${id}"]`);
+  const h2 = ch.querySelector('h2').getBoundingClientRect().left;
+  const lines = [...ch.querySelectorAll('[data-words] p')].filter((p) => p.offsetParent && p.textContent.trim().length > 40);
+  return { id, off: lines.map((p) => Math.round(p.getBoundingClientRect().left - h2)),
+           pad: lines.map((p) => getComputedStyle(p).paddingLeft) };
+})"""
+
+COUNT_WORDS = {"Seven": 7, "Six": 6, "Eight": 8, "Five": 5, "Nine": 9}
+
+
+def launch(browser):
+    """Nature Calm's launch pass (November 26, 2026): what the visitor's look found and changed."""
+    for w, h in [(1440, 900), (1024, 768), (390, 844)]:
+        ctx, page, _, errors = opened(browser, w, h, reduced=True)
+        tag = f"launch {w}x{h}"
+        bring(page, '[data-chapter="inside"]', 100)
+        page.wait_for_timeout(300)
+        g = page.evaluate(GROUPS)
+        check(f"{tag}: the ingredients in two groups, eight then ten",
+              g["kinds"] == ["full", "compact"] and g["counts"] == [8, 10], f"{g['kinds']} {g['counts']}")
+        check(f"{tag}: each group under its own heading, its table named by it",
+              all(g["titles"]) and all(g["named"]), str(g["titles"]))
+        check(f"{tag}: what the amounts are per, right under the heading",
+              g["servingAfterHeading"] == "Amounts per serving of 3 capsules, as printed on the Nature Calm label.", str(g["servingAfterHeading"]))
+        rows = g["compactRows"]
+        # One to a line at every width (two to a line, tried first, wrapped each into four to six
+        # short lines).
+        single = len(rows) == 10 and all(rows[i + 1]["t"] >= rows[i]["b"] - 1 for i in range(9))
+        check(f"{tag}: the vitamins and calcium one to a line", single, str([round(r["t"]) for r in rows[:4]]))
+        full = g["fullRows"]
+        compact_h = (rows[-1]["b"] - rows[0]["t"]) / 10 if rows else 0
+        full_h = full[1]["t"] - full[0]["t"] if len(full) == 2 else 0
+        check(f"{tag}: a compact line shorter than a full row", 0 < compact_h < full_h, f"{compact_h:.0f} vs {full_h:.0f}px")
+        check(f"{tag}: the label card, after the groups",
+              g["card"] == ["Other ingredients: Rice flour, silicon dioxide, magnesium stearate and cellulose", "Capsule: Vegetable cellulose"]
+              and g["cardAfterGroups"] and not g["oldNote"], str(g["card"]))
+        page.locator('[data-chapter="inside"]').screenshot(path=str(OUT / f"launch-inside-{w}.png"))
+        edges = page.evaluate(EDGES)
+        off = [e for e in edges if any(o != 0 for o in e["off"]) or any(pd != "0px" for pd in e["pad"])]
+        check(f"{tag}: the why and people lines start on their heading's edge", not off, str(off))
+        lit = page.locator('[data-chapter="why"] figure img[data-lit]').first.get_attribute("src") or ""
+        check(f"{tag}: the still lake's line on the water only (tahoe-still-v2)", "tahoe-still-v2" in lit, lit[-60:])
+        heading = page.locator("#chapter-research-title").inner_text().strip()
+        first = heading.split()[0]
+        n = page.locator("[data-study]").count()
+        check(f"{tag}: the research heading counts its studies", COUNT_WORDS.get(first) == n, f"{heading!r}, {n} studies")
+        bring(page, '[data-chapter="daily"]', 100)
+        page.wait_for_timeout(300)
+        cost = page.evaluate("""() => { const d = document.querySelector('[data-chapter="daily"] [data-day-cost]');
+                                         return d ? d.innerText.replace(/\s+/g, ' ').trim() : null; }""")
+        check(f"{tag}: what a day costs ($80 over 30 days)", cost == "$2.67 A day, at $80 a bottle.", str(cost))
+        lead = page.locator('[data-chapter="daily"] h2 + p').inner_text().strip()
+        check(f"{tag}: the label's direction leads How to take it",
+              lead == "Take 3 capsules once a day, with or after a meal, or as your healthcare professional advises.", lead)
+        page.locator('[data-chapter="daily"]').screenshot(path=str(OUT / f"launch-daily-{w}.png"))
+        promise = page.locator('[data-chapter="buy"] [data-buy-promise]')
+        check(f"{tag}: the 45 days under the last Add to cart", promise.count() == 1
+              and promise.inner_text().strip() == "45 days to decide. Not right for you? Send it back for a refund.")
+        questions = page.locator("#questions ol > li").count()
+        check(f"{tag}: seven questions", questions == 7, str(questions))
+        first = page.locator("#questions ol > li h3 button").first.inner_text().strip()
+        check(f"{tag}: the questions open on where it is made", first == "Where is Nature Calm made?", first)
+        check(f"{tag}: no console errors", not errors, "; ".join(errors[:2]))
+        ctx.close()
+
+
 SECTIONS = {
     "shell": shell,
     "name": name,
@@ -576,6 +685,7 @@ SECTIONS = {
     "layout": layout,
     "deep_links": deep_links,
     "languages": languages,
+    "launch": launch,
 }
 
 if __name__ == "__main__":

@@ -182,18 +182,72 @@ def registered(fixed, moving):
 # carry on the page, so it is not deepened like the grey take was.
 TAHOE = {"still": "why-tahoe-loose-e", "ripple": "why-tahoe-ripple-a"}
 TAHOE_V = "v1"
+# The still lake's gold line, v2 (November 26, 2026, the launch pass): in the take it is one stripe
+# of even width that runs on past the water's end, down the bare paper to the sheet's foot, so on
+# the page it read as a yellow pole stood in the lake. A reflection lies on the water only, and
+# narrows toward the far shore: the line now tapers from a sliver at the horizon to its full width,
+# thins out through the shallows and is gone where the water ends. The ruffled twin is unchanged.
+TAHOE_STILL_V = "v2"
+# Rows of the divided still take (1536 tall): the horizon (the line's first gold), the row by which
+# the line has its full width, and the shallows over which it thins away (the water is gone by
+# about 1330). The line stands in columns 470-560.
+LINE_TOP, LINE_FULL, LINE_FADE, LINE_END = 463, 1000, 1150, 1300
+LINE_COLS = (470, 560)
+
+
+def reflection(still):
+    """The still take with its gold line on the water only: tapered toward the horizon (a ragged
+    edge, as the leaf's own), thinning out through the shallows, none below them. The water under
+    the line is first filled in from the water round it with the whole line gone (cv2.inpaint), and
+    the line's kept core is then laid back from the take (inpainting only its outer part would pull
+    gold from the core into it)."""
+    a = np.asarray(still)
+    h, w, _ = a.shape
+    f = a.astype(np.float32)
+    g = gold_soft(f)
+    x0, x1 = LINE_COLS
+    band = np.zeros((h, w), bool)
+    band[LINE_TOP - 8 :, x0:x1] = True
+    line = band & (g > 0.06)
+    ys, xs = np.nonzero(line)
+    centre = np.full(h, (x0 + x1) / 2, np.float32)
+    for y in range(LINE_TOP, h):
+        row = xs[ys == y]
+        if row.size:
+            centre[y] = row.mean()
+    centre = cv2.GaussianBlur(centre.reshape(-1, 1), (1, 0), 12).ravel()
+    widths = [np.ptp(xs[ys == y]) / 2 for y in range(LINE_FULL - 80, LINE_FULL) if (ys == y).any()]
+    full = float(np.mean(widths))
+    yy, xx = np.mgrid[0:h, 0:w]
+    near = band & (np.abs(xx - centre[:, None]) < full + 14)
+    # Everything of the line: its leaf, its soft edge and the warm tinge the paint left round it.
+    warm = (f[..., 0] - f[..., 2] > 5) & (f.min(axis=2) < 250)
+    gone_mask = cv2.dilate((line | (near & warm)).astype(np.uint8) * 255, np.ones((7, 7), np.uint8))
+    gone = cv2.inpaint(a, gone_mask, 7, cv2.INPAINT_TELEA).astype(np.float32)
+    rng = np.random.default_rng(7)
+    ragged = cv2.GaussianBlur(rng.normal(0, 1.6, (h, 1)).astype(np.float32), (1, 0), 3).ravel()
+    t = np.clip((np.arange(h) - LINE_TOP) / (LINE_FULL - LINE_TOP), 0, 1)
+    half = 2.5 + (full - 2.5) * t**0.8 + ragged
+    core = (np.abs(xx - centre[:, None]) <= half[:, None]).astype(np.float32)
+    core = cv2.GaussianBlur(core, (0, 0), 0.8) * (gone_mask > 0)
+    fade = np.clip((np.arange(h) - LINE_FADE) / (LINE_END - LINE_FADE), 0, 1).astype(np.float32)
+    keep = (core * (1 - fade)[:, None])[..., None]
+    out = f * keep + gone * (1 - keep)
+    print(f"lake: the still line tapered from row {LINE_TOP} (full {full * 2:.0f} px by {LINE_FULL}), gone by {LINE_END}")
+    return Image.fromarray(np.clip(np.rint(out), 0, 255).astype(np.uint8))
 
 
 def lake():
     """(unlit, lit): the ruffled water and the still water at Lake Tahoe, in register, whole sheet,
-    the same gentle lift."""
+    the same gentle lift. The still water's line lies on the water only (reflection())."""
     load = lambda name: Image.open(HERE / "originals" / f"{name}.png").convert("RGB")
     still = bd.divided(load(TAHOE["still"]))
     ripple = registered(still, bd.divided(load(TAHOE["ripple"])))
     lift = lambda img: gentle(img, 200, 252)
-    lit = bd.art_of(bd.feathered(lift(richer_gold(still)), EDGE), f"tahoe-still-{TAHOE_V}", WIDTH)
+    name = f"tahoe-still-{TAHOE_STILL_V}"
+    lit = bd.art_of(bd.feathered(lift(richer_gold(reflection(still))), EDGE), name, WIDTH)
     unlit = bd.art_of(bd.feathered(lift(richer_gold(ripple)), EDGE), f"tahoe-ruffled-{TAHOE_V}", WIDTH)
-    return unlit, gilded(lit, f"tahoe-still-{TAHOE_V}")
+    return unlit, gilded(lit, name)
 
 
 def cone():

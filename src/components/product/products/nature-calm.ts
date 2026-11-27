@@ -20,7 +20,7 @@ const ownStudies: ProductStudy[] = [
     kind: "Animal study",
     title: "Stress and the body’s antioxidant defenses",
     journal: "Int J Biochem",
-    note: "Dr.\u00a0Liu and Dr.\u00a0Wang found that stress lowered antioxidant defenses in the blood, and that glutathione, one of the body’s own antioxidants, lessened the change. An animal study, not a human trial.",
+    note: "Dr.\u00a0Liu and Dr.\u00a0Wang found that stress lowered antioxidant defenses in the blood, and that a dose of glutathione, one of the body’s own antioxidants, lessened the change. An animal study, not a human trial.",
     url: `${P}8013736/`,
   },
   {
@@ -52,7 +52,7 @@ const ownStudies: ProductStudy[] = [
     kind: "Human trial",
     title: "L-theanine and everyday stress",
     journal: "Nutrients",
-    note: "Thirty healthy adults took L-theanine for four weeks and reported fewer stress-related symptoms than on placebo. Small and short. The trial used 200 mg a day; Nature Calm has 100 mg per serving.",
+    note: "30 healthy adults took L-theanine and a placebo, four weeks each. Their stress and sleep scores fell on L-theanine, but only some sleep scores did better than on the placebo. Small and short. The trial used 200 mg a day; Nature Calm has 100 mg per serving.",
     url: `${P}31623400/`,
   },
 ];
@@ -99,7 +99,7 @@ const natureCalm: ProductPage = {
     lines: [
       "Under stress, your body releases hormones that get it ready to respond.",
       "Scientists study what stress does inside your cells, including their mitochondria.",
-      "In animal studies, Dr.\u00a0Liu and Dr.\u00a0Wang found that stress raised oxidative damage in the brain.",
+      "In animal studies, Dr.\u00a0Liu and Dr.\u00a0Wang found that stress weakened the body’s antioxidant defenses and raised oxidative damage in the brain.",
       "Nature Calm brings their research into a formula for life’s demanding days.",
     ],
   },
@@ -136,7 +136,7 @@ const natureCalm: ProductPage = {
       form: "L-tyrosine",
       amount: 100,
       unit: "mg",
-      role: "An amino acid your body uses to make dopamine and noradrenaline, messengers between nerve cells.",
+      role: "An amino acid your body uses to make dopamine and norepinephrine, messengers between nerve cells.",
     },
     {
       key: "carnosine",
@@ -144,7 +144,7 @@ const natureCalm: ProductPage = {
       form: "L-carnosine",
       amount: 100,
       unit: "mg",
-      role: "Made of two amino acids. Your body has it in muscle and in the brain.",
+      role: "Made of two amino acids, and found mostly in your muscles and brain.",
     },
     {
       key: "ps",
@@ -184,7 +184,7 @@ const natureCalm: ProductPage = {
       form: "Vitamin E (as dl-alpha-tocopheryl acetate)",
       amount: 30,
       unit: "IU",
-      role: "An antioxidant vitamin that helps protect your cells from damage.",
+      role: "Helps protect the fats in your cells from oxidative damage.",
     },
     {
       key: "vitamin-a",
@@ -200,7 +200,7 @@ const natureCalm: ProductPage = {
       form: "Thiamin (as thiamin mononitrate)",
       amount: 4,
       unit: "mg",
-      role: "Helps turn the food you eat into energy.",
+      role: "Your cells need it to get energy from carbohydrates.",
     },
     {
       key: "niacin",
@@ -216,7 +216,7 @@ const natureCalm: ProductPage = {
       form: "Vitamin B6 (as pyridoxine HCl)",
       amount: 5,
       unit: "mg",
-      role: "Your body uses it to make messengers between nerve cells.",
+      role: "Helps your body use the protein you eat. Your nerves need it too.",
     },
     {
       key: "folate",
@@ -253,11 +253,50 @@ const natureCalm: ProductPage = {
   ],
   otherIngredients:
     "Other ingredients: rice flour, silicon dioxide, magnesium stearate and cellulose. Capsule: vegetable cellulose.",
+  // The ink page in two groups (November 26, 2026, the launch pass): eighteen rows of one size read
+  // as a wall. The label itself sets them apart: the vitamins and calcium carry a % Daily Value, the
+  // eight nutrients the formula is built on have none ("Daily value not established").
+  ingredientGroups: [
+    {
+      title: "Eight nutrients at the heart of the formula",
+      keys: ["coq10", "nac", "theanine", "tyrosine", "carnosine", "ps", "resveratrol", "vanillin"],
+    },
+    {
+      title: "With nine vitamins and calcium",
+      keys: [
+        "vitamin-c",
+        "vitamin-e",
+        "vitamin-a",
+        "thiamin",
+        "niacin",
+        "vitamin-b6",
+        "folate",
+        "vitamin-b12",
+        "pantothenic-acid",
+        "calcium",
+      ],
+      compact: true,
+    },
+  ],
+  // The label's other lines as a card, as on NuriCell and Green Bee Propolis (November 26, 2026):
+  // three grey notes under the table read as loose ends. Both lines are on the current label's
+  // supplement facts panel (2019/04, confirmed by Mo September 28, 2026); the front says "90
+  // vegetarian capsules".
+  labelCard: [
+    {
+      term: "Other ingredients",
+      value: "Rice flour, silicon dioxide, magnesium stearate and cellulose",
+    },
+    { term: "Capsule", value: "Vegetable cellulose" },
+  ],
   // Sorted by year on the page. From the homepage's checked list: stress and mitochondria
   // (Picard & McEwen) and the CoQ10 review.
   studies: [...ownStudies, ...studies(["29389735/", "29459830/"])],
-  // The first three studies are about stress, not the ingredients.
-  researchTitle: "The research behind the formula",
+  // The first three studies are about stress, not the ingredients. Seven is the length of
+  // `studies`, and the seven stars of the Big Dipper beside it (qa_nature_calm_ink checks the two
+  // agree; November 26, 2026: the painting's number now says something). Not "behind the
+  // formula": four are about stress, and some came after it.
+  researchTitle: "Seven studies on stress and the ingredients.",
   people: [
     {
       name: "Dr. Jiankang Liu",
@@ -289,6 +328,16 @@ const natureCalm: ProductPage = {
     },
   ],
   faq: [
+    // Where it is made: Mo confirmed on September 25, 2026 that BiGH's products are made in
+    // California by a GMP-certified maker (about-content.ts says it the same way). First since
+    // November 26, 2026: the first question is open as the page loads, and "How do I take Nature
+    // Calm?" said again what the page had just said three times.
+    {
+      question: "Where is Nature Calm made?",
+      answer:
+        "In California, by a GMP-certified manufacturer. GMP means Good Manufacturing Practice: the rules for making supplements with care.",
+      art: questionsArt.natureCalm.made,
+    },
     {
       question: "How do I take Nature Calm?",
       answer: "Take 3 capsules once a day, with or after a meal.",
@@ -308,23 +357,33 @@ const natureCalm: ProductPage = {
     {
       question: "Has Nature Calm itself been tested in a clinical trial?",
       answer:
-        "The research we share is about stress and about Nature Calm’s ingredients, not the finished product. Each study says whether it was done in people or in animals.",
+        "The research we share is about stress and about Nature Calm’s ingredients, not the finished product. Each study says what kind of study it was.",
       art: questionsArt.natureCalm.studied,
     },
     {
       question: "Can I take it with medicines or other supplements?",
-      answer: "Ask your doctor first, especially if you have a health condition or take medicines.",
+      answer:
+        "Ask your doctor or pharmacist first. Nature Calm has vitamins and calcium that other supplements may have too.",
       art: questionsArt.natureCalm.doctor,
+    },
+    // The 45 days as the returns page and the Support page state them (legal-content.ts,
+    // support-content.ts): a full refund, no questions asked; shipping costs are not refunded.
+    {
+      question: "What if Nature Calm isn’t right for me?",
+      answer:
+        "You have 45 days from purchase to decide. Send it back in that time for a full refund, no questions asked. Shipping costs aren’t refunded.",
+      art: questionsArt.natureCalm.refund,
     },
   ],
   caution:
     "As with any supplement, ask your doctor before taking Nature Calm, especially if you are pregnant or breastfeeding, have a health condition or take medicines. Keep out of reach of children.",
   notes: {
     label: "Amounts per serving of 3 capsules, as printed on the Nature Calm label.",
+    // After the label card since November 26, 2026, so it names the nutrients' lines (not the card's).
     science:
-      "Each line describes what the nutrient does in the body in general. Ingredient research does not establish the effects of the finished product.",
+      "Each ingredient’s line describes it in general. Ingredient research does not establish the effects of the finished product.",
     research:
-      "Dr.\u00a0Liu and Dr.\u00a0Wang’s research on stress, and studies of some of Nature Calm’s ingredients. None of them tested Nature Calm itself. Each one says what kind of study it was.",
+      "Research on stress, including Dr.\u00a0Liu and Dr.\u00a0Wang’s own, and studies of some of Nature Calm’s ingredients. None of them tested Nature Calm itself. Each one says what kind of study it was.",
     fda: "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
   },
   related: ["nuricell", "green-bee-propolis", "advanced-opc", "turmerific"],
@@ -345,11 +404,18 @@ const natureCalm: ProductPage = {
       ...natureCalmArt.stars,
       alt: "The seven stars of the Big Dipper in gold leaf over one dark ridge, painted in watercolor",
     },
+    // "Take 3 capsules once a day, with or after a meal." alone was thin for a chapter (the buy box
+    // and the first question say it too). Since November 26, 2026, as on Green Bee Propolis: the
+    // label's direction in full ("As a dietary supplement, take 3 capsules with or after a meal,
+    // once per day or consult your qualified healthcare professional.") and what a day costs, from
+    // the shop's price (never typed here).
     daily: {
       picture: {
         ...natureCalmArt.moon,
         alt: "A glass of water and three capsules, the moon’s phases above them with the full moon in gold leaf, painted in watercolor",
       },
+      lead: "Take 3 capsules once a day, with or after a meal, or as your healthcare professional advises.",
+      costLine: "A day, at {price} a bottle.",
     },
     buy: {
       scene: {
@@ -358,6 +424,8 @@ const natureCalm: ProductPage = {
       },
     },
     supply: natureCalmArt.capsules,
+    // The 45 days and the refund again at the page's last Add to cart (November 26, 2026).
+    buyPromise: true,
   },
 };
 
