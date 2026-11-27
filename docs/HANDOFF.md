@@ -24,7 +24,10 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   sequentially: `qa_propolis_ink` 369/369 (four new checks), `qa_turmerific_ink` 269/269 and
   `qa_nuricell_ink` 715/715 (they share `inside.tsx`), `qa_home_ink` 291/291, `qa_nav` 326/326;
   lint, type-check and prettier clean; the four spots looked at on a desktop and a phone
-  (`shoot_round3.py`). Review page, round three on top:
+  (`shoot_round3.py`). Then Turmerific's release (`main` `046c02ff`, another session) was merged
+  in (`0200dd6d`) and the rebuilt site checked again, sequentially: `qa_propolis_ink` 369/369,
+  `qa_turmerific_ink` 278/278, `qa_opc_ink` 331/331, `qa_nuricell_ink` 715/715, `qa_home_ink`
+  291/291, `qa_nav` 326/326. Review page, round three on top:
   https://claude.ai/artifact/HdLSFbT4zufvpUDxfvRLs6. **Waiting on Mo:** the lawyer's answer
   on what the page may say the product is for; (1) the scientists' credit under the opening's
   first Add to cart; (2) the trial answer's plain "No" (all five pages); (3) the 2021 study line
