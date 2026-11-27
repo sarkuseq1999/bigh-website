@@ -58,6 +58,13 @@ Sections (all, or --only=a,b):
               below; each pair's names in reading order; each plays as it comes into view (the wheel
               turns, the water pours) and comes to rest as painted; Play again starts it over;
               reduced motion: the paintings still, no Play again
+  colour      the chapter paintings are in California colour (November 26, 2026): the lighthouse,
+              a ranch scene, Dr. Liu's view, the redwood round and the buy scene each clearly
+              coloured; the capsule opened, with no powder heaps
+  buy_scene   the real bottle stands in its painted scene (no black stroke), centred, the grass
+              laid again over its foot only; the 45 days again under the last Add to cart
+  new_questions  "Where is NuriCell made?" and "What if NuriCell isn't right for me?": each opens
+              with its painting and its answer
 Pictures: scripts/qa/out/nuricell-ink/.
 
 usage: python -X utf8 scripts/qa/qa_nuricell_ink.py [base-url] [--only=shell,others,...]
@@ -299,10 +306,10 @@ def multiply(browser):
             page.screenshot(path=str(shot))
             inside, outside, diff = corner_of(Image.open(shot).convert("RGB"), box)
             check(f"multiply {w} {chapter}: no box at its corner", diff <= 6, f"{inside} vs {outside}")
-        # The buy chapter's stroke (its figure holds the bottle's photo, so it is not a blend group:
-        # the stroke multiplies on its own).
+        # The buy chapter's painted scene (its figure holds the bottle's photo, so it is not a blend
+        # group: the painting multiplies on its own). Until November 26, 2026: one black stroke.
         for name, selector, shot_name in [
-            ("buy stroke", '[data-chapter="buy"] img[src*="stroke"]', f"multiply-{w}-buy-stroke.png"),
+            ("buy scene", '[data-chapter="buy"] img[src*="buy-bluff-v"]', f"multiply-{w}-buy-scene.png"),
         ]:
             el = page.locator(selector).first
             blend = el.evaluate("e => getComputedStyle(e).mixBlendMode")
@@ -360,8 +367,8 @@ def lantern_waits_for_its_picture(browser):
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
     page = ctx.new_page()
     held = []
-    # The lit picture itself (lighthouse-lit-v1.webp, or a later name), not its gold mask.
-    lit_picture = re.compile(r"(?:lantern|goldrush|lighthouse)-lit-(?:core-)?v\d+\.webp")
+    # The lit picture itself (lighthouse-lit-colour-v1.webp, or a later name), not its gold mask.
+    lit_picture = re.compile(r"(?:lantern|goldrush|lighthouse)-lit-(?:core-|colour-)?v\d+\.webp")
     page.route("**/*", lambda route: held.append(route) if lit_picture.search(route.request.url) else route.continue_())
     page.goto(BASE + PATH, wait_until="domcontentloaded")
     # Hydrated: React has attached itself to the lantern's figure.
@@ -445,8 +452,8 @@ def lantern(browser):
     box = page.locator("[data-lantern] img").first.bounding_box()
 
     # Mean warmth (red minus blue) over the lighthouse's lamp room and the light round it (52-74%
-    # of the picture's width, 7-24% of its height; the tower's cap and rail are grey ink lit or
-    # not). Measured October 26, 2026: 12.0 unlit, 38.7 lit.
+    # of the picture's width, 7-24% of its height; the tower's cap and rail are the same paint lit
+    # or not). Measured October 26, 2026 on the grey painting: 12.0 unlit, 38.7 lit.
     def warmth(img):
         xs = range(int(box["x"] + box["width"] * 0.52), int(box["x"] + box["width"] * 0.74), 3)
         ys = range(int(box["y"] + box["height"] * 0.07), int(min(box["y"] + box["height"] * 0.24, img.height)), 3)
@@ -517,11 +524,11 @@ def nuricell_strings():
 
 EXPECT = {
     "why": "lighthouse-unlit",
-    "inside": "capsule",
+    "inside": "capsule-open",
     "research": "berkeley-bookshelf-v1",
     "people": "liu-berkeley",
-    "daily": "rings-",
-    "buy": "stroke",
+    "daily": "rings-colour",
+    "buy": "buy-bluff",
 }
 
 
@@ -580,7 +587,7 @@ def words(browser, chapters=tuple(CHAPTERS)):
     # capsule and the study without their powders).
     qs = page.evaluate("""() => [...document.querySelectorAll('#questions img')].map((i) => decodeURIComponent(i.currentSrc || i.src).split('/').pop().split('&')[0])""")
     old_q = [q for q in qs if not q.endswith("-v2.webp")]
-    check("words: the question paintings in colour", len(set(qs)) == 6 and not old_q, ", ".join(sorted(set(qs))))
+    check("words: the question paintings in colour", len(set(qs)) == 8 and not old_q, ", ".join(sorted(set(qs))))
     # The page at rest, as rendered: the per-chapter words below are visible without a click.
     text = re.sub(r"\s+", " ", page.locator("main").inner_text())
     for chapter in chapters:
@@ -602,7 +609,8 @@ def words(browser, chapters=tuple(CHAPTERS)):
                    "An animal study, not a test of NuriCell."],
         # The same formula for about 20 years (Mo picked it, October 27, 2026).
         "daily": FORMULA,
-        "buy": ["In each bottle", "Formulated by Dr. Jiankang Liu.", "Add to cart"],
+        "buy": ["In each bottle", "Formulated by Dr. Jiankang Liu.", "Add to cart",
+                "45 days to decide. Not right for you? Send it back for a refund."],
     }
     for chapter in chapters:
         for s in built.get(chapter, []):
@@ -719,11 +727,11 @@ def formula_check(browser):
         check(f"{tag}: no label and no sum", not g["sum"] and not g["howTo"])
         check(f"{tag}: the lead in ink, a step under the heading", g["leadInk"] and g["leadSize"] >= 22, f"{g['leadInk']} {g['leadSize']}px")
         check(f"{tag}: the redwood round, loaded, captioned Illustration", "/rings-" in g["src"] and g["loaded"] and g["caption"] == "Illustration", f"{g['src'][-50:]} {g['caption']}")
-        check(f"{tag}: its gold ring's light mask", "rings-v1-gold" in g["gold"], g["gold"])
+        check(f"{tag}: its gold ring's light mask", "rings-colour-v1-gold" in g["gold"], g["gold"])
         check(f"{tag}: each hyphenated nutrient on one line", all(v == 1 for v in g["whole"].values()), str(g["whole"]))
         check(f"{tag}: no console errors", not errors, "; ".join(errors[:2]))
         if w == 1440:
-            mask = page.request.get(BASE + "/images/products/nuricell/ink/rings-v1-gold.webp")
+            mask = page.request.get(BASE + "/images/products/nuricell/ink/rings-colour-v1-gold.webp")
             check("formula: the gold ring's light mask is served", mask.status == 200, str(mask.status))
         page.screenshot(path=str(OUT / f"formula-{w}.png"))
         ctx.close()
@@ -760,6 +768,156 @@ def buy_check(browser):
     focus = page.evaluate(state)
     check("buy: the focus ring follows a pill (99px radius)", focus["focus"] and focus["radius"] == "99px" and focus["outline"] == "solid", str(focus))
     ctx.close()
+
+
+# Of a painting's own picture (drawn small on a canvas; `span` is the share of its width looked at):
+# how much of its paint (pixels clearly darker than paper) is clearly coloured (saturation over `sat`).
+PAINT = """([selector, span, sat]) => { const img = document.querySelector(selector);
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  const w = 240, h = Math.max(1, Math.round(w * img.naturalHeight / img.naturalWidth));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+  const from = Math.round(span[0] * w), to = Math.round(span[1] * w);
+  const d = x.getImageData(from, 0, to - from, h).data;
+  let paint = 0, coloured = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    const hi = Math.max(d[i], d[i + 1], d[i + 2]), lo = Math.min(d[i], d[i + 1], d[i + 2]);
+    if (lo >= 232) continue;
+    paint += 1;
+    if (hi > 64 && (hi - lo) / hi > sat) coloured += 1;
+  }
+  return { src: decodeURIComponent(img.currentSrc || img.src).split('/').pop().split('&')[0], paint, share: paint ? coloured / paint : 0 }; }"""
+COLOURED = {
+    # name: (the painting's picture, the share of its width looked at, the saturation that counts
+    # as coloured, the least share of its paint that must be). Measured November 26, 2026: the
+    # colour paintings, then in brackets the grey ink ones they replaced (the public demo of
+    # November 20); each limit lies between the two.
+    "why": ('[data-chapter="why"] figure[data-picture] img', (0, 1), 0.2, 0.3),  # 52% (0%)
+    "stove": ('li[data-scene="lights"] img', (0, 1), 0.2, 0.18),  # 32% (3%)
+    "windmill": ('li[data-scene="stores"] img', (0, 1), 0.2, 0.25),  # 44% (3%)
+    "rider": ('li[data-scene="joins"] img', (0, 1), 0.2, 0.3),  # 59% (1%)
+    # Dr. Liu's view: the bay and the bridge, left of him (his portrait was always in colour). Its
+    # washes are pale, so a lower saturation counts.
+    "people": ('[data-chapter="people"] figure[data-picture] img', (0, 0.5), 0.08, 0.2),  # 45% (0%)
+    "daily": ('[data-chapter="daily"] figure[data-picture] img', (0, 1), 0.2, 0.6),  # 97% (27%)
+    "buy": ('[data-chapter="buy"] img[src*="buy-bluff-v"]', (0, 1), 0.2, 0.4),  # 71% (a stroke)
+}
+
+
+def colour(browser):
+    """NuriCell's chapter paintings are in California colour (November 26, 2026): of each painting's
+    own paint, a fair share must be clearly coloured (the grey ink paintings had next to none: ink
+    and a little gold leaf). The capsule is white and its leaf gold, so it is checked by what it
+    shows: the opened capsule, no powder heaps."""
+    ctx, page, _, _ = opened(browser, 1440, 900, reduced=True)
+    for name, (selector, span, sat, least) in COLOURED.items():
+        page.locator(selector).first.scroll_into_view_if_needed()
+        page.wait_for_function("(s) => { const i = document.querySelector(s); return i && i.complete && i.naturalWidth > 0; }", arg=selector, timeout=15000)
+        got = page.evaluate(PAINT, [selector, list(span), sat])
+        check(f"colour {name}: the painting is in colour", got is not None and got["paint"] > 500 and got["share"] > least,
+              f"{got['share']:.0%} of its paint clearly coloured (at least {least:.0%}), {got['src']}" if got else "no picture")
+    capsule = page.evaluate("""() => { const i = document.querySelector('[data-chapter="inside"] figure[data-picture] img');
+        return decodeURIComponent(i.currentSrc || i.src); }""")
+    check("colour inside: the opened capsule, no powder heaps", "capsule-open-v" in capsule and "capsule-ink" not in capsule, capsule[-60:])
+    ctx.close()
+
+
+BUY_SCENE = """() => { const f = document.querySelector('[data-chapter="buy"] figure[data-scene]');
+  if (!f) return null;
+  const stage = f.querySelector('[class*=sceneStage]'), fr = stage.getBoundingClientRect();
+  const bottle = f.querySelector('img[class*=buyBottle]'), b = bottle.getBoundingClientRect();
+  const front = f.querySelector('[data-scene-front]');
+  const promise = document.querySelector('[data-chapter="buy"] [data-buy-promise]');
+  const cart = document.querySelector('[data-chapter="buy"] [data-cart]');
+  return { src: decodeURIComponent(bottle.currentSrc || bottle.src), alt: bottle.alt,
+           figure: [fr.left, fr.right, fr.top, fr.bottom], bottle: [b.left, b.right, b.top, b.bottom],
+           front: front ? { blend: getComputedStyle(front).mixBlendMode, after: !!(bottle.compareDocumentPosition(front) & Node.DOCUMENT_POSITION_FOLLOWING),
+                            hidden: front.getAttribute('aria-hidden') === 'true' && front.alt === '' } : null,
+           caption: f.querySelector('figcaption')?.textContent.trim(),
+           stroke: document.querySelectorAll('[data-chapter="buy"] img[src*="stroke"]').length,
+           promise: promise ? { text: promise.textContent.replace(/\\s+/g, ' ').trim(),
+                                under: promise.getBoundingClientRect().top >= cart.getBoundingClientRect().bottom - 1,
+                                gap: promise.getBoundingClientRect().top - cart.getBoundingClientRect().bottom } : null }; }"""
+
+
+def buy_scene(browser):
+    """The real bottle stands in a painted patch of the opening's bluff (November 26, 2026; before
+    it, on one black brush stroke): the bottle's own photo, centred and inside the painting, the
+    painting's grass laid again over its foot and nowhere else; and the 45 days said again under
+    the page's last Add to cart."""
+    for w, h in [(1440, 900), (1024, 768), (390, 844)]:
+        ctx, page, _, _ = opened(browser, w, h, reduced=True)
+        bring(page, '[data-chapter="buy"]', 100)
+        page.wait_for_timeout(400)
+        m = page.evaluate(BUY_SCENE)
+        tag = f"buy scene {w}x{h}"
+        check(f"{tag}: a painted scene, no black stroke", m is not None and m["stroke"] == 0, str(m and m["stroke"]))
+        if m is None:
+            ctx.close()
+            continue
+        check(f"{tag}: the real bottle photo", "nuricell.png" in m["src"], m["src"][:90])
+        check(f"{tag}: the bottle named", "NuriCell" in m["alt"], m["alt"])
+        fl, fr, ft, fb = m["figure"]
+        bl, br, bt, bb = m["bottle"]
+        centre = ((bl + br) / 2 - (fl + fr) / 2) / (fr - fl)
+        check(f"{tag}: the bottle centred in the scene", abs(centre) < 0.02, f"{centre:+.3f}")
+        check(f"{tag}: the bottle inside the scene", bt >= ft - 1 and bb <= fb + 1, f"bottle {bt:.0f}-{bb:.0f}, scene {ft:.0f}-{fb:.0f}")
+        front = m["front"]
+        check(f"{tag}: the front layer multiplies, over the bottle, unannounced", front is not None and front["blend"] == "multiply" and front["after"] and front["hidden"], str(front))
+        # The front layer changes the picture only over the bottle: the scene drawn with and without it.
+        clip = {"x": fl, "y": ft, "width": fr - fl, "height": fb - ft}
+        with_front = Image.open(io.BytesIO(page.screenshot(clip=clip))).convert("RGB")
+        page.evaluate("() => { document.querySelector('[data-scene-front]').style.visibility = 'hidden'; }")
+        page.wait_for_timeout(200)
+        without = Image.open(io.BytesIO(page.screenshot(clip=clip))).convert("RGB")
+        page.evaluate("() => { document.querySelector('[data-scene-front]').style.visibility = ''; }")
+        a, b = with_front.load(), without.load()
+        outside = inside = 0
+        for y in range(with_front.height):
+            for x in range(with_front.width):
+                if max(abs(c1 - c2) for c1, c2 in zip(a[x, y], b[x, y])) > 10:
+                    if bl - 3 <= fl + x <= br + 3 and bt - 3 <= ft + y <= bb + 3:
+                        inside += 1
+                    else:
+                        outside += 1
+        check(f"{tag}: the grass crosses the bottle's foot and nothing beside it", outside == 0 and inside > 0, f"{inside} px on the bottle, {outside} beside it")
+        check(f"{tag}: captioned Illustration", m["caption"] == "Illustration", str(m["caption"]))
+        promise = m["promise"]
+        check(f"{tag}: the 45 days again under Add to cart", promise is not None and promise["text"] == "45 days to decide. Not right for you? Send it back for a refund." and promise["under"] and promise["gap"] < 40, str(promise))
+        page.locator('[data-chapter="buy"]').screenshot(path=str(OUT / f"buy-scene-{w}.png"))
+        ctx.close()
+
+
+NEW_QUESTIONS = {
+    "Where is NuriCell made?": ("q-made-", "In California, by a GMP-certified manufacturer."),
+    "What if NuriCell isn’t right for me?": ("q-refund-", "You have 45 days to decide."),
+}
+
+
+def new_questions(browser):
+    """The two questions added on November 26, 2026 (where it is made; the 45 days): each opens,
+    shows its own painting and its answer, on a wide window and on a phone."""
+    for w, h in [(1440, 900), (390, 844)]:
+        ctx, page, _, _ = opened(browser, w, h, reduced=True)
+        buttons = page.locator("#questions button[aria-controls]")
+        check(f"questions {w}: eight questions", buttons.count() == 8, str(buttons.count()))
+        for question, (picture, answer) in NEW_QUESTIONS.items():
+            button = page.locator("#questions button[aria-controls]", has_text=question)
+            check(f"questions {w}: “{question}”", button.count() == 1)
+            if button.count() != 1:
+                continue
+            button.scroll_into_view_if_needed()
+            if button.get_attribute("aria-expanded") != "true":
+                button.click()
+            page.wait_for_timeout(700)
+            got = page.evaluate("""() => { const li = document.querySelector('#questions li[data-open]');
+                const img = li.querySelector('img'); const r = img.getBoundingClientRect();
+                return { src: decodeURIComponent(img.currentSrc || img.src), loaded: img.complete && img.naturalWidth > 0,
+                         shown: r.width > 100 && getComputedStyle(img).opacity === '1' && getComputedStyle(li.querySelector('[role=region]')).visibility !== 'hidden',
+                         answer: li.querySelector('[role=region] p').textContent.trim() }; }""")
+            check(f"questions {w}: “{question}” shows its painting", picture in got["src"] and got["loaded"] and got["shown"], str(got)[:160])
+            check(f"questions {w}: “{question}” is answered", got["answer"].startswith(answer), got["answer"][:80])
+        ctx.close()
 
 
 def sticky(browser):
@@ -1260,11 +1418,11 @@ NEW = ["Portrait painting",
 NEW_TABLE_HEADERS = ["Per serving", "Ingredient", "About it"]
 # The five paintings' descriptions as the page passes them (nuricell.ts), by chapter.
 ALTS = {
-    "why": "A lighthouse on the California coast whose light comes on, painted in ink",
-    "inside": "An opened capsule with its four powders in a row and gold sparks rising, painted in ink",
+    "why": "A lighthouse on the California coast whose light comes on, painted in watercolor",
+    "inside": "A white capsule pulled open, flakes of gold leaf rising from between its two halves, painted in watercolor",
     "research": "Seven clothbound books on a sunlit sill, with a live oak and the Berkeley hills beyond.",
     "people": "A portrait painting of Dr. Jiankang Liu on a hill above San Francisco Bay, the Golden Gate in the fog, painted in ink and color",
-    "daily": "The cut end of a young redwood log, one ring about 20 years in from the bark laid in gold leaf, painted in ink",
+    "daily": "The cut end of a young redwood log, one ring about 20 years in from the bark laid in gold leaf, painted in watercolor",
 }
 PLACEHOLDER = re.compile(r"\{[^{}]*\}")
 
@@ -1430,9 +1588,11 @@ def gold(browser):
         ctx.close()
 
 
+# (The pairs are the list items marked data-scene; the buy chapter's painted figure carries the same
+# attribute, empty, since November 26, 2026, so the selectors below name the list items.)
 # The pairs as three scenes from a California ranch (Mo picked B, October 27, 2026; ideas
 # reference/ink-pages/mockups/nuricell-pairs/): they replaced the powder heaps, which read as drugs.
-SCENES = """() => [...document.querySelectorAll('[data-scene]')].map((s) => {
+SCENES = """() => [...document.querySelectorAll('li[data-scene]')].map((s) => {
   const box = (e) => e.getBoundingClientRect();
   const stage = s.querySelector('[class*="stage"]');
   const still = stage.querySelector('img[class*="still"]');
@@ -1480,7 +1640,7 @@ WAITING = """() => {
   const stream = stage.querySelector('[class*="stream"]');
   return stage.dataset.play === 'wait' && /100%/.test(getComputedStyle(stream).clipPath);
 }"""
-TO_SCENE = "window.scrollBy(0, document.querySelectorAll('[data-scene]')[{i}].getBoundingClientRect().top - 120)"
+TO_SCENE = "window.scrollBy(0, document.querySelectorAll('li[data-scene]')[{i}].getBoundingClientRect().top - 120)"
 
 
 def scenes(browser):
@@ -1491,7 +1651,7 @@ def scenes(browser):
         check(f"{tag} stores: until its turn, its water not yet poured", page.evaluate(WAITING))
         # The windmill plays as it comes into view: mid-play its wheel is turned.
         page.evaluate(TO_SCENE.format(i=1))
-        page.wait_for_function("document.querySelectorAll('[data-scene] [data-play]').length > 0", timeout=5000)
+        page.wait_for_function("document.querySelectorAll('li[data-scene] [data-play]').length > 0", timeout=5000)
         page.wait_for_timeout(1600 if across else 1400)
         got = page.evaluate(SCENES)
         kinds = [g["kind"] for g in got]
@@ -1741,6 +1901,9 @@ SECTIONS = {
     "plate": plate,
     "gold": gold,
     "scenes": scenes,
+    "colour": colour,
+    "buy_scene": buy_scene,
+    "new_questions": new_questions,
 }
 
 if __name__ == "__main__":

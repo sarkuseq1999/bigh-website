@@ -148,6 +148,48 @@ These sit on top of `DESIGN.md`.
   a tablet's top). `nuricell-opening.tsx`, `nuricell.module.css`, `nuricell-sun-art.ts`,
   `opening.tsx` (`data-half`); pictures `reference/ink-pages/nuricell/build_nuricell_sun.py`
   (`paint_sun.sh`); mockups `reference/ink-pages/mockups/nuricell-opening/round7/`.
+- **NuriCell's chapters in California color (Claude, November 26, 2026, on Mo's goal that day:
+  "the aesthetic, content, marketing, UI, design of the NuriCell product page to be superb").**
+  Built on the branch `nuricell-superb` and shown to Mo as one set, before and after, for one
+  yes, as the other four pages' sets were on November 17-18 (review page
+  https://claude.ai/artifact/H4Ys7Q5jBJf3NgocM9GKoE); asked the same day whether to put it on
+  the public demo, Mo answered "NuriCell only", and it went live. After the color bookshelf (November 20) NuriCell's
+  middle was the site's last grey ink: a color opening, then a grey lighthouse, grey ranch scenes,
+  a color bookshelf, a grey bay. Every approved composition is kept; Codex repainted each in thin
+  watercolor (`reference/ink-pages/nuricell/paint_colour.sh`, takes `<key>-colour-a`):
+  the lighthouse (a white tower, the keeper's house with a red roof, a blue sea, a straw and sage
+  headland; its lamp still comes on with its beam, the lamp put out as an edit of the color
+  take), the three ranch scenes (the stove's fire, the windmill's water and the rider's letter
+  still gold leaf; the wheel still turns, taken away again as an edit, and its half over the
+  tower is its clean half turned half way round), Dr. Liu's view west (the same hills, bay and
+  Golden Gate, the bridge its own orange; his portrait untouched: his real face is never
+  repainted) and the redwood round (red-brown bark, salmon heartwood, a green fern; its gold ring
+  found again about 20 rings in, a step brighter than the gold token, which read olive on salmon;
+  the kit's band of light leaves the ring before the round rests, so it is plain gold at rest).
+  Three things changed, not only their paint:
+  - **The capsule has no powder.** The plate's four heaps of white powder between the capsule's
+    halves were the last powder on the site (Mo, October 27, of the pairs' heaps: "like drugs";
+    powder left every question painting on November 17-18). Now one white capsule pulled open,
+    its two empty halves side by side, the same gold leaf rising from between them (the leaf and
+    its motion are the October plate's). Never paint powder, heaps, grains or anything spilling
+    here.
+  - **The buy bottle stands in grass, not on a black brush stroke.** The stroke was the page's
+    last heavy black ink. The real bottle photo stands in a patch of the opening's bluff (dry
+    summer grass, five poppies, one stone), the painting's grass laid again over its foot, as the
+    other four products' bottles stand in their scenes. Under its Add to cart the opening's
+    promise again ("45 days to decide. Not right for you? Send it back for a refund."), written
+    the same way as Green Bee Propolis's of the same day (`ink.buyPromise`).
+  - **Two more questions**, each with its painting: "Where is NuriCell made?" (a valley oak on a
+    golden hill; the answer is About's: California, a GMP-certified manufacturer) and "What if
+    NuriCell isn’t right for me?" (a parcel tied with twine beside a poppy; the 45 days as the
+    Returns page states them), the refund last, so the questions end on the promise.
+  - **Files.** The words of every chapter are unchanged. `build_nuricell.py` (`lantern()`,
+    `berkeley()`, `rings()`, `scene()`), `build_nuricell_gold.py` (`opened()`),
+    `build_nuricell_pairs.py` in `reference/ink-pages/nuricell-pairs/` and `build_questions.py` in
+    `reference/ink-pages/questions/`; descriptions m904, m603, m965 and the new m1300
+    (`copy_colour.py`, draft translations); `qa_nuricell_ink` gains `colour`, `buy_scene` and
+    `new_questions`. Before and after `reference/ink-pages/mockups/nuricell-colour/`; the two
+    takes not used in `bigh-archive\nuricell-colour-unused-2026-11-26\`.
 - **Advanced OPC opening: a vineyard at harvest (Mo picked B, November 16, 2026).** Mo's goal
   that day: every product page superb. The four product pages after NuriCell still opened on bare
   paper (the same template, only the bottle changed). Of three seasons of one California vineyard
@@ -229,8 +271,9 @@ These sit on top of `DESIGN.md`.
   cracks are found where the two layers differ), the alecrim specimen, the mug (a sage glaze) and
   its six questions (the capsule answer two closed yellow capsules on a leaf). NuriCell's six
   questions the same way (its capsule and study answers lost their powders: closed white capsules
-  by dry stalks, an open book with a hand lens and a redwood sprig). NuriCell's chapters keep the
-  grey ink Mo chose for them (the lighthouse, the books, Dr. Liu at Berkeley). Before and after
+  by dry stalks, an open book with a hand lens and a redwood sprig). NuriCell's chapters kept the
+  grey ink Mo chose for them (the lighthouse, the books, Dr. Liu at Berkeley) until November
+  26, 2026 ("NuriCell's chapters in California color", above). Before and after
   `reference/ink-pages/mockups/propolis-colour/`.
   **Mo's go-ahead for this work (November 18, 2026):** "You don't have to wait for me ... if you
   need to deploy live, just deploy live. If there are choices, I will just go with your

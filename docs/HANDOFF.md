@@ -5,9 +5,40 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **NuriCell's chapters in California color, November 26, 2026 (Claude Code; pushed to `main`
+  on Mo's yes of the same day, "NuriCell only"; the deployment, the demo alias and the public
+  checks are in [the public demo log](public-demo.md)).** Mo's goal that day: the NuriCell page ready to go live, its "aesthetic, content,
+  marketing, UI, design" superb (Add to cart is his, later). Claude's honest look at the live page
+  (1440 and 390 px, scrolled like a visitor): 8.5. What held it back: its middle chapters were the
+  site's last grey ink (between a color opening, the color bookshelf of November 20 and color
+  questions), the capsule still showed four heaps of white powder, and the buy bottle stood on a
+  black stroke with no promise under its button. Done, every approved composition and every
+  chapter's words kept: the lighthouse, the three ranch scenes, Dr. Liu's view west and the
+  redwood round repainted in color by Codex; the capsule pulled open with no powder; the bottle in
+  grass and poppies with the 45 days under its Add to cart; two more questions (where it is made,
+  what if it isn't right), each with its painting. The whole decision, with its files:
+  [`DESIGN-DECISIONS.md`](DESIGN-DECISIONS.md), "NuriCell's chapters in California color".
+  Review page for Mo (before and after, on the real page):
+  https://claude.ai/artifact/H4Ys7Q5jBJf3NgocM9GKoE; the same pictures in
+  `reference/ink-pages/mockups/nuricell-colour/`. Built in a scratch worktree (branch
+  `nuricell-superb`), because the Green Bee Propolis session was working in this folder at the
+  same time; rebased on its release (`main` `4cffc9bf`) before the push, the catalogs redone by
+  `python -X utf8 reference/ink-pages/nuricell/copy_colour.py`. Checked on the released tree's
+  built site (`npm run build` + `npm start`), one suite at a time: `qa_nuricell_ink` 715/715 (new
+  sections `colour`, `buy_scene`, `new_questions`), `qa_propolis_ink` 361/361, `qa_home_ink`
+  291/291, `qa_nav` 326/326; and on the tree before the last Propolis commit also
+  `qa_turmerific_ink` 269/269 and `qa_nature_calm_ink` 273/273; lint, type-check and prettier
+  clean. `qa_opc_ink` gives the same result on this build as on the live
+  site, and that result is not green: its `chapters`, `multiply`, `layout` and `languages`
+  sections have been stale since the November 19 redesign of Advanced OPC's ingredients (six
+  failing lines and two crashes on the public demo too); its `buy` and `size` sections pass here.
+  Someone should bring that checker in step with the page. Claude's score 9: no real customer
+  reviews on the page, the opening painting a little soft on a wide 2x screen (as before), Add to
+  cart still the placeholder, and the two new questions (like the other six) in English in every
+  language.
 - **Green Bee Propolis, ready for launch, November 26, 2026 (Claude Code; live, `main`
-  `4cffc9bf`, production `dpl_4mMzH6PiMUH3ggVjwYZHoRT3RbxL`, demo alias on it; Mo saw the review
-  page and said "Push it live").** Mo's goal: the page ready to go live,
+  `4cffc9bf`, production `dpl_4mMzH6PiMUH3ggVjwYZHoRT3RbxL`, the demo alias on it until NuriCell's release of
+  the same day; Mo saw the review page and said "Push it live").** Mo's goal: the page ready to go live,
   its "aesthetic, content, marketing, UI, design ... superb" (Add to cart comes later). Claude
   photographed every screen like a visitor (1440 and 390 px; `shoot.py` in
   `reference/ink-pages/mockups/propolis-superb/`, pictures in `scripts/qa/out/propolis-superb/`)

@@ -1,0 +1,5 @@
+THE TASK: Edit the FIRST attached picture (a watercolour of an old ranch windmill on a wooden tower, a pipe pouring gold water into a round redwood tank, on a golden California hillside with oaks). Make exactly one change and nothing else: take away the windmill's round wheel of blades.
+
+Where the blades were, show the same plain bare warm paper sky as the rest of the sky, and paint the top of the tower that the blades hid: the small head the wheel turned on, its little gearbox, and the tower's poles running up to it, in the same weathered silver-grey wood and the same quick strokes as the rest of the tower. Keep the small round hub at the centre exactly where it is, and keep the tail vane and its rod exactly where they are.
+
+Everything else stays exactly as it is, pixel for pixel where possible: the framing, the tower, the pipe, the falling gold water, the tank and its gold water, the oaks, the hills, the grass, the paper. Do not move, resize, redraw, sharpen or tidy anything. Landscape, the same proportions as the attached picture. No new objects, no glow, no halo, no text, no frame.
