@@ -5,14 +5,13 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
-- **Nature Calm, ready for launch, November 26, 2026 (Claude Code; built and committed on the
-  branch `nature-calm-superb` in a scratch worktree, NOT pushed and NOT yet in `studio`: waiting
-  for Mo's yes).** Mo's goal: the page ready to go live, its "aesthetic, content, marketing, UI,
-  design ... superb" (Add to cart comes later). The Green Bee Propolis session was working in this
-  folder at the same time (uncommitted shared files: `buy.tsx`, `daily.tsx`,
-  `product-ink.module.css`, the catalogs), so this note is on the branch; `studio` gets it when
-  the branch is merged. The branch already holds `origin/main` `4fb4008f` (NuriCell's color pass)
-  and `studio` `1c1cd9d5`. Claude photographed every screen like a visitor (1440 and 390 px;
+- **Nature Calm, ready for launch, November 26-27, 2026 (Claude Code; live on Mo's "Push, with
+  B" of November 27, pushed to `main` from the branch `nature-calm-superb` after merging
+  `origin/main` `8a119338` (Green Bee Propolis round two, already live); the deployment, the demo
+  alias and the public checks are in [the public demo log](public-demo.md)).** Mo's goal: the
+  page ready to go live, its "aesthetic, content, marketing, UI, design ... superb" (Add to cart
+  comes later). Built in a scratch worktree because the Green Bee Propolis session was working in
+  this folder at the same time. Claude photographed every screen like a visitor (1440 and 390 px;
   `shoot.py` in `reference/ink-pages/mockups/nature-calm-superb/`, pictures in
   `scripts/qa/out/nature-calm-superb/`) and scored the live page 7 (the lake 7, "What's inside"
   6, "How to take it" 5.5). Then three independent reviewers (subagents, fresh eyes on the built
@@ -42,20 +41,19 @@ start`), one suite at a time: on the final build `qa_nature_calm_ink` 333/333 (i
   since Advanced OPC's November 19 redesign). Type-check, lint and prettier clean. Review page (before
   and after, and Mo's choices): https://claude.ai/artifact/9JeeBZXqsZzg4HKB6sCDS5
   (`reference/ink-pages/mockups/nature-calm-superb/review/`). Claude's score after: 8.5. What
-  still holds it back: no real customer words (site-wide), Add to cart is the placeholder, and
-  lavender (below). **Waiting on Mo:** (1) the push; (2) lavender is not in Nature Calm, yet the
-  buy scene is a lavender field and the clinical-trial question's painting has a sprig (a buyer may
-  think it is inside): A keep, B the bottle in the opening's meadow grass and the book without
-  its sprig (Claude's pick; both mocked on the real page, review page and
-  `reference/ink-pages/mockups/nature-calm-superb/lavender/`, takes `buy-meadow-a`,
-  `nature-calm-studiednl-colour-a`);
-  the pine cone stays (Claude's view: nobody takes pine cones for calm); (3) as on Green Bee
-  Propolis, does the trial question's answer start with a plain "No"; (4) the label's front
-  ("Relieve stress, boost energy\*") stays off the page until his lawyer says. To go live on his
-  yes: merge `nature-calm-superb` into `studio` once the folder has no other session's tracked
-  changes (re-run `node reference/ink-pages/nature-calm/translations-nature-calm-superb.cjs` if
-  the catalogs conflict), `git fetch`, merge `origin/main`, rebuild and re-check, `git push origin
-studio:main`, move the demo alias, public checks, `docs/public-demo.md`.
+  still holds it back: no real customer words (site-wide) and Add to cart is the placeholder.
+  **No lavender (Mo picked B, November 27):** Nature Calm has none, so the buy scene is high Sierra
+  meadow grass (`meadow-v1`) and the clinical-trial question's book has no sprig (`q-studied-v3`);
+  the pine cone stays. On the release build (`origin/main` `8a119338` merged in, which also puts
+  Propolis's "· $2.67 a day" beside the price in Nature Calm's buy chapter; looked at, it fits at
+  1440 and 390 px) `qa_nature_calm_ink` 342/342 (new: no lavender in any picture or alt text, the
+  meadow scene, `q-studied-v3`), then one at a time `qa_home_ink` 291/291, `qa_nav` 326/326,
+  `qa_propolis_ink` 365/365, `qa_turmerific_ink` 269/269 (it first hung on the local server's
+  picture optimizer, a few stuck sizes; a restart of that server cleared it), `qa_nuricell_ink`
+  715/715; lint and type-check clean. New string m1410 (the meadow's alt text, draft translations).
+  **Still Mo's:** (1) does the trial question's answer start with a plain "No" (asked on all five
+  product pages; unanswered); (2) the label's front ("Relieve stress, boost energy\*") stays off
+  the page until his lawyer says.
 - **Green Bee Propolis, round two, November 26, 2026 (Claude Code; built and committed locally
   on `studio`, NOT pushed: waiting for Mo's yes).** Round one is live (next entry). Mo's goal asks
   for "superb", and Claude's own 8.5 is not proof, so an independent reviewer (a subagent, given

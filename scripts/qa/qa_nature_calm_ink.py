@@ -266,7 +266,8 @@ def chapters(browser):
     colour = [n for n in ["stars-dusk-v1.webp", "moon-colour-v1.webp"] if n not in srcs]
     check("chapters: the Big Dipper and the moon in colour", not colour, "missing " + ", ".join(colour))
     qs = page.evaluate("""() => [...document.querySelectorAll('#questions img')].map((i) => decodeURIComponent(i.currentSrc || i.src).split('/').pop().split('&')[0])""")
-    old_q = [q for q in qs if not q.endswith("-v2.webp")]
+    # The clinical-trial question's painting is v3 since November 27, 2026 (its lavender sprig gone).
+    old_q = [q for q in qs if not (q.endswith("-v2.webp") or q == "q-studied-v3.webp")]
     # Five since November 26, 2026: where it is made and what if it isn't right came in; how to take
     # it and how long a bottle lasts went (the page had just said both).
     check("chapters: the question paintings in colour", len(set(qs)) == 5 and not old_q, ", ".join(sorted(set(qs))))

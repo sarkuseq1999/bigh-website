@@ -14,7 +14,7 @@ Nature Calm's own paintings in every chapter and its own signature moment in "Wh
 | The research   | The Big Dipper: seven gold stars over one dark ridge (seven studies, the stars you steer by)     | `research-stars-v2` (v1's stars too small) |
 | The people     | Dr. Liu: NuriCell's painting of him, reused (Mo's A; nothing new generated)                     | (NuriCell's `liu-v1`)                    |
 | How to take it | A glass of water, three capsules, the moon's phases above, the full moon in gold (one bottle, one month); no painted sum (3 × 30 = 90 is NuriCell's) | `daily-moon`                             |
-| Buy            | The real bottle standing between lavender rows (a California farm), stalks in front of its foot | `buy-lavender`                           |
+| Buy            | The real bottle standing in high Sierra meadow grass, stalks in front of its foot (lavender rows until November 27, 2026) | `buy-meadow-a`                           |
 
 Round 1 also painted, not chosen: `why-storm-clear` + `why-storm-dark` (an oak, the storm passes),
 `inside-cairn`, `research-lighthouse`, `daily-plate`, `buy-beach`, `buy-oak`, `research-stars` (v1).
@@ -72,7 +72,7 @@ from 1.6% to 0.47% of the picture, the leaf alone. `stars-v1` stays in `public/`
 - The dev server caches optimized pictures by URL (`.next/dev/cache/images`): a rebuilt file under
   the same name is served stale until that folder is cleared (or the name versioned).
 - With the bottle at NuriCell's size (90% of the scene's width) the glass itself is 47% of it: a
-  scene must keep its subject at the sides, the foot and above the cap. The lavender rows do.
+  scene must keep its subject at the sides, the foot and above the cap. The meadow grass does.
 
 ## Files
 
@@ -132,6 +132,22 @@ lake ships as `tahoe-ruffled-v2`, still registered as before. Before and after:
 The opening card's three capsules (`capsules-v2`) are cut with only their own ink: v1 kept a
 dark corner of the glass's foot, which showed at the card's left like a broken capsule.
 
-The same pass's new strings: `translations-nature-calm-superb.cjs` (m1400-m1406, draft
+The same pass's new strings: `translations-nature-calm-superb.cjs` (m1400-m1410, draft
 translations; the page's questions, study notes and ingredient lines stay English in every
 language, as they were).
+
+## No lavender (Mo picked B, November 27, 2026)
+
+Nature Calm contains no lavender, and lavender is a well-known calming herb: the buy scene's
+lavender field and the clinical-trial question's lavender sprig could make a buyer think it is
+inside. Both were mocked on the real page (`../mockups/nature-calm-superb/lavender/`) and Mo picked
+B. The buy scene is Codex take `buy-meadow-a` (prompt `prompts/buy-meadow.txt`: a repaint of
+`buy-lavender` with the same ground line and gap, high Sierra meadow grass like the opening's),
+built by `scene()` in `build_nature_calm.py` with the lavender's numbers unchanged (`FOOT`,
+`HEADROOM`, the front band) as `meadow-v1` and `meadow-front-v1`. The question's painting is
+`../questions/originals/nature-calm-studiednl-colour-a.png` (the open book and hand lens, nothing
+growing), shipped as `q-studied-v3` through `TAKE` in `build_questions.py`. The lavender files
+(`lavender-v1`, `lavender-front-v1`, `q-studied-v2`) are gone from `public/`; the October original
+`gpt25-buy-lavender.png` stays in `originals/`. Keep every Nature Calm painting free of lavender
+and of any calming or medicinal herb. `qa_nature_calm_ink` (section `launch`) checks that no
+picture or alt text on the page says lavender.
