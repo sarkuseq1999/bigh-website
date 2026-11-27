@@ -1,0 +1,53 @@
+/* Nature Calm's own touches on the painted product page (product-ink.tsx gives the page this class
+   beside the shared `.painted`).
+
+   Its launch pass (November 26, 2026): the chapters' lines start on their heading's left edge. The
+   template indents body lines 22px, room for an ink line the opening no longer draws (NuriCell's
+   note in nuricell.module.css), so under a heading, a name or a title they read as a slip. Four
+   attributes and a class outrank the template's `.page p.text` in whatever order the build puts
+   the two stylesheets. */
+.natureCalm[data-look="ink"] [data-chapter] [data-words] p {
+  padding-left: 0;
+}
+
+/* Round two (an independent look, November 26, 2026). The lake fills its picture (it has no
+   lantern's halo of paper beside it), so its "Illustration" sits at the painting's right edge like
+   every other chapter's, not centred. (Pulled up into the picture's faded last rows, it slid
+   under the painting: never give it a negative margin.) The two-class root outranks the
+   template's `.page [data-lantern] figcaption.caption`. */
+.natureCalm.natureCalm[data-look="ink"] [data-lantern] figcaption {
+  text-align: right;
+}
+
+/* The research note in even lines ("it was." stood alone on a phone; `pretty` still left it). */
+.natureCalm[data-look="ink"] [data-chapter="research"] h2 + p {
+  text-wrap: balance;
+}
+
+/* How to take it: the label's direction in even lines, one phrase a line ("Take 3 capsules once
+   a day," / "with or after a meal," / "or as your healthcare" / "professional advises."): its
+   phrases are held together by no-break spaces, and at the lead's full width they fell short /
+   long / short. */
+.natureCalm[data-look="ink"] [data-chapter="daily"] h2 + p {
+  max-width: 15.5em;
+  text-wrap: balance;
+}
+
+/* Questions: their two lines even ("tested in a / clinical trial?" left two words alone). An
+   attribute, not `#questions`: a CSS module renames ids. */
+.natureCalm[data-look="ink"] [id="questions"] h3 button > span:first-child {
+  text-wrap: balance;
+}
+
+/* Buy: "45 days to decide..." on the same left edge as the credit under it (centred, the two
+   lines stood in two alignments). */
+.natureCalm[data-look="ink"] [data-chapter="buy"] p[data-buy-promise] {
+  text-align: left;
+}
+
+/* How to take it has one figure, what a day costs: its line takes the whole width under it (the
+   template's two columns for figures left it half the width, so on a phone "A day, at $80" and "a
+   bottle." broke onto two lines). */
+.natureCalm[data-look="ink"] [data-chapter="daily"] [data-day-cost] {
+  grid-template-columns: minmax(0, 1fr);
+}

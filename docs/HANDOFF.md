@@ -36,6 +36,59 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   up in `docs/DESIGN-DECISIONS.md` (Propolis, round three), are shared with the other product
   pages or are Mo's taste.
 
+- **Nature Calm, ready for launch, November 26-27, 2026 (Claude Code; live on Mo's "Push, with
+  B" of November 27, pushed to `main` from the branch `nature-calm-superb` after merging
+  `origin/main` `046c02ff` (Green Bee Propolis round two, Advanced OPC's and Turmerific's launch
+  passes, all released the same morning); the deployment, the demo
+  alias and the public checks are in [the public demo log](public-demo.md)).** Mo's goal: the
+  page ready to go live, its "aesthetic, content, marketing, UI, design ... superb" (Add to cart
+  comes later). Built in a scratch worktree because the Green Bee Propolis session was working in
+  this folder at the same time. Claude photographed every screen like a visitor (1440 and 390 px;
+  `shoot.py` in `reference/ink-pages/mockups/nature-calm-superb/`, pictures in
+  `scripts/qa/out/nature-calm-superb/`) and scored the live page 7 (the lake 7, "What's inside"
+  6, "How to take it" 5.5). Then three independent reviewers (subagents, fresh eyes on the built
+  page's screenshots) scored the builds 7, 7.5 and 7.5 ("8.5 without one bug", a caption round
+  three had slid under the lake; fixed, and `qa_nature_calm_ink` now checks it). What changed, in
+  short (the whole list: `docs/DESIGN-DECISIONS.md`, "Nature Calm, ready for launch"):
+  "What's inside" in two groups (the eight key ingredients in full; the vitamins and calcium named
+  in one line, their rows behind "Show their amounts"), both on one edge, in label order, with
+  the label card (about two screens on a computer, was three); the still lake's gold line on the
+  water only, widening toward the viewer, the picture trimmed of blank sky and paper
+  (`tahoe-still-v2`, `tahoe-ruffled-v2`, `reflection()` in `build_nature_calm.py`); lines on their
+  heading's edge; Dr. Liu's chapter leads with the European Academy and his 280+ papers; the
+  research heading "Seven studies on stress and the ingredients." with a plain note and "Show all
+  seven studies" in words (English, every page using `research.tsx`); "How to take it" with the
+  label's direction and "$2.67 a day, at $80 a bottle"; the 45 days under the last Add to cart;
+  the questions: "Where is Nature Calm made?" (first) and "What if Nature Calm isn't right for
+  me?" with new Codex paintings (no plants in the refund one), "How do I take..." and "How long
+  does one bottle last?" gone (the page had answered both three times); the opening card's
+  capsules without the glass's corner (`capsules-v2`); a copy editor's pass on every line. New
+  strings m1400-m1409 (draft translations; the questions, study notes and ingredient lines stay
+  English in every language, as they were). Built site of the branch (`npm run build` + `npm
+start`), one suite at a time: on the final build `qa_nature_calm_ink` 333/333 (its new `launch`
+  section: the groups, the fold, one edge, the lake's caption seen, the day's cost, the
+  questions), `qa_home_ink` 291/291, `qa_nav` 326/326; on the round-two build (the last change
+  to shared code: `inside.tsx`, `research.tsx`) `qa_propolis_ink` 361/361, `qa_turmerific_ink`
+  269/269, `qa_nuricell_ink` 715/715; `qa_opc_ink` as on the live site (its checker is stale
+  since Advanced OPC's November 19 redesign). Type-check, lint and prettier clean. Review page (before
+  and after, and Mo's choices): https://claude.ai/artifact/9JeeBZXqsZzg4HKB6sCDS5
+  (`reference/ink-pages/mockups/nature-calm-superb/review/`). Claude's score after: 8.5. What
+  still holds it back: no real customer words (site-wide) and Add to cart is the placeholder.
+  **No lavender (Mo picked B, November 27):** Nature Calm has none, so the buy scene is high Sierra
+  meadow grass (`meadow-v1`) and the clinical-trial question's book has no sprig (`q-studied-v3`);
+  the pine cone stays. On the release build (`origin/main` `8a119338` merged in, which also puts
+  Propolis's "· $2.67 a day" beside the price in Nature Calm's buy chapter; looked at, it fits at
+  1440 and 390 px) `qa_nature_calm_ink` 342/342 (new: no lavender in any picture or alt text, the
+  meadow scene, `q-studied-v3`), then one at a time `qa_home_ink` 291/291, `qa_nav` 326/326,
+  `qa_opc_ink` 331/331, `qa_propolis_ink` 365/365, `qa_nuricell_ink` 715/715 and, on the final
+  merge (Turmerific's release), `qa_turmerific_ink` 278/278 with Nature Calm, home and nav again.
+  `qa_turmerific_ink` hangs on its first page load when it runs after other suites on the same
+  local `next start` (a few picture sizes stick in the local image optimizer forever; new sizes
+  are instant): run it first on a fresh server. Lint and type-check clean. New string m1419 (the meadow's alt text, draft translations).
+  **Still Mo's:** (1) does the trial question's answer start with a plain "No" (asked on all five
+  product pages; unanswered); (2) the label's front ("Relieve stress, boost energy\*") stays off
+  the page until his lawyer says.
+
 - **Turmerific, ready for launch, November 26-27, 2026 (Claude Code; pushed to `main`
   `046c02ff` on Mo's "Yes, go live" of November 27; the deployment, the demo alias and the public
   checks are in [the public demo log](public-demo.md)).** Built on branch `turmerific-superb` in

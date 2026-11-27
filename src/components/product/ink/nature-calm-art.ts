@@ -2,21 +2,21 @@
 // change the script (or its TAKES) and run it again. Nature Calm's ink paintings (October 16,
 // 2026): GPT Image 2.5 on rice paper, the paper divided out so each multiplies onto the page's
 // own paper; gold leaf as a light mask (`gold`). lakeRuffled and lakeStill are one painting in
-// register (the water goes still, the light gathers). lavender.bottle: where the real bottle
+// register (the water goes still, the light gathers). meadow.bottle: where the real bottle
 // stands, as fractions of the painting (its width, and its picture's bottom above the
-// painting's); lavender.front: the painting's lowest share where the bottle stands, laid again
+// painting's); meadow.front: the painting's lowest share where the bottle stands, laid again
 // in front of its foot. capsules: the three capsules for the opening's card, ink on a clear ground.
 export const natureCalmArt = {
   lakeRuffled: {
-    src: "/images/products/nature-calm/ink/tahoe-ruffled-v1.webp",
+    src: "/images/products/nature-calm/ink/tahoe-ruffled-v2.webp",
     width: 1024,
-    height: 1536,
+    height: 1170,
   },
   lakeStill: {
-    src: "/images/products/nature-calm/ink/tahoe-still-v1.webp",
+    src: "/images/products/nature-calm/ink/tahoe-still-v2.webp",
     width: 1024,
-    height: 1536,
-    gold: "/images/products/nature-calm/ink/tahoe-still-v1-gold.webp",
+    height: 1170,
+    gold: "/images/products/nature-calm/ink/tahoe-still-v2-gold.webp",
   },
   cone: {
     src: "/images/products/nature-calm/ink/cone-v1.webp",
@@ -37,18 +37,18 @@ export const natureCalmArt = {
     gold: "/images/products/nature-calm/ink/moon-colour-v1-gold.webp",
   },
   capsules: {
-    src: "/images/products/nature-calm/ink/capsules-v1.webp",
+    src: "/images/products/nature-calm/ink/capsules-v2.webp",
     width: 320,
     height: 143,
   },
-  lavender: {
-    src: "/images/products/nature-calm/ink/lavender-v1.webp",
+  meadow: {
+    src: "/images/products/nature-calm/ink/meadow-v1.webp",
     width: 1100,
     height: 1181,
     bottle: {
       width: 0.9,
       bottom: 0.0588,
     },
-    front: "/images/products/nature-calm/ink/lavender-front-v1.webp",
+    front: "/images/products/nature-calm/ink/meadow-front-v1.webp",
   },
 } as const;

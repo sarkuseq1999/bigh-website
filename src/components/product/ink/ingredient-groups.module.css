@@ -1,0 +1,115 @@
+/* What's inside, in groups (Nature Calm, November 26, 2026; inside.tsx `IngredientGroups`):
+   eighteen rows of one size read as a wall. What the amounts are per sits once under the heading;
+   each group has its own small heading; a compact group (the vitamins and calcium) sets its rows
+   smaller, so the formula's own eight lead. The rows' own styles are the
+   template's (product-ink.module.css); these rules only make a compact row smaller, so each one
+   outranks the template's (two classes and more) whatever order the build puts them in. */
+
+.groups p.serving {
+  margin: 10px 0 0;
+  max-width: 34em;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.groups .group + .group {
+  margin-top: clamp(36px, 4.4vw, 60px);
+}
+
+.groups .group:first-of-type {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.groups h3.title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(21px, 1.7vw, 25px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.groups h3.title + table {
+  margin-top: 12px;
+}
+
+/* A group with a summary: one line naming its ingredients, then its rows behind "Show their
+   amounts" (the research list's "Show all seven studies" pill). */
+.groups p.summary {
+  margin: 10px 0 0;
+  max-width: 32em;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.groups details.more {
+  margin-top: 18px;
+}
+
+.groups details.more > summary.show {
+  display: inline-flex;
+  width: fit-content;
+  cursor: pointer;
+  list-style: none;
+}
+
+.groups details.more > summary.show::-webkit-details-marker {
+  display: none;
+}
+
+.groups details.more > summary.show .whenOpen,
+.groups details.more[open] > summary.show .whenClosed {
+  display: none;
+}
+
+.groups details.more[open] > summary.show .whenOpen {
+  display: inline;
+}
+
+.groups details.more[open] > table {
+  margin-top: 18px;
+}
+
+/* Both groups' names start on one edge: every group's amount column is at least as wide as a full
+   row's "100 mg" (the template's amount size, clamp(40px, 3.6vw, 56px), about 2.34 of its em wide,
+   plus its gap; measured 109px at 390, 124px at 1024, 161px at 1440), the full rows' too. */
+.groups .group table tbody {
+  grid-template-columns:
+    minmax(calc(2.36 * clamp(40px, 3.6vw, 56px) + clamp(16px, 3vw, 40px)), max-content)
+    minmax(0, 1fr);
+}
+
+.groups table.compact tbody td:first-child {
+  padding: 12px clamp(16px, 2vw, 24px) 12px 0;
+  font-size: clamp(28px, 2.3vw, 34px);
+}
+
+.groups table.compact tbody th {
+  padding-top: 12px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+/* The label's form after the name ("Vitamin C as calcium ascorbate"), in the role's grey. It moves
+   to the next line whole where the line is short (a phone), never "as / niacinamide". */
+.groups table.compact tbody th > .as {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.groups table.compact tbody td:last-child {
+  padding: 2px 0 12px;
+}
+
+/* 15px, the site's smallest text (older readers). One row a line at every width: two to a line
+   (tried first) wrapped each vitamin's two lines into four to six short ones. */
+.groups table.compact tbody td:last-child > span {
+  font-size: 15px;
+  line-height: 1.42;
+}

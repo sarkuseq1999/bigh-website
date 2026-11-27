@@ -8,6 +8,7 @@ import { After } from "./after";
 import { Buy } from "./buy";
 import { Daily } from "./daily";
 import { Inside } from "./inside";
+import natureCalmStyles from "./nature-calm.module.css";
 import { isNuricell } from "./nuricell-layout";
 import nuricellStyles from "./nuricell.module.css";
 import { Opening } from "./opening";
@@ -29,12 +30,14 @@ import { Why } from "./why";
 // each painting in its own place, October 19, 2026, nuricell-layout.ts).
 export function ProductInkPage({ product }: { product: InkProduct }) {
   const isPropolis = product.slug === "green-bee-propolis";
+  // Nature Calm adds its own few rules to the painted page (November 26, 2026).
+  const natureCalm = product.slug === "nature-calm" ? ` ${natureCalmStyles.natureCalm}` : "";
   const own = isPropolis
     ? ` ${propolisStyles.propolis}`
     : isNuricell(product)
       ? ` ${nuricellStyles.nuricell}`
       : openingPainting(product.slug)
-        ? ` ${paintedStyles.painted}`
+        ? ` ${paintedStyles.painted}${natureCalm}`
         : "";
   return (
     <InkPage current="products" className={`${styles.page}${own}`}>

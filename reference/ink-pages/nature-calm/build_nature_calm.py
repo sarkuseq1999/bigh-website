@@ -16,8 +16,10 @@ What is this product's own:
   the take's still water is only 7% darker than its paper and vanished once multiplied onto the page.
 - Gold: the kit's detector (hue 24-58) takes the pine cone's browns and any ochre for gold; the leaf
   on these takes sits at hue 38-60 (measured), so a stricter detector (gold_soft) cuts the masks.
-- Buy: the lavender rows with the real bottle standing in the gap between them (never redrawn); the
-  take is cut from its bottom up to 7% over the bottle's cap, the glass's foot on the ground wash.
+- Buy: high Sierra meadow grass with the real bottle standing in the gap (never redrawn); the take is
+  cut from its bottom up to 7% over the bottle's cap, the glass's foot on the ground wash. Until
+  November 27, 2026 it was a lavender field; Mo picked B (no lavender: Nature Calm has none, and a
+  calming herb in the picture would suggest it does).
 - The opening's "One bottle" card: the three capsules from the moon painting (three a day), ink on a
   clear ground as NuriCell's capsule pair.
 
@@ -60,8 +62,10 @@ TAKES = {
     "cone": "inside-cone",
     "stars": "research-stars-v2",
     "moon": "daily-moon",
-    "lavender": "buy-lavender",
 }
+# The Buy scene's take (a Codex repaint of buy-lavender, the same ground line and gap; prompt in
+# prompts/buy-meadow.txt). Its webp names are new (meadow-*), so no cached lavender is served.
+MEADOW_TAKE = "buy-meadow-a"
 EDGE = 0.03
 WIDTH = 1100
 
@@ -182,18 +186,83 @@ def registered(fixed, moving):
 # carry on the page, so it is not deepened like the grey take was.
 TAHOE = {"still": "why-tahoe-loose-e", "ripple": "why-tahoe-ripple-a"}
 TAHOE_V = "v1"
+# The still lake's gold line, v2 (November 26, 2026, the launch pass): in the take it is one stripe
+# of even width that runs on past the water's end, down the bare paper to the sheet's foot, so on
+# the page it read as a yellow pole stood in the lake. A reflection lies on the water only, and
+# narrows toward the far shore: the line now tapers from a sliver at the horizon to its full width,
+# thins out through the shallows and is gone where the water ends. It widens all the way down (a
+# first try reached its full width halfway and still read as a straight rod at the page's size).
+TAHOE_STILL_V = "v2"
+# Rows of the divided still take (1536 tall): the horizon (the line's first gold), the row it would
+# reach its full width (its width measured just above), and the shallows over which it thins away
+# (the water is gone by about 1330). The line stands in columns 470-560.
+LINE_TOP, LINE_FULL, LINE_FADE, LINE_END = 463, 1200, 1150, 1300
+LINE_COLS = (470, 560)
+# With the line gone from the paper below the water, the sheet's last rows are bare paper and the
+# caption stood far under the painting: both layers are cut at this row, a little under the
+# shallows' last wash (the ruffled water's last faint ripples go into the feathered edge), so the
+# ruffled layer ships as v2 too. (1420 at first: the caption still stood 90px under the water.)
+LAKE_ROWS = 1370
+# Its first 270 rows are all but bare paper (the sky over the glow), so on the page a third of a
+# screen of blank stood between the opening and the lake: both layers start at this row.
+LAKE_TOP = 200
+TAHOE_RUFFLED_V = "v2"
+
+
+def reflection(still):
+    """The still take with its gold line on the water only: tapered toward the horizon (a ragged
+    edge, as the leaf's own), thinning out through the shallows, none below them. The water under
+    the line is first filled in from the water round it with the whole line gone (cv2.inpaint), and
+    the line's kept core is then laid back from the take (inpainting only its outer part would pull
+    gold from the core into it)."""
+    a = np.asarray(still)
+    h, w, _ = a.shape
+    f = a.astype(np.float32)
+    g = gold_soft(f)
+    x0, x1 = LINE_COLS
+    band = np.zeros((h, w), bool)
+    band[LINE_TOP - 8 :, x0:x1] = True
+    line = band & (g > 0.06)
+    ys, xs = np.nonzero(line)
+    centre = np.full(h, (x0 + x1) / 2, np.float32)
+    for y in range(LINE_TOP, h):
+        row = xs[ys == y]
+        if row.size:
+            centre[y] = row.mean()
+    centre = cv2.GaussianBlur(centre.reshape(-1, 1), (1, 0), 12).ravel()
+    widths = [np.ptp(xs[ys == y]) / 2 for y in range(1120, 1200) if (ys == y).any()]
+    full = float(np.mean(widths))
+    yy, xx = np.mgrid[0:h, 0:w]
+    near = band & (np.abs(xx - centre[:, None]) < full + 14)
+    # Everything of the line: its leaf, its soft edge and the warm tinge the paint left round it.
+    warm = (f[..., 0] - f[..., 2] > 5) & (f.min(axis=2) < 250)
+    gone_mask = cv2.dilate((line | (near & warm)).astype(np.uint8) * 255, np.ones((7, 7), np.uint8))
+    gone = cv2.inpaint(a, gone_mask, 7, cv2.INPAINT_TELEA).astype(np.float32)
+    rng = np.random.default_rng(7)
+    ragged = cv2.GaussianBlur(rng.normal(0, 1.6, (h, 1)).astype(np.float32), (1, 0), 3).ravel()
+    t = np.clip((np.arange(h) - LINE_TOP) / (LINE_FULL - LINE_TOP), 0, 1)
+    half = 1.5 + (full - 1.5) * t**1.15 + ragged * (0.4 + 0.6 * t)
+    core = (np.abs(xx - centre[:, None]) <= half[:, None]).astype(np.float32)
+    core = cv2.GaussianBlur(core, (0, 0), 0.8) * (gone_mask > 0)
+    fade = np.clip((np.arange(h) - LINE_FADE) / (LINE_END - LINE_FADE), 0, 1).astype(np.float32)
+    keep = (core * (1 - fade)[:, None])[..., None]
+    out = f * keep + gone * (1 - keep)
+    print(f"lake: the still line tapered from row {LINE_TOP} (full {full * 2:.0f} px by {LINE_FULL}), gone by {LINE_END}")
+    return Image.fromarray(np.clip(np.rint(out), 0, 255).astype(np.uint8))
 
 
 def lake():
     """(unlit, lit): the ruffled water and the still water at Lake Tahoe, in register, whole sheet,
-    the same gentle lift."""
+    the same gentle lift. The still water's line lies on the water only (reflection())."""
     load = lambda name: Image.open(HERE / "originals" / f"{name}.png").convert("RGB")
     still = bd.divided(load(TAHOE["still"]))
     ripple = registered(still, bd.divided(load(TAHOE["ripple"])))
     lift = lambda img: gentle(img, 200, 252)
-    lit = bd.art_of(bd.feathered(lift(richer_gold(still)), EDGE), f"tahoe-still-{TAHOE_V}", WIDTH)
-    unlit = bd.art_of(bd.feathered(lift(richer_gold(ripple)), EDGE), f"tahoe-ruffled-{TAHOE_V}", WIDTH)
-    return unlit, gilded(lit, f"tahoe-still-{TAHOE_V}")
+    cut = lambda img: img.crop((0, LAKE_TOP, img.width, LAKE_ROWS))
+    name = f"tahoe-still-{TAHOE_STILL_V}"
+    lit = bd.art_of(bd.feathered(lift(richer_gold(cut(reflection(still)))), EDGE), name, WIDTH)
+    unlit = bd.art_of(bd.feathered(lift(richer_gold(cut(ripple))), EDGE), f"tahoe-ruffled-{TAHOE_RUFFLED_V}", WIDTH)
+    return unlit, gilded(lit, name)
 
 
 def cone():
@@ -254,36 +323,45 @@ def supply(moon_img):
     h, w, _ = a.shape
     ink = (cv2.GaussianBlur(a.min(axis=2).astype(np.float32), (0, 0), 2) < 228).astype(np.uint8)
     n, lab, st, _ = cv2.connectedComponentsWithStats(ink, 8)
-    boxes = []
+    boxes, ids = [], []
     for i in range(1, n):
         x, y, bw, bh, area = (int(v) for v in st[i])
         if y > h * 0.6 and x + bw / 2 > w * 0.5 and bh < h * 0.1 and bw < w * 0.2 and area > 400:
             boxes.append((x, y, x + bw, y + bh))
+            ids.append(i)
     if not boxes:
         raise SystemExit("supply: no capsules found under the glass")
     x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
     x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
     print(f"supply: {len(boxes)} capsule marks in ({x0}, {y0})-({x1}, {y1})")
     m = 18
-    crop = Image.fromarray(a).crop((max(0, x0 - m), max(0, y0 - m), min(w, x1 + m), min(h, y1 + m)))
-    # Faded to white away from its own ink, so no glass shadow comes with it.
+    box = (max(0, x0 - m), max(0, y0 - m), min(w, x1 + m), min(h, y1 + m))
+    crop = Image.fromarray(a).crop(box)
+    # Faded to white away from the capsules' own ink, so no glass or its shadow comes with it
+    # (November 26, 2026: v1 kept all the ink in the box, and a dark corner of the glass's foot
+    # showed at the card's left like a broken capsule).
     c = np.asarray(crop).astype(np.float32)
-    mark = (c.mean(axis=2) < 235).astype(np.uint8) * 255
+    own = np.isin(lab[box[1] : box[3], box[0] : box[2]], ids)
+    mark = (own & (c.mean(axis=2) < 235)).astype(np.uint8) * 255
     keep = cv2.GaussianBlur(cv2.dilate(mark, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 5) / 255
     c = c * keep[..., None] + 255 * (1 - keep[..., None])
     img = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8))
     img = img.resize((320, round(img.height * 320 / img.width)), Image.LANCZOS)
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"capsules-{V}.webp"
+    path = OUT / f"capsules-{CAPSULES_V}.webp"
     grey = np.asarray(img.convert("L")).astype(np.float32)
     rgba = np.zeros((*grey.shape, 4), np.uint8)
     rgba[..., 3] = np.clip(255 - grey, 0, 255).astype(np.uint8)
     Image.fromarray(rgba, "RGBA").save(path, "WEBP", quality=90, method=6)
     print(f"{path.relative_to(REPO)}  {img.width}x{img.height}")
-    return {"src": f"{URL}/capsules-{V}.webp", "width": img.width, "height": img.height}
+    return {"src": f"{URL}/capsules-{CAPSULES_V}.webp", "width": img.width, "height": img.height}
 
 
-# The Buy scene: the lavender take's ground line, from its bottom, as a share of its height (the
+# v2 (November 26, 2026): only the capsules' own ink, no corner of the glass.
+CAPSULES_V = "v2"
+
+
+# The Buy scene: the meadow take's ground line, from its bottom, as a share of its height (the
 # real bottle's glass foot rests on it); the bottle NuriCell's size (90% of the painting's width);
 # the take cut from its bottom up to HEADROOM over the bottle's cap; the front band (the painting's
 # lowest share laid again in front of the bottle's foot, so stalks cross it) reaches a little over
@@ -302,7 +380,7 @@ def bottle_foot_offset():
 
 
 def scene():
-    take = bd.divided(bd.load(TAKES["lavender"]))
+    take = bd.divided(Image.open(HERE / "originals" / f"{MEADOW_TAKE}.png").convert("RGB"))
     w, h = take.size
     bottle = Image.open(BOTTLE)
     bw = BOTTLE_WIDTH * w
@@ -310,11 +388,11 @@ def scene():
     bottom_px = FOOT * h - bottle_foot_offset() * bh
     crop_h = min(h, (bottom_px + bh) / (1 - HEADROOM))
     img = take.crop((0, int(h - crop_h), w, h))
-    art = finish(img, "lavender")
+    art = finish(img, "meadow")
     art["bottle"] = {"width": BOTTLE_WIDTH, "bottom": round(bottom_px / crop_h, 4)}
     band = FOOT * h / crop_h + FRONT_OVER
     art["front"] = scene_front(art, band, FRONT_FADE)
-    print(f"lavender: cut to {crop_h / h:.0%} of the take, bottle bottom {art['bottle']['bottom']:.3f}, front band {band:.3f}")
+    print(f"meadow: cut to {crop_h / h:.0%} of the take, bottle bottom {art['bottle']['bottom']:.3f}, front band {band:.3f}")
     return art
 
 
@@ -322,7 +400,7 @@ def scene_front(art, band, fade):
     """What of the scene is laid again in front of the bottle: the painting's lowest `band` (fading
     out over `fade` above it), but only where the bottle photo is, so stalks cross its foot and
     nothing else is painted twice. White elsewhere, so it multiplies to nothing (build_propolis.py)."""
-    scene_img = Image.open(OUT / f"lavender-{V}.webp").convert("RGB")
+    scene_img = Image.open(OUT / f"meadow-{V}.webp").convert("RGB")
     w, h = scene_img.size
     bottle = Image.open(BOTTLE).convert("RGBA")
     bw = round(w * art["bottle"]["width"])
@@ -338,10 +416,10 @@ def scene_front(art, band, fade):
     m = (alpha * rows)[..., None]
     paint = np.asarray(scene_img).astype(np.float32)
     front = Image.fromarray(np.clip(255 - (255 - paint) * m, 0, 255).astype(np.uint8))
-    path = OUT / f"lavender-front-{V}.webp"
+    path = OUT / f"meadow-front-{V}.webp"
     front.save(path, "WEBP", quality=88, method=6)
     print(f"{path.relative_to(REPO)}  {w}x{h}  {path.stat().st_size // 1024} KB")
-    return f"{URL}/lavender-front-{V}.webp"
+    return f"{URL}/meadow-front-{V}.webp"
 
 
 def write_ts(art):
@@ -350,9 +428,9 @@ def write_ts(art):
         "// change the script (or its TAKES) and run it again. Nature Calm's ink paintings (October 16,",
         "// 2026): GPT Image 2.5 on rice paper, the paper divided out so each multiplies onto the page's",
         "// own paper; gold leaf as a light mask (`gold`). lakeRuffled and lakeStill are one painting in",
-        "// register (the water goes still, the light gathers). lavender.bottle: where the real bottle",
+        "// register (the water goes still, the light gathers). meadow.bottle: where the real bottle",
         "// stands, as fractions of the painting (its width, and its picture's bottom above the",
-        "// painting's); lavender.front: the painting's lowest share where the bottle stands, laid again",
+        "// painting's); meadow.front: the painting's lowest share where the bottle stands, laid again",
         "// in front of its foot. capsules: the three capsules for the opening's card, ink on a clear ground.",
         "",
     ]
@@ -376,6 +454,6 @@ if __name__ == "__main__":
             "stars": stars(),
             "moon": moon_art,
             "capsules": supply(moon_img),
-            "lavender": scene(),
+            "meadow": scene(),
         }
     )

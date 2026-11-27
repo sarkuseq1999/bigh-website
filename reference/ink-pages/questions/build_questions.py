@@ -57,7 +57,13 @@ PRODUCTS = {
         "propolis",
         ["take", "month", "capsule", "bees", "studied", "pregnancy"],
     ),
-    "nature-calm": ("nature-calm", ["take", "month", "capsule", "studied", "doctor"]),
+    # Nature Calm's "made" and "refund" (November 26, 2026, its launch pass): Codex takes
+    # nature-calm-made-colour-a (a Sierra foothill in spring) and nature-calm-refund-colour-a (a
+    # parcel tied with twine, no plants).
+    "nature-calm": (
+        "nature-calm",
+        ["made", "capsule", "studied", "doctor", "refund"],
+    ),
     # Turmerific's two new questions (November 26, 2026: where it is made, and the 45 days to
     # decide), painted in colour from the start (paint_turmerific_new.sh; takes `a` kept).
     "turmerific": (
@@ -65,6 +71,14 @@ PRODUCTS = {
         ["take", "month", "part", "made", "studied", "doctor", "refund"],
     ),
 }
+
+
+# Nature Calm's clinical-trial question without its lavender sprig (Mo picked B, November 27, 2026:
+# no lavender anywhere on the page, since Nature Calm has none): take
+# nature-calm-studiednl-colour-a (the open book and hand lens, nothing growing), shipped as v3
+# (`VERSIONS`: a question's own version, when its picture changed after its product's colour pass).
+TAKES[("nature-calm", "studied")] = "nl-colour-a"
+VERSIONS = {("nature-calm", "studied"): 3}
 
 
 def crop_box(out: np.ndarray) -> tuple[int, int, int, int]:
@@ -132,7 +146,7 @@ for slug, (prefix, keys) in PRODUCTS.items():
     for key in keys:
         take = TAKES.get((slug, key), suffix)
         picture = ink(HERE / "originals" / f"{prefix}-{key}{take}.png")
-        name = f"q-{key}-v{version}.webp"
+        name = f"q-{key}-v{VERSIONS.get((slug, key), version)}.webp"
         picture.save(out_dir / name, quality=82, method=6)
         size = (out_dir / name).stat().st_size // 1024
         print(f"{slug}/{name} {picture.width}x{picture.height} {size} KB")

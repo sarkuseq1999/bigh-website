@@ -3,9 +3,10 @@
 import { Fragment } from "react";
 import base from "@/components/ink/ink.module.css";
 import { useCopy } from "@/i18n/use-copy";
-import type { InkProduct, ProductSynergy } from "../product-types";
+import type { InkProduct, ProductIngredient, ProductSynergy } from "../product-types";
 import { WORDS } from "../template-chapters-model";
 import { showsChapterLabels } from "./chapter-labels";
+import groups from "./ingredient-groups.module.css";
 import { InkChapter, InkFigure, titleId } from "./ink-chapter";
 import { nuricellGold } from "./nuricell-gold";
 import inside from "./nuricell-inside.module.css";
@@ -57,45 +58,19 @@ export function Inside({ product, motion }: { product: InkProduct; motion: boole
           name), which some browsers treat as the end of the table's meaning, so the table's parts
           name their own roles; NuriCell's table itself is laid out away (display: contents, its rows
           placed round the capsule: nuricell.module.css), so it names its role too. */}
-      <table className={styles.ingredients} role="table">
-        <caption className={`${base.caption} ${styles.tableNote}`}>
-          {copy(product.notes.label)}
-        </caption>
-        <thead className={base.visuallyHidden} role="rowgroup">
-          <tr role="row">
-            <th scope="col" role="columnheader">
-              {copy("Per serving")}
-            </th>
-            <th scope="col" role="columnheader">
-              {copy("Ingredient")}
-            </th>
-            <th scope="col" role="columnheader">
-              {copy("About it")}
-            </th>
-          </tr>
-        </thead>
-        <tbody role="rowgroup">
-          {product.ingredients.map((item) => (
-            <tr key={item.key} role="row">
-              <td className={styles.amount} role="cell">
-                {item.amount.toLocaleString("en-US")}
-                <span className={styles.unit}> {item.unit}</span>
-              </td>
-              <th scope="row" role="rowheader" className={styles.ingredient}>
-                {copy(item.name)}
-              </th>
-              <td className={styles.about} role="cell">
-                {item.role ? <span className={styles.role}>{copy(item.role)}</span> : null}
-                {item.form !== item.name ? (
-                  <span className={styles.form}>
-                    {copy("On the label: {form}", { form: copy(item.form) })}
-                  </span>
-                ) : null}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {product.ingredientGroups ? (
+        <IngredientGroups product={product} />
+      ) : (
+        <table className={styles.ingredients} role="table">
+          <caption className={`${base.caption} ${styles.tableNote}`}>
+            {copy(product.notes.label)}
+          </caption>
+          <ColumnHeads />
+          <tbody role="rowgroup">
+            <IngredientRows items={product.ingredients} />
+          </tbody>
+        </table>
+      )}
       {/* The label's other lines as a card: NuriCell's, and Green Bee Propolis's since November 26,
           2026 (three grey notes under its one ingredient read as loose ends). */}
       {product.labelCard ? (
@@ -120,6 +95,132 @@ export function Inside({ product, motion }: { product: InkProduct; motion: boole
         <Synergy synergy={product.synergy} names={names} />
       ) : null}
     </InkChapter>
+  );
+}
+
+/** The table's column names, for screen readers (the grid shows what each column is). */
+function ColumnHeads() {
+  const copy = useCopy();
+  return (
+    <thead className={base.visuallyHidden} role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">
+          {copy("Per serving")}
+        </th>
+        <th scope="col" role="columnheader">
+          {copy("Ingredient")}
+        </th>
+        <th scope="col" role="columnheader">
+          {copy("About it")}
+        </th>
+      </tr>
+    </thead>
+  );
+}
+
+/** The label's "(as calcium ascorbate)" part of a form, when it has one. */
+const AS_FORM = /\((as [^)]+)\)/;
+
+/**
+ * One row an ingredient. In a compact group (Nature Calm's vitamins and calcium, November 26,
+ * 2026) a form the label gives as "Vitamin C (as calcium ascorbate)" is said after the name, "as
+ * calcium ascorbate", in place of a third line that repeated the name ("On the label: Vitamin C
+ * (as calcium ascorbate)"); every row says the same, in two lines in place of three.
+ */
+function IngredientRows({
+  items,
+  compact = false,
+}: {
+  items: ProductIngredient[];
+  compact?: boolean;
+}) {
+  const copy = useCopy();
+  return items.map((item) => {
+    const as = compact ? AS_FORM.exec(item.form)?.[1] : undefined;
+    return (
+      <tr key={item.key} role="row">
+        <td className={styles.amount} role="cell">
+          {item.amount.toLocaleString("en-US")}
+          <span className={styles.unit}> {item.unit}</span>
+        </td>
+        <th scope="row" role="rowheader" className={styles.ingredient}>
+          {copy(item.name)}
+          {as ? (
+            <>
+              {" "}
+              <span className={groups.as}>{as}</span>
+            </>
+          ) : null}
+        </th>
+        <td className={styles.about} role="cell">
+          {item.role ? <span className={styles.role}>{copy(item.role)}</span> : null}
+          {item.form !== item.name && !as ? (
+            <span className={styles.form}>
+              {copy("On the label: {form}", { form: copy(item.form) })}
+            </span>
+          ) : null}
+        </td>
+      </tr>
+    );
+  });
+}
+
+/**
+ * The ingredients in groups (Nature Calm, November 26, 2026): what the amounts are per, once, right
+ * under the chapter's heading, then each group under its own small heading, one table each (named
+ * by its heading). A compact group's rows are smaller, so the group before it leads; with a summary
+ * the group names its ingredients in one line and its rows open under "Show their amounts" (a
+ * <details>: no script needed, and closed it keeps the chapter about two screens on a computer).
+ */
+function IngredientGroups({ product }: { product: InkProduct }) {
+  const copy = useCopy();
+  const byKey = new Map(product.ingredients.map((item) => [item.key, item]));
+  return (
+    <div className={groups.groups} data-ingredient-groups="">
+      <p className={groups.serving}>{copy(product.notes.label)}</p>
+      {(product.ingredientGroups ?? []).map((group, index) => {
+        const id = `${titleId("inside")}-group-${index + 1}`;
+        const items = group.keys.flatMap((key) => byKey.get(key) ?? []);
+        const table = (
+          <table
+            className={`${styles.ingredients} ${group.compact ? groups.compact : ""}`}
+            role="table"
+            aria-labelledby={id}
+          >
+            <ColumnHeads />
+            <tbody role="rowgroup">
+              <IngredientRows items={items} compact={group.compact} />
+            </tbody>
+          </table>
+        );
+        return (
+          <section
+            key={group.title}
+            className={groups.group}
+            aria-labelledby={id}
+            data-ingredient-group={group.compact ? "compact" : "full"}
+          >
+            <h3 id={id} className={groups.title}>
+              {copy(group.title)}
+            </h3>
+            {group.summary ? (
+              <>
+                <p className={groups.summary}>{copy(group.summary)}</p>
+                <details className={groups.more} data-ingredient-more="">
+                  <summary className={`${base.pill} ${base.pillGhost} ${groups.show}`}>
+                    <span className={groups.whenClosed}>{copy("Show their amounts")}</span>
+                    <span className={groups.whenOpen}>{copy("Hide their amounts")}</span>
+                  </summary>
+                  {table}
+                </details>
+              </>
+            ) : (
+              table
+            )}
+          </section>
+        );
+      })}
+    </div>
   );
 }
 

@@ -68,19 +68,19 @@ export const questionsArt = {
     },
   },
   natureCalm: {
-    take: { src: "/images/products/nature-calm/ink/q-take-v2.webp", width: 1200, height: 800 },
-    month: { src: "/images/products/nature-calm/ink/q-month-v2.webp", width: 1200, height: 800 },
+    made: { src: "/images/products/nature-calm/ink/q-made-v2.webp", width: 1200, height: 800 },
     capsule: {
       src: "/images/products/nature-calm/ink/q-capsule-v2.webp",
       width: 1200,
       height: 800,
     },
     studied: {
-      src: "/images/products/nature-calm/ink/q-studied-v2.webp",
+      src: "/images/products/nature-calm/ink/q-studied-v3.webp",
       width: 1200,
       height: 800,
     },
     doctor: { src: "/images/products/nature-calm/ink/q-doctor-v2.webp", width: 1200, height: 800 },
+    refund: { src: "/images/products/nature-calm/ink/q-refund-v2.webp", width: 1200, height: 800 },
   },
   turmerific: {
     take: { src: "/images/products/turmerific/ink/q-take-v2.webp", width: 1200, height: 800 },
