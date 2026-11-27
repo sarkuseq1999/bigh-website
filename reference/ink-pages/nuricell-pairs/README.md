@@ -6,6 +6,18 @@ California ranch, C a gold trail map): `../mockups/nuricell-pairs/index.html`, a
 `H9XUk1ya3vXH7Ei7WvghnL`. Mo picked **B**. Built page recorded: `../mockups/nuricell-pairs/built.html`,
 artifact `S6d2aNgCzBhZMUHdoQQebb`.
 
+## In colour (November 26, 2026)
+
+On Mo's goal of November 26, 2026 (the NuriCell page superb) the three scenes were repainted in
+California colour, compositions kept: `../nuricell/paint_colour.sh` (`stove-a`, `windmill-a`,
+`rider-a`, then `windmill-nowheel-a`, an edit of the colour windmill), prompts in
+`../nuricell/prompts/<key>-colour.txt`, takes in `../nuricell/originals/<key>-colour-a.png`.
+`build_nuricell_pairs.py` builds from those (`pair-*-v2.webp`). In colour the grass, the
+firewood and the saddle leather are warm too, so the gold leaf is looked for only inside each
+scene's own boxes (`GOLD`); the wheel's half over the tower is its clean half turned half way
+round (`CLEAN_FROM`), since the two colour takes paint the tower's head a little differently.
+The grey takes below stay here; they no longer ship.
+
 ## Pictures
 
 All by Codex on Mo's ChatGPT plan (`codex exec`, the crane style reference), no paid credits.

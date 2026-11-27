@@ -114,6 +114,26 @@
   }
 }
 
+/* 6. The redwood round's gold ring lies round the middle of its painting. On the kit's own range
+   (ink.module.css, .gold: cover 18% to 84%) the band of light stood on it just as the round rested
+   in the middle of the window; on the colour round's salmon heartwood (November 26, 2026) that
+   washed the ring to a pale cream that read as a ring gone missing. Here the light crosses the ring
+   as the round comes up and has left it before the round is centred, so at rest the ring is plain
+   gold (as About's oak and sequoia: circle.module.css). Browsers without scroll-driven animation
+   get no band at all: the kit's timed one would turn the ring pale every few breaths. The span
+   after the picture is the kit's gold layer (ink-chapter.tsx). */
+@supports (animation-timeline: view()) {
+  .nuricell[data-look="ink"] [data-chapter="daily"] [data-picture] img + span {
+    animation-range: cover 22% cover 52%;
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .nuricell[data-look="ink"] [data-chapter="daily"] [data-picture] img + span {
+    animation: none;
+  }
+}
+
 @media (min-width: 960px) {
   /* The words take the left, at the template's width (6 : 5); the painting the right (the lantern,
      Dr. Liu, and since October 27, 2026 the redwood round of "The same formula for about 20 years"). */

@@ -1,10 +1,14 @@
 """Build the moving gold of NuriCell's "What's inside" chapter (Mo picked 1A, October 26, 2026;
 mockups reference/ink-pages/mockups/nuricell-inside/).
 
-From the shipped capsule painting (capsule-v1.webp, made by build_nuricell.py, paper divided out so
-white is paper) this cuts:
-- capsule-ink-v1.webp: the painting with its gold leaf taken out (the two capsule halves, the four
-  heaps and their ground), the same size, so it lies exactly where the painting lies;
+From the October capsule painting (capsule-v1.webp, made by build_nuricell.py, paper divided out so
+white is paper) this cuts the leaf, and it lays the opened capsule under it:
+- capsule-open-v1.webp: the opened capsule alone, the size of the October painting, so the leaf
+  lies over it where it lay over the old one. No powder since November 26, 2026: the October
+  painting's four heaps of white powder between the halves read as drugs (Mo said so of the pairs'
+  heaps on October 27, and powder left every question painting on November 17-18). A Codex
+  watercolour (originals/capsule-open-colour-b.png, prompts/capsule-open-colour.txt): one white
+  capsule pulled open, its two empty halves side by side, the leaf rising from between them;
 - capsule-leaf-v1.webp: every flake of the leaf (connected pieces of gold), packed on one sheet in
   three bands, as painted, catching the light (brighter) and turned away (darker), so the page can
   draw each flake on its own and fade between them as it turns;
@@ -35,9 +39,14 @@ TS = REPO / "src/components/product/ink/nuricell-gold.ts"
 V = "v1"
 # The bands of the leaf sheet: as painted, catching the light, turned away.
 LIGHT = (1.0, 1.42, 0.8)
-# Each heap's tip in the shipped painting (fractions of its width and height), left to right:
-# where the leaf rises from.
-TIPS = [[0.335, 0.86], [0.47, 0.865], [0.625, 0.89], [0.717, 0.91]]
+# Where the leaf rises from (fractions of the painting's width and height), left to right: the
+# body's open mouth, the gap between the halves, the cap's open mouth. (Until November 26, 2026:
+# the four powder heaps' tips.)
+TIPS = [[0.415, 0.875], [0.5, 0.885], [0.585, 0.875]]
+# The opened capsule (Codex, capsule-open-colour-b): how much of the painting's width its two
+# halves span, and where its lowest paint sits (a fraction of the height).
+OPEN_TAKE = "capsule-open-colour-b"
+OPEN_SPAN, OPEN_FOOT = 0.6, 0.955
 
 
 def unmultiplied(c, a):
@@ -51,6 +60,35 @@ def save(arr, name, lossless=False):
     Image.fromarray(arr.astype(np.uint8), mode).save(path, "WEBP", quality=90, method=6, lossless=lossless)
     print(f"{path.relative_to(REPO)}  {arr.shape[1]}x{arr.shape[0]}  {path.stat().st_size // 1024} KB")
     return f"{URL}/{name}-{V}.webp"
+
+
+def opened(W, H):
+    """The opened capsule on a white sheet W x H: its paper divided out (the 75th percentile of its
+    border) and lifted to white, cut to its paint, scaled to OPEN_SPAN of the width, centred, its
+    lowest paint at OPEN_FOOT; edges faded so nothing square shows when it multiplies onto the page."""
+    im = np.asarray(Image.open(HERE / "originals" / f"{OPEN_TAKE}.png").convert("RGB")).astype(np.float32)
+    h, w = im.shape[:2]
+    b = max(8, int(min(h, w) * 0.03))
+    border = np.concatenate([im[:b].reshape(-1, 3), im[-b:].reshape(-1, 3), im[:, :b].reshape(-1, 3), im[:, -b:].reshape(-1, 3)])
+    flat = np.clip(im / np.percentile(border, 75, axis=0) * 255.0, 0, 255)
+    flat = np.where(flat <= 200, flat, 200 + (flat - 200) * 55.0 / 46.0).clip(0, 255)  # 246 and up: white
+    paint = cv2.GaussianBlur(flat.min(axis=2), (0, 0), 6) < 240
+    ys, xs = np.nonzero(paint)
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    pad = int(0.04 * (x1 - x0))
+    cut = flat[max(0, y0 - pad) : y1 + pad, max(0, x0 - pad) : x1 + pad]
+    k = OPEN_SPAN * W / (x1 - x0)
+    cut = cv2.resize(cut, (round(cut.shape[1] * k), round(cut.shape[0] * k)), interpolation=cv2.INTER_AREA)
+    ch, cw = cut.shape[:2]
+    fy = np.clip(np.minimum(np.arange(ch), np.arange(ch)[::-1]) / (pad * k), 0, 1)
+    fx = np.clip(np.minimum(np.arange(cw), np.arange(cw)[::-1]) / (pad * k), 0, 1)
+    cut = 255 - (255 - cut) * np.minimum.outer(fy, fx)[..., None]
+    sheet = np.full((H, W, 3), 255.0, np.float32)
+    left = (W - cw) // 2
+    top = round(OPEN_FOOT * H - (ch - pad * k))
+    sheet[top : top + ch, left : left + cw] = cut
+    print(f"capsule-open: {cw}x{ch} at ({left}, {top}) on {W}x{H}")
+    return sheet
 
 
 def leaf():
@@ -70,10 +108,8 @@ def leaf():
     cv2.drawContours(filled, contours, -1, 1, thickness=-1)  # pale highlights inside a flake
     alpha = np.maximum(soft, cv2.erode(filled, np.ones((2, 2), np.uint8)).astype(np.float32))
 
-    # The painting without its leaf: every gold pixel and a 2px ring back to paper.
-    ink = img.copy()
-    ink[cv2.dilate(((alpha > 0.04) * 255).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0] = 255
-    ink_url = save(ink, "capsule-ink")
+    # Under the leaf: the opened capsule (the October painting's halves and heaps no longer ship).
+    ink_url = save(opened(W, H), "capsule-open")
     gold_url = save(np.dstack([unmultiplied(img, alpha), alpha * 255]), "capsule-gold")
 
     # The flakes, biggest first.
@@ -128,8 +164,8 @@ def write_ts(art):
         "// the script and run it again. The moving gold of NuriCell's What's inside chapter (October 26,",
         "// 2026). capsule.leaf: one sheet of every flake in three bands (as painted, lit, turned away),",
         "// `band` px apart. capsule.flakes, biggest first: [x, y, w, h] on the sheet (px), then [left, top,",
-        "// width, height] in the painting (fractions). capsule.tips: the heaps' tips, left to right",
-        "// (fractions).",
+        "// width, height] in the painting (fractions). capsule.tips: where the leaf rises from, left to",
+        "// right (fractions): the opened capsule's two mouths and the gap between them.",
         "",
     ]
     TS.write_text("\n".join(head) + f"export const nuricellGold = {json.dumps(art)} as const;\n", encoding="utf-8", newline="\n")

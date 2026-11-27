@@ -140,6 +140,14 @@ const nuricell: ProductPage = {
         "The capsule is vegetarian: hypromellose, with titanium dioxide for its white color. The other ingredients are rice flour, silicon dioxide and magnesium stearate.",
       art: questionsArt.nuricell.capsule,
     },
+    // Where it is made: Mo confirmed on September 25, 2026 that BiGH's products are made in
+    // California by a GMP-certified maker (about-content.ts says it the same way).
+    {
+      question: "Where is NuriCell made?",
+      answer:
+        "In California, by a GMP-certified manufacturer. GMP means Good Manufacturing Practice: the rules for making supplements with care.",
+      art: questionsArt.nuricell.made,
+    },
     {
       question: "Has NuriCell itself been tested in a clinical trial?",
       answer:
@@ -155,6 +163,14 @@ const nuricell: ProductPage = {
       question: "Can I take NuriCell during pregnancy?",
       answer: "No. The label advises not to take it if you are pregnant or breastfeeding.",
       art: questionsArt.nuricell.pregnancy,
+    },
+    // The 45 days as the returns page and the Support page state them (legal-content.ts,
+    // support-content.ts): a full refund, no questions asked; shipping costs are not refunded.
+    {
+      question: "What if NuriCell isn’t right for me?",
+      answer:
+        "You have 45 days to decide. If it isn’t right for you, send it back for a full refund, no questions asked. Shipping costs aren’t refunded.",
+      art: questionsArt.nuricell.refund,
     },
   ],
   caution:
@@ -207,11 +223,13 @@ const nuricell: ProductPage = {
     why: {
       unlit: nuricellArt.lanternUnlit,
       lit: nuricellArt.lanternLit,
-      alt: "A lighthouse on the California coast whose light comes on, painted in ink",
+      alt: "A lighthouse on the California coast whose light comes on, painted in watercolor",
     },
+    // The capsule pulled open, gold leaf rising from between its halves: no powder heaps since
+    // November 26, 2026 (they read as drugs; nuricell-gold.ts carries the picture and the leaf).
     inside: {
       ...nuricellArt.capsule,
-      alt: "An opened capsule with its four powders in a row and gold sparks rising, painted in ink",
+      alt: "A white capsule pulled open, flakes of gold leaf rising from between its two halves, painted in watercolor",
     },
     research: {
       ...nuricellArt.books,
@@ -224,7 +242,7 @@ const nuricell: ProductPage = {
     daily: {
       picture: {
         ...nuricellArt.rings,
-        alt: "The cut end of a young redwood log, one ring about 20 years in from the bark laid in gold leaf, painted in ink",
+        alt: "The cut end of a young redwood log, one ring about 20 years in from the bark laid in gold leaf, painted in watercolor",
       },
       story: {
         title: "The same formula for about 20 years.",
@@ -232,8 +250,17 @@ const nuricell: ProductPage = {
         note: "The gold ring is about 20 years ago. Each ring outside it is a year with the same four: acetyl-L-carnitine, creatine, alpha-lipoic acid and choline.",
       },
     },
-    buy: { stroke: nuricellArt.stroke },
+    // The real bottle in a patch of the opening's bluff, dry grass and poppies (November 26, 2026):
+    // the black brush stroke under it was the page's last heavy ink.
+    buy: {
+      scene: {
+        ...nuricellArt.scene,
+        alt: "Dry summer grass and California poppies, painted in watercolor",
+      },
+    },
     supply: nuricellArt.capsulePair,
+    // The 45 days and the refund again at the page's last Add to cart (November 26, 2026).
+    buyPromise: true,
   },
 };
 

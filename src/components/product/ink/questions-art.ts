@@ -7,6 +7,7 @@ export const questionsArt = {
     take: { src: "/images/products/nuricell/ink/q-take-v2.webp", width: 1200, height: 800 },
     month: { src: "/images/products/nuricell/ink/q-month-v2.webp", width: 1200, height: 800 },
     capsule: { src: "/images/products/nuricell/ink/q-capsule-v2.webp", width: 1200, height: 800 },
+    made: { src: "/images/products/nuricell/ink/q-made-v2.webp", width: 1200, height: 800 },
     studied: { src: "/images/products/nuricell/ink/q-studied-v2.webp", width: 1200, height: 800 },
     doctor: { src: "/images/products/nuricell/ink/q-doctor-v2.webp", width: 1200, height: 800 },
     pregnancy: {
@@ -14,6 +15,7 @@ export const questionsArt = {
       width: 1200,
       height: 800,
     },
+    refund: { src: "/images/products/nuricell/ink/q-refund-v2.webp", width: 1200, height: 800 },
   },
   opc: {
     what: { src: "/images/products/advanced-opc/ink/q-what-v2.webp", width: 1200, height: 800 },
