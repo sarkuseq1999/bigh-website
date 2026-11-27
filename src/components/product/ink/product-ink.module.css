@@ -1391,6 +1391,12 @@
   margin: 0;
 }
 
+/* What a day costs, after the price (Green Bee Propolis): the price leads. */
+.page .rows .dayCost {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 /* On a phone the label sits over its words: beside them the words got three short lines. */
 @media (max-width: 599px) {
   .page .rows div {

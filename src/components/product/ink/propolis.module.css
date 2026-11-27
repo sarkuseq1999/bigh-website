@@ -195,9 +195,12 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   align-items: center;
-  margin: 0 0 18px;
-  padding: 0 0 14px;
-  border-bottom: 1px solid var(--line);
+  /* No rule under the two facts (November 26, 2026): the card's "45 days to decide" badge rides
+     the card's top edge and stood 5px under that rule, as if caught on it. Without it the facts
+     sit a clear step over the badge, and the block is a little shorter, so Add to cart stays
+     whole in a 1440 by 900 window. */
+  margin: 0 0 26px;
+  padding: 0;
   font-size: clamp(16px, 1.32vw, 19px);
   font-weight: 450;
   line-height: 1.3;
@@ -216,10 +219,11 @@
   position: absolute;
   left: 0;
   top: 50%;
-  width: 1.5px;
-  height: 1.4em;
+  /* A hairline, not a heavy bar: in ink at 1.5px the two facts read as two tabs. */
+  width: 1px;
+  height: 1.2em;
   translate: 0 -50%;
-  background: var(--ink);
+  background: var(--hair);
   border-radius: 1px;
 }
 
@@ -279,8 +283,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Each arrow right after its own words: at the cell's far end it stood about 30px from the
+   next chapter's number and 100px or more from its own label, so it read as the next one's. */
 .propolis .navArrow {
-  margin-left: auto;
+  margin-left: -4px;
   transition: translate 0.5s var(--ease);
 }
 
@@ -398,6 +404,14 @@
 
 .propolis[data-look="ink"] [data-chapter="inside"] [data-label-card] + p {
   margin-top: 18px;
+}
+
+/* Who stands behind it, in ink: the scientists' credit was the page's last and faintest line,
+   on a site whose promise is real scientists. */
+.propolis[data-look="ink"] [data-chapter="buy"] [data-buy-promise] + p {
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: 16px;
 }
 
 /* The promise under the buy chapter's Add to cart reads on the button's left edge, with the
@@ -625,6 +639,12 @@
   .propolis[data-look="ink"] [data-words] > :first-child {
     margin-bottom: 18px;
     font-size: 18px;
+  }
+
+  /* "Illustration" under a painting and the numbered label that starts its words are both
+     small grey lines: 46px apart they read as two labels stacked, so the words start lower. */
+  .propolis[data-look="ink"] [data-chapter]:not([data-chapter="overview"]) [data-words] {
+    padding-top: 22px;
   }
 
   .propolis[data-look="ink"] [data-chapter="inside"] table tbody {

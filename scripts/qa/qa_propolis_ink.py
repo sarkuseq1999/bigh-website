@@ -165,7 +165,7 @@ def name(browser):
                 page.locator('[data-chapter=overview] button').click()
                 check(f"{tag}: checkout remains an honest preview", page.get_by_text("Our online shop opens soon. Until then, call us at 800-919-2089 and we’ll help.", exact=True).is_visible())
             card = page.locator('[data-purchase-card]')
-            check(f"{tag}: original One bottle card restored", card.count() == 1 and card.locator('img[src*="capsule-v2.webp"]').count() == 1)
+            check(f"{tag}: original One bottle card restored", card.count() == 1 and card.locator('img[src*="capsule-v3.webp"]').count() == 1)
             check(f"{tag}: refund promise badge restored", card.locator('[data-purchase-promise] svg').count() == 1)
             checkout = page.locator('[data-chapter=overview] button')
             check(f"{tag}: centered Add to cart without arrow", checkout.locator('svg,span').count() == 0 and checkout.evaluate("e=>getComputedStyle(e).textAlign") == "center")
@@ -255,7 +255,12 @@ def chapters(browser):
                                  return d ? d.querySelector('dd').textContent.trim() : null; }""")
     cost = page.locator('[data-chapter="daily"] [data-day-cost] dt')
     shown = cost.inner_text().strip() if cost.count() == 1 else None
-    cents = round(float(price.lstrip("$")) * 100 / 60) if price else None
+    # The price row also says the day's cost since the same day ("$36 · 60¢ a day").
+    dollars = re.match(r"\$(\d+(?:\.\d+)?)", price or "")
+    cents = round(float(dollars.group(1)) * 100 / 60) if dollars else None
+    price = dollars.group(0) if dollars else None
+    beside = page.locator('[data-chapter="buy"] [data-buy-day-cost]')
+    check("chapters: the day's cost beside the price at the last button", beside.count() == 1 and f"{cents}\u00a2 a day" in beside.inner_text(), beside.inner_text() if beside.count() else "")
     check("chapters: the day's cost is the shown price over 60 days", shown == f"{cents}\u00a2", f"{shown} for {price}")
     line = page.locator('[data-chapter="daily"] [data-day-cost] dd')
     check("chapters: the day's cost names its price", line.count() == 1 and price is not None and price in line.inner_text(), line.inner_text() if line.count() else "")
@@ -264,6 +269,20 @@ def chapters(browser):
                                  const kids = [...w.children]; const at = (s) => kids.findIndex((k) => k.matches(s));
                                  return [at('dl'), at('[data-buy-promise]'), kids.length - 1]; }""")
     check("chapters: the promise under the last Add to cart, over the credit", order[0] >= 0 and order[0] < order[1] < order[2], str(order))
+    # The questions open on an answer the page has not already given (the bee allergy), not on
+    # "Take 1 capsule a day", which the daily chapter and the buy row say just above.
+    first = page.evaluate("() => document.querySelector('#questions ol > li > h3 button')?.textContent.trim()")
+    check("chapters: the questions open on the bee allergy", bool(first) and "allergic to bee products" in first, str(first))
+    # Each citation stays on one line (no "Park et" / "al. 2004.").
+    source = page.evaluate("""() => { const p = [...document.querySelectorAll('[data-chapter="why"] p')].find((e) => e.textContent.trim().startsWith('Sources:'));
+                                  return p ? p.textContent : null; }""")
+    check("chapters: no citation can break inside", bool(source) and "et\u00a0al.\u00a0" in source and "et al." not in source, str(source)[:80])
+    # The index row: each arrow stands nearer its own label than the next chapter's number.
+    arrows = page.evaluate("""() => [...document.querySelectorAll('nav[aria-label="Green Bee Propolis"] a')].map((a, i, all) => {
+                                  const kids = [...a.children].map((c) => c.getBoundingClientRect());
+                                  const next = all[i + 1] ? all[i + 1].getBoundingClientRect().left : null;
+                                  return [Math.round(kids[2].left - kids[1].right), next === null ? null : Math.round(next - kids[2].right)]; })""")
+    check("chapters: each index arrow beside its own label", bool(arrows) and all(own <= 24 and (to_next is None or to_next > own) for own, to_next in arrows), str(arrows))
     alts = page.evaluate("() => [...document.querySelectorAll('main figure img[alt]')].map(i => i.alt).filter(Boolean)")
     check("chapters: every painting described", len(alts) >= 5, "; ".join(a[:30] for a in alts))
     ctx.close()

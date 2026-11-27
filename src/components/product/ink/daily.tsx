@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Fragment, useSyncExternalStore } from "react";
 import { CountUp } from "@/components/about/count-up";
 import base from "@/components/ink/ink.module.css";
-import { formatPrice, priceOf } from "@/components/shop/shop";
+import { centsPerDay, formatCents, formatPrice, priceOf } from "@/components/shop/shop";
 import { useCopy } from "@/i18n/use-copy";
 import type { InkProduct } from "../product-types";
 import { monthPlan, titleFor } from "../template-chapters-model";
@@ -65,7 +65,7 @@ export function Daily({ product }: { product: InkProduct }) {
   const { lead, costLine, note } = product.ink.daily;
   // What one day costs, from the shop's price: whole cents under a dollar ("60¢"), else dollars.
   const price = priceOf(product.slug);
-  const cents = price !== null && plan.days > 0 ? Math.round((price * 100) / plan.days) : null;
+  const cents = centsPerDay(product.slug, plan.days);
   const numbers = [plan.perDay, plan.days, plan.total];
   const painted =
     !!sum &&
@@ -156,7 +156,7 @@ export function Daily({ product }: { product: InkProduct }) {
         <dl className={styles.factList} data-day-cost="">
           <div>
             <dt className={styles.figureNumber}>
-              {cents < 100 ? <CountUp to={cents} suffix="¢" /> : formatPrice(cents / 100)}
+              {cents < 100 ? <CountUp to={cents} suffix="¢" /> : formatCents(cents)}
             </dt>
             <dd>{copy(costLine, { price: formatPrice(price) })}</dd>
           </div>

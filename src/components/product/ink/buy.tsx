@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { contactShadow } from "@/components/home-v2/look-ink/assets";
 import base from "@/components/ink/ink.module.css";
 import { useCopy } from "@/i18n/use-copy";
-import { formatPrice, priceOf } from "@/components/shop/shop";
+import { centsPerDay, formatCents, formatPrice, priceOf } from "@/components/shop/shop";
 import { AddToCart } from "../add-to-cart";
 import type { InkProduct, InkScene } from "../product-types";
 import { CAPTIONS, InkChapter, keepTogether, titleId } from "./ink-chapter";
@@ -23,6 +23,9 @@ export function Buy({ product }: { product: InkProduct }) {
   const copy = useCopy();
   const buy = product.ink.buy;
   const price = priceOf(product.slug);
+  // What a day costs, beside the price, for a product whose daily chapter says it (Green Bee
+  // Propolis, November 26, 2026: said only in chapter 4 it was far from any button).
+  const cents = product.ink.daily.costLine ? centsPerDay(product.slug, product.serving.days) : null;
   const bottle = (
     <Image
       className={styles.buyBottle}
@@ -83,7 +86,15 @@ export function Buy({ product }: { product: InkProduct }) {
         {price !== null ? (
           <div>
             <dt>{copy("Price")}</dt>
-            <dd>{formatPrice(price)}</dd>
+            <dd>
+              {formatPrice(price)}
+              {cents !== null ? (
+                <span className={styles.dayCost} data-buy-day-cost="">
+                  {" · "}
+                  {copy("{cost} a day", { cost: formatCents(cents) })}
+                </span>
+              ) : null}
+            </dd>
           </div>
         ) : null}
       </dl>

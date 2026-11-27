@@ -110,7 +110,8 @@ const greenBeePropolis: ProductPage = {
       { figure: 7, unit: "", line: "Minutes, on average, for one bee to gather a load of resin." },
     ],
     source:
-      "Sources: Teixeira et al. 2005 (Minas Gerais); Simone-Finstrom et al. 2017; Park et al. 2004.",
+      // Each citation on one line ("Park et" / "al. 2004." read as a slip): no-break spaces.
+      "Sources: Teixeira et\u00a0al.\u00a02005 (Minas\u00a0Gerais); Simone-Finstrom et\u00a0al.\u00a02017; Park et\u00a0al.\u00a02004.",
   },
   ingredients: [
     {
@@ -146,23 +147,10 @@ const greenBeePropolis: ProductPage = {
   // says "The research". Seven is the length of `studies` (qa_propolis_ink checks the two agree).
   researchTitle: "Seven studies, in plain words.",
   people: [],
+  // The order (November 26, 2026): the questions open on their first answer, and "Take 1
+  // capsule a day" is already said three times above them, so they open on what the page has
+  // not said yet (the bee allergy, the trial), and end on the two practical ones.
   faq: [
-    {
-      question: "How do I take Green Bee Propolis?",
-      answer: "Take 1 capsule a day, or as your healthcare professional advises.",
-      art: questionsArt.propolis.take,
-    },
-    {
-      question: "How long does one bottle last?",
-      answer: "Each bottle holds 60 vegetarian capsules: a 60-day supply at 1 capsule a day.",
-      art: questionsArt.propolis.month,
-    },
-    {
-      question: "What is the capsule made of?",
-      answer:
-        "The capsule is vegetarian: hypromellose, which is made from plant cellulose, with titanium dioxide and yellow iron oxide for its color. The other ingredients are rice flour, silicon dioxide and magnesium stearate.",
-      art: questionsArt.propolis.capsule,
-    },
     {
       question: "I’m allergic to bee products. Can I take it?",
       answer:
@@ -176,9 +164,25 @@ const greenBeePropolis: ProductPage = {
       art: questionsArt.propolis.studied,
     },
     {
+      question: "What is the capsule made of?",
+      answer:
+        "The capsule is vegetarian: hypromellose, which is made from plant cellulose, with titanium dioxide and yellow iron oxide for its color. The other ingredients are rice flour, silicon dioxide and magnesium stearate.",
+      art: questionsArt.propolis.capsule,
+    },
+    {
       question: "Can I take it during pregnancy?",
       answer: "No. The label advises not to take it if you are pregnant or breastfeeding.",
       art: questionsArt.propolis.pregnancy,
+    },
+    {
+      question: "How do I take Green Bee Propolis?",
+      answer: "Take 1 capsule a day, or as your healthcare professional advises.",
+      art: questionsArt.propolis.take,
+    },
+    {
+      question: "How long does one bottle last?",
+      answer: "Each bottle holds 60 vegetarian capsules: a 60-day supply at 1 capsule a day.",
+      art: questionsArt.propolis.month,
     },
   ],
   caution:

@@ -23,7 +23,7 @@ Buy: the painted scene Mo picked (round 7 A) with its painted bottle taken out b
 redrawn). `bottle` is where it stands, `front` the painting's lowest share laid again in front of it.
 
 What's inside: the dish of raw green propolis and its capsule, a Codex colour take since November
-26, 2026 (resin-colour-b; the opening card's pale capsule is still cut from October's take).
+26, 2026 (resin-colour-b); the opening card's capsule is cut from it, yellow (Mo, the same day).
 
 usage: python -X utf8 reference/ink-pages/propolis/build_propolis.py [--only=resin]
 """
@@ -50,8 +50,9 @@ TS = REPO / "src/components/product/ink/propolis-art.ts"
 V = "v1"
 # The Buy scene was cut again after the first preview (October 14: the bigger bottle).
 SCENE_V = "v2"
-# The card's capsule went pale after going live (October 16).
-CAPSULE_V = "v2"
+# The card's capsule went pale after going live (October 16, v2); yellow, as the real capsule
+# is, on Mo's "Yes, yellow" (November 26, 2026, v3).
+CAPSULE_V = "v3"
 # The colour takes (Codex, no gpt25- prefix; paint_colour.sh).
 HIVE_TAKE, HIVEOPEN_TAKE = "hive-colour-a", "hiveopen-colour-a"
 SPECIMEN_TAKE, MUG_TAKE = "specimen-colour-a", "mug-colour-a"
@@ -219,7 +220,8 @@ def capsule_mask(shape):
 
 def resin_october():
     """October's take (grey ink, a white capsule) and where its capsule lies: the opening card's
-    pale capsule is still cut from it (supply())."""
+    pale capsule (capsule-v2, live until November 26, 2026) was cut from it by supply(). Kept as
+    the record of that picture; nothing calls it now."""
     flat = bd.feathered(bd.levelled(cropped("resin")), EDGE)
     flat = flat.resize((1100, round(flat.height * 1100 / flat.width)), Image.LANCZOS)
     return flat, capsule_mask(np.asarray(flat).shape)
@@ -248,11 +250,38 @@ def resin():
     assert x > others, "the capsule's island is not clear of the dish: look at the gold mask"
     mask[..., 3][lab == capsule] = 0
     mask[..., 3][y : y + h, x : x + w] = 0
+    # The capsule's box on the shipped picture (the mask is 1000 wide, the picture 1100).
+    k = flat.width / mask.shape[1]
+    box = (round(x * k), round(y * k), round((x + w) * k), round((y + h) * k))
     Image.fromarray(mask, "RGBA").save(path, "WEBP", quality=80, method=6)
     left = float((mask[..., 3] > 128).mean())
     print(f"resin: capsule ({x},{y} {w}x{h} of {mask.shape[1]}x{mask.shape[0]}) out of the light mask; gold {left:.1%}")
     art["gold"] = f"{URL}/{name}-gold.webp"
-    return art
+    return art, flat, box
+
+
+def supply_yellow(resin_img, box, pad=10, fade=14):
+    """The opening's "One bottle" card: the capsule as the dish painting shows it, yellow like the
+    real one (yellow iron oxide on the label; Mo, November 26, 2026: "Yes, yellow", over the pale
+    capsule he had picked on October 16 "for now"). Cut from the colour take with a little paper
+    round it, its edge faded to paper so no box shows, then ink on a clear ground as supply() makes
+    it (over the paper it draws as a multiplied painting would)."""
+    x0, y0, x1, y1 = box
+    a = np.asarray(resin_img.crop((x0 - pad, y0 - pad, x1 + pad, y1 + pad))).astype(np.float32)
+    h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    edge = np.clip(np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)) / fade, 0, 1)[..., None]
+    a = a * edge + 255 * (1 - edge)
+    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    img = img.resize((150, round(img.height * 150 / img.width)), Image.LANCZOS)
+    rgb = np.asarray(img).astype(np.float32)
+    alpha = np.clip(255 - rgb.min(axis=2), 0, 255)
+    colour = np.where(alpha[..., None] > 0, 255 - (255 - rgb) * 255 / np.maximum(alpha[..., None], 1), 255)
+    rgba = np.dstack([np.clip(colour, 0, 255), alpha]).astype(np.uint8)
+    path = OUT / f"capsule-{CAPSULE_V}.webp"
+    Image.fromarray(rgba, "RGBA").save(path, "WEBP", quality=90, method=6)
+    print(f"{path.relative_to(REPO)}  {img.width}x{img.height}")
+    return {"src": f"{URL}/capsule-{CAPSULE_V}.webp", "width": img.width, "height": img.height}
 
 
 def supply(resin_img, mask):
@@ -374,15 +403,18 @@ def write_ts(art):
 
 
 def only_resin():
-    """--only=resin: the dish alone, its entry replaced in the generated file. The other pictures
-    are live under their names; building them again could change their bytes under the same URL."""
+    """--only=resin: the dish and the card's capsule cut from it, their entries replaced in the
+    generated file. The other pictures are live under their names; building them again could change
+    their bytes under the same URL."""
     import re
 
-    art = resin()
+    art, flat, box = resin()
+    capsule = supply_yellow(flat, box)
     text = TS.read_text(encoding="utf-8")
-    block = "resin: " + json.dumps(art, indent=2) + ","
-    text, count = re.subn(r"resin: \{.*?\},", lambda _: block, text, count=1, flags=re.S)
-    assert count == 1, "no resin entry in propolis-art.ts"
+    for key, value in (("resin", art), ("capsule", capsule)):
+        block = f"{key}: " + json.dumps(value, indent=2) + ","
+        text, count = re.subn(key + r": \{.*?\},", lambda _: block, text, count=1, flags=re.S)
+        assert count == 1, f"no {key} entry in propolis-art.ts"
     TS.write_text(text, encoding="utf-8", newline="\n")
     prettier = REPO / "node_modules/prettier/bin/prettier.cjs"
     subprocess.run(["node", str(prettier), "--write", str(TS)], cwd=REPO, check=True, capture_output=True)
@@ -394,14 +426,14 @@ if __name__ == "__main__":
         only_resin()
         sys.exit(0)
     unlit, lit, spread = hive()
-    resin_img, mask = resin_october()
+    resin_art, resin_img, capsule_box = resin()
     write_ts(
         {
             "hiveOpen": unlit,
             "hiveGold": lit,
             "hiveSpread": spread,
-            "resin": resin(),
-            "capsule": supply(resin_img, mask),
+            "resin": resin_art,
+            "capsule": supply_yellow(resin_img, capsule_box),
             "specimen": finish(codex_cropped(SPECIMEN_TAKE), "specimen-colour", 1100),
             "mug": mug(),
             "scene": scene(),
