@@ -33,6 +33,40 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   up in `docs/DESIGN-DECISIONS.md` (Propolis, round three), are shared with the other product
   pages or are Mo's taste.
 
+- **Turmerific, ready for launch, November 26, 2026 (Claude Code; on branch
+  `turmerific-superb`, built in a scratch worktree because the NuriCell, Advanced OPC and Nature
+  Calm sessions were working in this folder at the same time; NOT merged into `studio`, NOT
+  pushed: waiting for Mo's yes).** Mo's goal: the page ready to go live, its "aesthetic,
+  content, marketing, UI, design ... superb" (Add to cart comes later). Claude photographed every
+  screen like a visitor (1440 and 390 px; `reference/ink-pages/mockups/turmerific-superb/`) and
+  scored the live page: opening 9, Why 8.5, inside 6.5, research 7, daily 7, buy 8.5, questions
+  7.5. Changed (details in `docs/DESIGN-DECISIONS.md`, "Turmerific, ready for launch"): the
+  label card in "What's inside"; "Six studies, in plain words."; the daily chapter's lead in ink;
+  the 45 days under the last Add to cart; two new questions (where it is made, what if it isn't
+  right) with new Codex paintings; the trial answer starts "No."; the take answer adds 500 mg per
+  capsule; the chapter lines on their heading's edge (a 22px leftover indent, scoped to
+  Turmerific: **Advanced OPC and Nature Calm still have it**); a copy editor's pass with facts
+  checked against PubMed (the 2015 study's note in `research-data.ts`, shared with the homepage
+  and Science, now gives its 400 mg dose). New strings m745-m749 (draft translations, written
+  after m744 by `reference/ink-pages/turmerific/translations_superb.py`, so they never collide
+  with other pages' new keys) and m511 updated. Built site (`npm run build` + `next start`),
+  sequentially: `qa_turmerific_ink` 277/277 (the new `launch` checks fail on the live page, 10
+  of them, and pass on the build), `qa_home_ink` 291/291, `qa_nav` 326/326, `qa_science_ink`
+  943/943; lint, type-check and prettier (changed files) clean. Claude's score after: 8.5 (the
+  plain glass of water, 7.5, is now the weakest picture; left as approved). Review page:
+  https://claude.ai/artifact/SGWgPqfPamtC7z9W1UL97r
+  (`reference/ink-pages/mockups/turmerific-superb/review/`).
+  The branch is rebased on the live `main` (`4fb4008f`: Green Bee Propolis's launch pass and
+  NuriCell's color pass), so it is a fast-forward of `main` with only Turmerific's work; the
+  regenerated `questions-art.ts` and catalogs match the scripts (no duplicate keys); the four
+  suites, lint and type-check were run again on that rebased build, all green.
+  **Waiting on Mo:** the trial answer's plain "No." (same question on the other pages); what
+  the product is for (label claims, his lawyer); the liver answer stays out (his research); the
+  push. To go live on his yes: `git fetch`; if `main` has not moved, `git push origin
+turmerific-superb:main` (else rebase again, rebuild, re-run the four suites first); then move
+  the demo alias, run the public checks, write `docs/public-demo.md`, and merge `origin/main`
+  into `studio`.
+
 - **Advanced OPC Formula, ready for launch, November 26-27, 2026 (Claude Code; pushed to `main`
   on Mo's "Yes, push it" of November 27; the deployment, the demo alias and the public checks are
   in [the public demo log](public-demo.md)).** Mo's goal: the page ready to go live, its

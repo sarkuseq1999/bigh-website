@@ -58,7 +58,12 @@ PRODUCTS = {
         ["take", "month", "capsule", "bees", "studied", "pregnancy"],
     ),
     "nature-calm": ("nature-calm", ["take", "month", "capsule", "studied", "doctor"]),
-    "turmerific": ("turmerific", ["take", "month", "part", "studied", "doctor"]),
+    # Turmerific's two new questions (November 26, 2026: where it is made, and the 45 days to
+    # decide), painted in colour from the start (paint_turmerific_new.sh; takes `a` kept).
+    "turmerific": (
+        "turmerific",
+        ["take", "month", "part", "made", "studied", "doctor", "refund"],
+    ),
 }
 
 

@@ -86,7 +86,9 @@ export const questionsArt = {
     take: { src: "/images/products/turmerific/ink/q-take-v2.webp", width: 1200, height: 800 },
     month: { src: "/images/products/turmerific/ink/q-month-v2.webp", width: 1200, height: 800 },
     part: { src: "/images/products/turmerific/ink/q-part-v2.webp", width: 1200, height: 800 },
+    made: { src: "/images/products/turmerific/ink/q-made-v2.webp", width: 1200, height: 800 },
     studied: { src: "/images/products/turmerific/ink/q-studied-v2.webp", width: 1200, height: 800 },
     doctor: { src: "/images/products/turmerific/ink/q-doctor-v2.webp", width: 1200, height: 800 },
+    refund: { src: "/images/products/turmerific/ink/q-refund-v2.webp", width: 1200, height: 800 },
   },
 } as const;
