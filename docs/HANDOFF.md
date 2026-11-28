@@ -32,9 +32,14 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   (`86d3269b`: the catalogs are main's plus m1291 and m1292) and the rebuilt site checked a third
   time, `qa_turmerific_ink` first on a fresh server: 278/278, `qa_propolis_ink` 369/369,
   `qa_nature_calm_ink` 342/342, `qa_opc_ink` 331/331, `qa_nuricell_ink` 715/715, `qa_home_ink`
-  291/291, `qa_nav` 326/326. **To go live on Mo's yes:** `git fetch`; if `main` is still
-  `fb7d605b`, push the tested merge (`86d3269b` or a docs-only descendant) to `main`; else merge,
-  rebuild and re-check first. Review page, round three on top:
+  291/291, `qa_nav` 326/326. A fifth fix after that (`5d138ed7`, Propolis's data file only):
+  "Why green propolis" now says why it is green and how it differs (poplar buds in Europe; the
+  young, still green shoot tips of alecrim here: Salatino et al. 2005, PubMed 15841276, full
+  text read, named in the chapter's sources; artepillin C "a plant compound"); no health
+  statement added. Rebuilt and checked: `qa_propolis_ink` 370/370, `qa_home_ink` 291/291,
+  `qa_nav` 326/326; looked at on a desktop and a phone. **To go live on Mo's yes:** `git fetch`;
+  if `main` is still `fb7d605b`, push `5d138ed7` (or a docs-only descendant) to `main`; else
+  merge, rebuild and re-check first. Review page, round three on top:
   https://claude.ai/artifact/HdLSFbT4zufvpUDxfvRLs6. **Waiting on Mo:** the lawyer's answer
   on what the page may say the product is for; (1) the scientists' credit under the opening's
   first Add to cart; (2) the trial answer's plain "No" (all five pages); (3) the 2021 study line
