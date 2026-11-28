@@ -16,7 +16,8 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   reviews in a row read "one ingredient" over the "Other ingredients" card as a slip;
   **Turmerific has the same heading over its own other ingredients: its session's call**); the
   opening card says "1 capsule a day" (`serving.perDay`; "1 a day" sat under "$36" on a
-  desktop; the other four cards still say "2 a day" and the like under their prices); the
+  desktop; the other four cards still put a bare count under their prices: "2 a day", "1 to 2 a
+  day"); the
   ingredient's line lost its second sentence (the Why chapter's last line turned round); the
   2016 and 2018 trials name their amounts (900 and 830 mg a day, checked on PubMed and the
   American Botanical Council's summary) beside one capsule's 200 mg. New strings m1291 and m1292
@@ -27,7 +28,13 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   (`shoot_round3.py`). Then Turmerific's release (`main` `046c02ff`, another session) was merged
   in (`0200dd6d`) and the rebuilt site checked again, sequentially: `qa_propolis_ink` 369/369,
   `qa_turmerific_ink` 278/278, `qa_opc_ink` 331/331, `qa_nuricell_ink` 715/715, `qa_home_ink`
-  291/291, `qa_nav` 326/326. Review page, round three on top:
+  291/291, `qa_nav` 326/326. Then Nature Calm's release (`main` `fb7d605b`) was merged in too
+  (`86d3269b`: the catalogs are main's plus m1291 and m1292) and the rebuilt site checked a third
+  time, `qa_turmerific_ink` first on a fresh server: 278/278, `qa_propolis_ink` 369/369,
+  `qa_nature_calm_ink` 342/342, `qa_opc_ink` 331/331, `qa_nuricell_ink` 715/715, `qa_home_ink`
+  291/291, `qa_nav` 326/326. **To go live on Mo's yes:** `git fetch`; if `main` is still
+  `fb7d605b`, push the tested merge (`86d3269b` or a docs-only descendant) to `main`; else merge,
+  rebuild and re-check first. Review page, round three on top:
   https://claude.ai/artifact/HdLSFbT4zufvpUDxfvRLs6. **Waiting on Mo:** the lawyer's answer
   on what the page may say the product is for; (1) the scientists' credit under the opening's
   first Add to cart; (2) the trial answer's plain "No" (all five pages); (3) the 2021 study line
