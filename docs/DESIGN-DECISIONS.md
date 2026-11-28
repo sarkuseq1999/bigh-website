@@ -516,7 +516,8 @@ These sit on top of `DESIGN.md`.
   `green-bee-propolis.ts`, `inside.tsx`, `daily.tsx`, `buy.tsx`, `propolis.module.css`;
   picture `build_propolis.py --only=resin` (Codex take `resin-colour-b`); before and after
   `reference/ink-pages/mockups/propolis-superb/`.
-  **Round two, the same day (built locally; Mo has not seen it yet).** Round one went live on
+  **Round two, the same day (live since November 27, 2026, on Mo's second "Push it live"; he
+  has not yet said what he thinks of it).** Round one went live on
   Mo's "Push it live". An independent reviewer then scored the live page 7.5 and listed small
   flaws; fixed: no rule under the opening's two facts (the "45 days" badge sat 5px under it) and
   a hairline between them, not a heavy bar; each index arrow right after its own label; "60¢ a
@@ -528,6 +529,36 @@ These sit on top of `DESIGN.md`.
   capsule was his October 16 pick "for now". `capsule-v3`, cut from the colour dish painting.
   Still Mo's: a credit line under the opening's first Add to cart, a study line to close "Why
   green propolis", the trial answer's plain "No".
+  **Round three, November 27, 2026 (built locally, not live; Mo has not seen it).** A second
+  outside reviewer (a subagent given only the 27 live screens, `DESIGN.md`, `PRODUCT.md` and the
+  page's content file) scored the live page 7 overall: aesthetic 8, UI 8, design 7.5, content
+  6.5, marketing 6. Its verdict: the page looks like an 8, but a first-time visitor finishes it
+  without learning why anyone takes propolis. That gap is the one already waiting for Mo's
+  lawyer (the label's "Supports immune system\*" line; two of the three human trials were in
+  people with a condition), so it is not something a design change can settle. Five word fixes
+  it was right about, Propolis only: (0) "Why green propolis" answers its own title: it said how
+  bees make propolis, never why this one is green or how it differs. Now: in Europe the resin
+  comes mostly from poplar buds; in Minas Gerais bees take the young, still green shoot tips of
+  alecrim-do-campo, which is why this propolis is green (Salatino et al. 2005, PubMed 15841276,
+  full text read; named in the chapter's sources); artepillin C is "a plant compound" the one
+  time it is introduced. No health statement is added. (1) the heading says "Inside every
+  capsule, one main ingredient." (`insideTitle`): "one ingredient" stood right over the card
+  that lists rice flour and the rest, and three reviews in a row read it as a slip; Turmerific
+  keeps "one ingredient" (its session's to decide); "main", not "active", which is a drug
+  label's word; (2) the opening card says "1 capsule a day" (`serving.perDay`): on a desktop
+  "1 a day" sat right-aligned under "$36" and could be read as a dollar a day; (3) the
+  ingredient's line is one sentence: its second was the Why chapter's last line turned round;
+  (4) the 2016 and 2018 trials name their amounts (900 mg and 830 mg a day, checked) beside
+  what one capsule holds (200 mg). Checked and not true: text under 15px (none). Not acted on,
+  Mo's to decide: what the page may say the product is for; each study's finding shown without
+  a tap (two of the trials are in people with a condition: the same lawyer question); the
+  scientists' credit in the opening (`PRODUCT.md`: "within ten seconds"); folding "How to take
+  it" into the buy chapter and dropping the two questions that repeat it; the two facts over
+  the card ("Minas Gerais, Brazil | Artepillin C": they read as tabs and repeat the headline;
+  the label states no artepillin C amount); "Illustration" under the real bottle in the buy
+  chapter, the left edges (80px opening, 111px chapters), the label card's box and the blank
+  paper before "How to take it" and the buy chapter (about 290px, 237px elsewhere): all
+  shared with the other product pages.
 - **Nature Calm, ready for launch (Mo's goal, November 26, 2026: its "aesthetic, content,
   marketing, UI, design ... superb"; Add to cart comes later).** Claude's choices after an honest
   look at every screen (desktop and phone); Mo saw them on the review page and said "Push, with

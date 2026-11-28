@@ -4,6 +4,73 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On November 27, 2026, Mo said "Push, with B" for Nature Calm's launch pass ("What's inside" in
+two groups with the vitamins behind "Show their amounts" and the label card, the still lake's
+gold line on the water only, "Seven studies on stress and the ingredients.", the daily chapter's
+direction and "$2.67 a day", the 45 days under the last Add to cart, two painted questions, a copy
+edit and three independent reviews' fixes) and for B, no lavender on the page: the buy scene is
+high Sierra meadow grass (`meadow-v1`) and the clinical-trial question's book has no sprig
+(`q-studied-v3`). `main` moved three times while the branch `nature-calm-superb` was re-tested
+(Propolis round two `8a119338`, Advanced OPC `614cbb14`, Turmerific `046c02ff`); each was merged
+in, rebuilt and checked again on the built site (final merge: `qa_nature_calm_ink` 342/342,
+`qa_turmerific_ink` 278/278, `qa_home_ink` 291/291, `qa_nav` 326/326; the merge before it also
+`qa_opc_ink` 331/331, `qa_propolis_ink` 365/365, `qa_nuricell_ink` 715/715). Pushed as a
+fast-forward: `main` at `fb7d605b90c310d6ef30b26ac0ce1bcbff971032`. The demo was pointed to
+production deployment `bigh-website-inxb7d7wx-sarkuseq1999s-projects.vercel.app`
+(`dpl_5c2nzYuVrReERi4kq9o69Z1jaCv6`; it was on `dpl_EtHKthfYiAsQhHnj9vGGssBjLwgc`, Turmerific,
+which this build contains). On the plain demo address a fresh signed-out browser showed the meadow
+buy scene and the book without its sprig at 1440 and 390 px. Public checks, sequentially against
+the demo: `qa_nature_calm_ink` **342/342**, `qa_home_ink` **291/291**, `qa_nav` **326/326**.
+
+On November 27, 2026, Mo said "Yes, go live" for Turmerific's launch pass (the label card in
+"What's inside", "Six studies, in plain words.", the daily lead in ink, the 45 days under the last
+Add to cart, two painted questions, PubMed-checked study notes, and on release day the opening
+card's "1 to 2 a day"). `main` moved twice while the branch was re-tested (Propolis round two
+`8a119338`, then Advanced OPC `614cbb14`), so it was rebased each time, rebuilt, and checked again
+on the built site (`qa_turmerific_ink` 278/278, `qa_home_ink` 291/291, `qa_nav` 326/326,
+`qa_science_ink` 943/943). Pushed as a fast-forward: `main` at
+`046c02ff19082880a7ba10e768fe2e47ca9786a4`. The demo was pointed to production deployment
+`bigh-website-ln8irsils-sarkuseq1999s-projects.vercel.app` (`dpl_EtHKthfYiAsQhHnj9vGGssBjLwgc`;
+it was on `dpl_2sLFxjP42Liz27CyuQW8Snn5Xy8U`, Advanced OPC, which this build contains). On the
+plain demo address a fresh signed-out browser showed the new page at 1440 and 390 px (status 200,
+the label card, "Six studies,", "1 to 2 a day", the two new questions, the 45 days). Public
+checks, sequentially against the demo: `qa_turmerific_ink` **278/278**, `qa_home_ink`
+**291/291**, `qa_nav` **326/326** and `qa_science_ink` **943/943**.
+
+On November 27, 2026, Mo said "Yes, push it" for Advanced OPC Formula's launch pass ("What's
+inside" back to the site's type with the label's lines as rows, the daily chapter's direction,
+"$1.08 a day, at $65 a bottle." and storage line, "Five studies, in plain words.", the 45 days
+under the last Add to cart, two painted questions, a copy edit and an independent review's
+fixes). It was released alone: the same code as the reviewed branch `opc-superb` (`76297f52`),
+committed over `origin/main` `8a119338` (Propolis round two, live minutes before) as `614cbb14`,
+a fast-forward of the tested commit. The demo was pointed to production deployment
+`bigh-website-z5lavegj7-sarkuseq1999s-projects.vercel.app` (`dpl_2sLFxjP42Liz27CyuQW8Snn5Xy8U`)
+from `main` at `614cbb149b1d0c002557c3abba772d3702591165` (it was on
+`dpl_6szD6QW46EXzoYdR3cHs5Kdtr3DZ`, Propolis round two, which this build contains). On the plain
+demo address a fresh signed-out browser showed the new page at 1440 and 390 px ("What's inside"
+with "Also on the label", the day's cost line, the seven questions with "Where is Advanced OPC
+Formula made?"), no page errors. Public checks, sequentially against the demo:
+`qa_opc_ink` **331/331**, `qa_home_ink` **291/291** and `qa_nav` **326/326**.
+
+On November 27, 2026, Mo said "Push it live" for round two of Green Bee Propolis (a second
+reviewer's small flaws fixed: the opening's two facts, the index arrows, "60¢ a day" beside the
+price, the questions opening on the bee allergy; and the opening card's capsule yellow, his "Yes,
+yellow"). The demo was pointed to production deployment
+`bigh-website-hvc6rdwif-sarkuseq1999s-projects.vercel.app` (`dpl_6szD6QW46EXzoYdR3cHs5Kdtr3DZ`)
+from `main` at `8a1193386b56c7925975482812b67d78600b4c0f` (it was on
+`dpl_5qxY36wydbTgaTUzL7SBKXNdJwRX`, NuriCell's color release, `main` `4fb4008f`, which this
+build contains). `origin/main` had not moved since the tested build, so the push was a
+fast-forward of the tested commit. On the plain demo address a fresh signed-out browser showed
+the new page on a desktop (1440 px) and a phone (390 px): the yellow capsule on the card,
+"$36 · 60¢ a day", the allergy question first, no page errors. Public checks, sequentially
+against the demo: `qa_propolis_ink` **365/365**, `qa_home_ink` **291/291** and `qa_nav`
+**326/326**. About half an hour later another session released Advanced OPC Formula on top of
+this commit (`main` `614cbb14`, `dpl_2sLFxjP42Liz27CyuQW8Snn5Xy8U`) and moved the demo to it, in
+the last minute of `qa_nav`; that release's own entry belongs to its session. Its change to the
+study rows (a journal's name on its own line on phones) was looked at on the Propolis page at
+360 and 390 px (every visible name on one line, clear of its button), and `qa_propolis_ink` ran
+once more against the demo on that build: **365/365**.
+
 On November 26, 2026, Mo said "Push it live" for Green Bee Propolis's launch pass (the label
 card and the soft-color dish in "What's inside", the daily chapter's direction, cost and storage,
 "Seven studies, in plain words.", the 45 days under the last Add to cart, a copy edit). The demo

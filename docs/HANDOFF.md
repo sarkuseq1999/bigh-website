@@ -5,6 +5,49 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Green Bee Propolis, round three, November 27, 2026 (Claude Code; built and committed
+  locally on `studio`, NOT pushed: waiting for Mo's yes).** Round two is live (the entry after
+  Advanced OPC's). A second outside reviewer (a subagent: the 27 live screens, `DESIGN.md`,
+  `PRODUCT.md`, the content file; no hints) scored the live page **7**: aesthetic 8, UI 8,
+  design 7.5, content 6.5, marketing 6. Its verdict: looks like an 8, sells like a 6, because
+  the page never says why anyone takes propolis. That is the line waiting for Mo's lawyer (the
+  label's "Supports immune system\*"); no design change settles it, and Mo has been told so.
+  Fixed here, Propolis only: "Inside every capsule, one main ingredient." (`insideTitle`; three
+  reviews in a row read "one ingredient" over the "Other ingredients" card as a slip;
+  **Turmerific has the same heading over its own other ingredients: its session's call**); the
+  opening card says "1 capsule a day" (`serving.perDay`; "1 a day" sat under "$36" on a
+  desktop; the other four cards still put a bare count under their prices: "2 a day", "1 to 2 a
+  day"); the
+  ingredient's line lost its second sentence (the Why chapter's last line turned round); the
+  2016 and 2018 trials name their amounts (900 and 830 mg a day, checked on PubMed and the
+  American Botanical Council's summary) beside one capsule's 200 mg. New strings m1291 and m1292
+  (drafts; `translations-propolis-round3.cjs`). Checked, not true: text under 15px. Built site,
+  sequentially: `qa_propolis_ink` 369/369 (four new checks), `qa_turmerific_ink` 269/269 and
+  `qa_nuricell_ink` 715/715 (they share `inside.tsx`), `qa_home_ink` 291/291, `qa_nav` 326/326;
+  lint, type-check and prettier clean; the four spots looked at on a desktop and a phone
+  (`shoot_round3.py`). Then Turmerific's release (`main` `046c02ff`, another session) was merged
+  in (`0200dd6d`) and the rebuilt site checked again, sequentially: `qa_propolis_ink` 369/369,
+  `qa_turmerific_ink` 278/278, `qa_opc_ink` 331/331, `qa_nuricell_ink` 715/715, `qa_home_ink`
+  291/291, `qa_nav` 326/326. Then Nature Calm's release (`main` `fb7d605b`) was merged in too
+  (`86d3269b`: the catalogs are main's plus m1291 and m1292) and the rebuilt site checked a third
+  time, `qa_turmerific_ink` first on a fresh server: 278/278, `qa_propolis_ink` 369/369,
+  `qa_nature_calm_ink` 342/342, `qa_opc_ink` 331/331, `qa_nuricell_ink` 715/715, `qa_home_ink`
+  291/291, `qa_nav` 326/326. A fifth fix after that (`5d138ed7`, Propolis's data file only):
+  "Why green propolis" now says why it is green and how it differs (poplar buds in Europe; the
+  young, still green shoot tips of alecrim here: Salatino et al. 2005, PubMed 15841276, full
+  text read, named in the chapter's sources; artepillin C "a plant compound"); no health
+  statement added. Rebuilt and checked: `qa_propolis_ink` 370/370, `qa_home_ink` 291/291,
+  `qa_nav` 326/326; looked at on a desktop and a phone. **To go live on Mo's yes:** `git fetch`;
+  if `main` is still `fb7d605b`, push `5d138ed7` (or a docs-only descendant) to `main`; else
+  merge, rebuild and re-check first. Review page, round three on top:
+  https://claude.ai/artifact/HdLSFbT4zufvpUDxfvRLs6. **Waiting on Mo:** the lawyer's answer
+  on what the page may say the product is for; (1) the scientists' credit under the opening's
+  first Add to cart; (2) the trial answer's plain "No" (all five pages); (3) the 2021 study line
+  to end "Why green propolis"; (4) dropping the two questions that repeat the page ("How do I
+  take", "How long does one bottle last"); (5) the push. The reviewer's other points, written
+  up in `docs/DESIGN-DECISIONS.md` (Propolis, round three), are shared with the other product
+  pages or are Mo's taste.
+
 - **Nature Calm, ready for launch, November 26-27, 2026 (Claude Code; live on Mo's "Push, with
   B" of November 27, pushed to `main` from the branch `nature-calm-superb` after merging
   `origin/main` `046c02ff` (Green Bee Propolis round two, Advanced OPC's and Turmerific's launch
@@ -55,14 +98,16 @@ start`), one suite at a time: on the final build `qa_nature_calm_ink` 333/333 (i
   local `next start` (a few picture sizes stick in the local image optimizer forever; new sizes
   are instant): run it first on a fresh server. Lint and type-check clean. New string m1419 (the meadow's alt text, draft translations).
   **The trial answer starts with a plain "No."** (Mo, November 28, 2026: "Yes, start with No"),
-  as on Turmerific; built on the branch `nature-calm-no` from the live `main` `fb7d605b` (`studio`
-  holds Propolis round three, not yet approved), `qa_nature_calm_ink` 345/345 with a check that
+  as on Turmerific; built on the branch `nature-calm-no` from the live `main` (Propolis round three, released
+  meanwhile, merged in), `qa_nature_calm_ink` 345/345 with a check that
   fails on the old wording. **Still Mo's:** the label's front ("Relieve stress, boost
   energy\*") stays off the page until his lawyer says.
-- **Turmerific, ready for launch, November 26, 2026 (Claude Code; on branch
-  `turmerific-superb`, built in a scratch worktree because the NuriCell, Advanced OPC and Nature
-  Calm sessions were working in this folder at the same time; NOT merged into `studio`, NOT
-  pushed: waiting for Mo's yes).** Mo's goal: the page ready to go live, its "aesthetic,
+
+- **Turmerific, ready for launch, November 26-27, 2026 (Claude Code; pushed to `main`
+  `046c02ff` on Mo's "Yes, go live" of November 27; the deployment, the demo alias and the public
+  checks are in [the public demo log](public-demo.md)).** Built on branch `turmerific-superb` in
+  a scratch worktree, because the NuriCell, Advanced OPC and Nature Calm sessions were working in
+  this folder at the same time. Mo's goal: the page ready to go live, its "aesthetic,
   content, marketing, UI, design ... superb" (Add to cart comes later). Claude photographed every
   screen like a visitor (1440 and 390 px; `reference/ink-pages/mockups/turmerific-superb/`) and
   scored the live page: opening 9, Why 8.5, inside 6.5, research 7, daily 7, buy 8.5, questions
@@ -82,16 +127,15 @@ start`), one suite at a time: on the final build `qa_nature_calm_ink` 333/333 (i
   plain glass of water, 7.5, is now the weakest picture; left as approved). Review page:
   https://claude.ai/artifact/SGWgPqfPamtC7z9W1UL97r
   (`reference/ink-pages/mockups/turmerific-superb/review/`).
-  The branch is rebased on the live `main` (`4fb4008f`: Green Bee Propolis's launch pass and
-  NuriCell's color pass), so it is a fast-forward of `main` with only Turmerific's work; the
-  regenerated `questions-art.ts` and catalogs match the scripts (no duplicate keys); the four
-  suites, lint and type-check were run again on that rebased build, all green.
-  **Waiting on Mo:** the trial answer's plain "No." (same question on the other pages); what
-  the product is for (label claims, his lawyer); the liver answer stays out (his research); the
-  push. To go live on his yes: `git fetch`; if `main` has not moved, `git push origin
-turmerific-superb:main` (else rebase again, rebuild, re-run the four suites first); then move
-  the demo alias, run the public checks, write `docs/public-demo.md`, and merge `origin/main`
-  into `studio`.
+  On release day `main` moved twice while the branch was being re-tested (Green Bee Propolis
+  round two `8a119338`, then Advanced OPC Formula `614cbb14`), so it was rebased each time (only
+  this file conflicted; the catalogs and `questions-art.ts` merged cleanly, no duplicate keys),
+  rebuilt, and the four suites run again, all green. On the OPC base the opening card says "1 to
+  2 a day", the label's range, with OPC's new `serving.perDay` line (m1407), so it matches the
+  daily lead; `qa_turmerific_ink` checks it (278). Pushed as a fast-forward, fetched right
+  before. Mo said "Yes, go live" without answering the open questions, so they stay as built:
+  the trial answer's plain "No." (same question on the other pages); what the product is for
+  (label claims, his lawyer); the liver answer stays out (his research).
 
 - **Advanced OPC Formula, ready for launch, November 26-27, 2026 (Claude Code; pushed to `main`
   on Mo's "Yes, push it" of November 27; the deployment, the demo alias and the public checks are
@@ -120,8 +164,11 @@ turmerific-superb:main` (else rebase again, rebuild, re-run the four suites firs
   Mo:** the trial answer's plain "No" (all five pages), whether the red wine extract is
   alcohol-free. For his lawyer: the approved bottle photo says "Organic" and "Super Antioxidant".
 
-- **Green Bee Propolis, round two, November 26, 2026 (Claude Code; built and committed locally
-  on `studio`, NOT pushed: waiting for Mo's yes).** Round one is live (next entry). Mo's goal asks
+- **Green Bee Propolis, round two, built November 26, 2026 (Claude Code; LIVE since November 27,
+  when Mo said "Push it live": `main` `8a119338`, production `dpl_6szD6QW46EXzoYdR3cHs5Kdtr3DZ`,
+  the demo alias on it until Advanced OPC's release half an hour later, which contains it; the
+  public checks are in [the public demo log](public-demo.md)).** Round one went live the day
+  before (the entry after NuriCell's). Mo's goal asks
   for "superb", and Claude's own 8.5 is not proof, so an independent reviewer (a subagent, given
   only the 27 live screens, `PRODUCT.md` and `DESIGN.md`) scored the live page: 7.5, with a list
   of defects. Fixed here, each a small flaw a visitor could read as a slip: the opening's two
@@ -146,7 +193,7 @@ turmerific-superb:main` (else rebase again, rebuild, re-run the four suites firs
   plain "No" (all five product pages); (3) one sourced study line to end "Why green propolis"
   (the 2021 trial, PubMed 33543484, checked: 133 healthy adults, artepillin C in the blood of
   almost all who took Brazilian green propolis; mocked; Claude's pick), the label's own health
-  line still waiting for his lawyer; (4) the push. Told to Mo, his to fix: the printed label
+  line still waiting for his lawyer. Told to Mo, his to fix: the printed label
   reads "Strengths Body Defenses"; the caution sits under "More from BiGH" on all five product
   pages. The reviewer's other points, not acted on: "one ingredient" over the card's "Other
   ingredients" (the label's term, as on NuriCell), captions at three insets, no "Illustration"

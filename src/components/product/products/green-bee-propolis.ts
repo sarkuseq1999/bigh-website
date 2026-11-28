@@ -32,7 +32,11 @@ const moreStudies: ProductStudy[] = [
     kind: "Human trial",
     title: "Antioxidant markers over 18 weeks",
     journal: "Int J Environ Res Public Health",
-    note: "65 adults with type 2 diabetes took 900 mg of Brazilian green propolis a day, or none. Antioxidant markers in the blood improved; blood sugar did not change.",
+    // The amounts stand beside what one capsule holds, so no reader takes a trial's result for
+    // one capsule's (an outside review, November 27, 2026). Checked that day: 900 mg/day here
+    // (PubMed abstract); 0.83 g in the 2018 trial (its abstract; "0.83 g/day" in the American
+    // Botanical Council's HerbClip summary of the paper); the 2021 abstract gives no amount.
+    note: "65 adults with type 2 diabetes took 900 mg of Brazilian green propolis a day, or none. Antioxidant markers in the blood improved; blood sugar did not change. One Green Bee Propolis capsule holds 200 mg.",
     url: `${P}27187435/`,
   },
   {
@@ -40,7 +44,7 @@ const moreStudies: ProductStudy[] = [
     kind: "Human trial",
     title: "Two years in older adults",
     journal: "J Alzheimers Dis",
-    note: "60 adults, average age 73, living at high altitude took Brazilian green propolis or a placebo for two years. Scores on a memory and thinking test held up better with propolis. One small study.",
+    note: "60 adults, average age 73, living at high altitude took 830 mg of Brazilian green propolis a day or a placebo for two years. Scores on a memory and thinking test held up better with propolis. One small study; one Green Bee Propolis capsule holds 200 mg.",
     url: `${P}29630549/`,
   },
   {
@@ -80,6 +84,9 @@ const greenBeePropolis: ProductPage = {
     days: 60,
     use: "Take 1 capsule a day.",
     supply: "60 vegetarian capsules · 60-day supply",
+    // On the opening card this line sits under the price on a desktop, where "1 a day" under
+    // "$36" could be read as a dollar a day (an outside review, November 27, 2026).
+    perDay: "1 capsule a day",
   },
   // Drafts (September 29, 2026). Sources: resin gathering, Teixeira et al., Evid Based Complement
   // Alternat Med 2005 (bees in Minas Gerais took 7 minutes on average from starting to collect to
@@ -90,10 +97,16 @@ const greenBeePropolis: ProductPage = {
   why: {
     label: "Why green propolis",
     title: "Gathered by bees, from one Brazilian shrub.",
+    // Since November 27, 2026 the chapter answers its own title (an outside review: it said how
+    // bees make propolis, never why this one is green or how it differs): in Europe the resin
+    // comes mainly from poplar buds; here bees collect young, chlorophyll-containing buds and
+    // unexpanded leaves of alecrim, which is why the propolis is green (Salatino, Teixeira, Negri
+    // and Message, Evid Based Complement Alternat Med 2005, PubMed 15841276; full text read).
+    // Artepillin C is called what it is, a plant compound, the one time it is introduced.
     lines: [
       "Bees make propolis from the resin they gather from plants. They line their hive with it and seal its cracks.",
-      "In Minas Gerais, they snip the resin from the shoot tips of one shrub, alecrim-do-campo, and carry it home on their legs.",
-      "That resin carries artepillin C, the compound green propolis is known for.",
+      "In Europe, that resin comes mostly from poplar buds. In Minas Gerais, bees snip it from the shoot tips of one shrub, alecrim-do-campo, and carry it home on their legs.",
+      "The tips they take are young and still green, which is why this propolis is green. Their resin carries artepillin C, a plant compound green propolis is known for.",
     ],
     visual: {
       src: "/images/products/green-bee-propolis/why-bee-off.webp",
@@ -111,7 +124,7 @@ const greenBeePropolis: ProductPage = {
     ],
     source:
       // Each citation on one line ("Park et" / "al. 2004." read as a slip): no-break spaces.
-      "Sources: Teixeira et\u00a0al.\u00a02005 (Minas\u00a0Gerais); Simone-Finstrom et\u00a0al.\u00a02017; Park et\u00a0al.\u00a02004.",
+      "Sources: Teixeira et\u00a0al.\u00a02005 (Minas\u00a0Gerais); Salatino et\u00a0al.\u00a02005; Simone-Finstrom et\u00a0al.\u00a02017; Park et\u00a0al.\u00a02004.",
   },
   ingredients: [
     {
@@ -120,9 +133,16 @@ const greenBeePropolis: ProductPage = {
       form: "Green Bee Propolis Extract",
       amount: 200,
       unit: "mg",
-      role: "Made by bees from the resin of alecrim, a shrub that grows in Minas Gerais. Green propolis is known for artepillin C, a compound in that resin.",
+      // One sentence since November 27, 2026: its second ("Green propolis is known for artepillin
+      // C, a compound in that resin.") was the Why chapter's last line turned round, one screen
+      // after it.
+      role: "Made by bees from the resin of alecrim, a shrub that grows in Minas Gerais.",
     },
   ],
+  // "One ingredient" stood right over the card that lists rice flour and the rest (two outside
+  // reviews read it as a slip). The label's own split: one propolis extract, then "Other
+  // ingredients".
+  insideTitle: "Inside every capsule, one main ingredient.",
   // The 2019 label spells it "silicone dioxide"; the web page of that year listed a plain
   // hydroxypropyl methylcellulose capsule. The bottle's own panel is followed here.
   otherIngredients:

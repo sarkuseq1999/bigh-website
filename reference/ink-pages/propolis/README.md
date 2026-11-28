@@ -171,4 +171,6 @@ opening card's capsule is cut from this painting too, yellow like the real one (
 pick of October 16 "for now", cut from October's take). The description m613 is still true. The `a` take is in
 `codes/bigh-archive/propolis-resin-unused-2026-11-26/`. New words of the same pass (the label
 card, the daily chapter, the research heading): `translations-propolis-superb.cjs` (m1274-m1290,
-draft translations). Before and after: `../mockups/propolis-superb/`.
+draft translations). Round three (November 27, 2026): `translations-propolis-round3.cjs` (m1291
+"Inside every capsule, one main ingredient." and m1292 "1 capsule a day"; drafts). Before and
+after: `../mockups/propolis-superb/`.

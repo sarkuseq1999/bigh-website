@@ -46,11 +46,13 @@ export function Inside({ product, motion }: { product: InkProduct; motion: boole
         <p className={`${base.label} ${styles.label}`}>{copy("What’s inside")}</p>
       ) : null}
       <h2 id={titleId("inside")} className={`${base.display} ${styles.heading}`}>
-        {count === 1
-          ? copy("Inside every capsule, one ingredient.")
-          : copy("Inside every capsule, {count} ingredients.", {
-              count: copy(WORDS[count] ?? String(count)),
-            })}
+        {product.insideTitle
+          ? copy(product.insideTitle)
+          : count === 1
+            ? copy("Inside every capsule, one ingredient.")
+            : copy("Inside every capsule, {count} ingredients.", {
+                count: copy(WORDS[count] ?? String(count)),
+              })}
       </h2>
       {/* The rows are laid out as a grid (the amount beside the name, what it does under the
           name), which some browsers treat as the end of the table's meaning, so the table's parts

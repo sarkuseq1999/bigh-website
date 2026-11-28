@@ -160,7 +160,9 @@ export function PropolisOpening({ product }: { product: InkProduct }) {
                   ))}
               </p>
               <p className={card.bottleCardDaily}>
-                {copy("{count} a day", { count: product.serving.capsules })}
+                {product.serving.perDay
+                  ? copy(product.serving.perDay)
+                  : copy("{count} a day", { count: product.serving.capsules })}
               </p>
               <p className={`${card.promise} ${styles.cardPromise}`} data-purchase-promise="">
                 <svg
