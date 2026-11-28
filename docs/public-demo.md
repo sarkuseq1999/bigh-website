@@ -4,6 +4,24 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On November 27, 2026, Mo said "Push, with B" for Nature Calm's launch pass ("What's inside" in
+two groups with the vitamins behind "Show their amounts" and the label card, the still lake's
+gold line on the water only, "Seven studies on stress and the ingredients.", the daily chapter's
+direction and "$2.67 a day", the 45 days under the last Add to cart, two painted questions, a copy
+edit and three independent reviews' fixes) and for B, no lavender on the page: the buy scene is
+high Sierra meadow grass (`meadow-v1`) and the clinical-trial question's book has no sprig
+(`q-studied-v3`). `main` moved three times while the branch `nature-calm-superb` was re-tested
+(Propolis round two `8a119338`, Advanced OPC `614cbb14`, Turmerific `046c02ff`); each was merged
+in, rebuilt and checked again on the built site (final merge: `qa_nature_calm_ink` 342/342,
+`qa_turmerific_ink` 278/278, `qa_home_ink` 291/291, `qa_nav` 326/326; the merge before it also
+`qa_opc_ink` 331/331, `qa_propolis_ink` 365/365, `qa_nuricell_ink` 715/715). Pushed as a
+fast-forward: `main` at `fb7d605b90c310d6ef30b26ac0ce1bcbff971032`. The demo was pointed to
+production deployment `bigh-website-inxb7d7wx-sarkuseq1999s-projects.vercel.app`
+(`dpl_5c2nzYuVrReERi4kq9o69Z1jaCv6`; it was on `dpl_EtHKthfYiAsQhHnj9vGGssBjLwgc`, Turmerific,
+which this build contains). On the plain demo address a fresh signed-out browser showed the meadow
+buy scene and the book without its sprig at 1440 and 390 px. Public checks, sequentially against
+the demo: `qa_nature_calm_ink` **342/342**, `qa_home_ink` **291/291**, `qa_nav` **326/326**.
+
 On November 27, 2026, Mo said "Yes, go live" for Turmerific's launch pass (the label card in
 "What's inside", "Six studies, in plain words.", the daily lead in ink, the 45 days under the last
 Add to cart, two painted questions, PubMed-checked study notes, and on release day the opening
