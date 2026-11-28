@@ -326,6 +326,29 @@ These sit on top of `DESIGN.md`.
   `questions-art.ts`; paintings `reference/ink-pages/questions/paint_turmerific_new.sh` (takes
   `turmerific-made-colour-a`, `turmerific-refund-colour-a`); before and after
   `reference/ink-pages/mockups/turmerific-superb/`.
+- **Turmerific, round two (built November 27, 2026; NOT live: waiting for Mo's yes, and it needs
+  Green Bee Propolis round three's `insideTitle`).** Two outside reviewers (subagents with only
+  the screens, `DESIGN.md`, `PRODUCT.md` and the content file; no hints) scored the live page 7.5,
+  then the halfway build 7.5; both put about 2 points on the page not saying what Turmerific is
+  for (the lawyer's). Claude's calls on their page-specific points: (1) "In every serving, one main
+  ingredient." (m750): "Inside every capsule, one ingredient." sat over 1,000 mg (two capsules)
+  and over an "Other ingredients" card; (2) the daily chapter's own heading, "One bottle, one to
+  two months." (`ink.daily.title`, optional in `daily.tsx`), and its lead "Two capsules make a
+  full serving. At one a day, a bottle lasts two months.": "One bottle, one month." and "2 capsules
+  a day" argued with the label's 1 to 2, and the direction stood twice on one screen with the buy
+  chapter's; (3) "Where is Turmerific made?" is the first question (open from the start, with the
+  California hills), "How do I take" leads with 500 mg a capsule, and "Is the 1,000 mg all
+  curcumin?" says the label doesn't give the share; (4) `research.tsx`: a "Show all" button never
+  hides a single study (Turmerific's six all show; the other pages have five or seven); (5) the
+  2015 (m511, shared) and 2020 notes set their 400 mg beside one 500 mg capsule, as the 2017 note
+  does, and the second "on purpose" is cut; (6) on a phone the one ingredient's amount stands over
+  its words (Turmerific only); (7) no-break spaces where a phone left "J", "a" or "one" at a line's
+  end. Tried and dropped: "1 to 2 capsules a day" on the opening card (it squeezed "60 vegetarian
+  capsules" on a desktop; OPC's card says "1 to 2 a day" too). Left: "Six studies" (two papers of
+  one trial, labeled "The same trial"), "Designed for absorption" on two lines (the shared
+  highlights), the soil at the bottle's foot (the approved painting). Branch `turmerific-round2`
+  (`a0ca34a8`, `001df2fa` and its docs); review page round two on top:
+  https://claude.ai/artifact/SGWgPqfPamtC7z9W1UL97r (`build_review_r3.py`).
 - **Nature Calm opening: the high meadow (Mo picked A, November 16, 2026).** The last product on
   the shared opening to leave bare paper. Of three calm California places mocked on the real page
   (A Tuolumne Meadows in Yosemite's high country, B Tomales Bay still as a mirror at dawn, which
