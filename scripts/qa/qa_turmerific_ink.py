@@ -15,7 +15,7 @@ Sections (all, or --only=a,b):
               960px, the words under the painting, no sideways scroll; without scripts too; Green
               Bee Propolis keeps its own opening
   chapters    overview, why, inside, research, daily, buy (no people); each its own painting;
-              "Inside every capsule, one ingredient."; 1,000 mg; the painted sum; all six studies; the
+              "In every serving, one main ingredient."; 1,000 mg; the painted sum; all six studies; the
               questions, with no liver answer yet (Mo's research); the paintings in colour. The
               launch pass (November 26, 2026): the label card, the research heading's number
               agreeing with the studies, the daily lead in ink, the 45 days under the last Add to
@@ -175,7 +175,7 @@ EXPECT = [
     "A hard one to absorb.",
     "Curcumin is the compound that gives turmeric its golden color.",
     "Longvida® carries curcumin in tiny particles of fat, designed to help your body absorb it.",
-    "Inside every capsule, one ingredient.",
+    "In every serving, one main ingredient.",
     "Longvida® curcumin",
     "Amount per serving of 2 capsules, as printed on the Turmerific label.",
     "Five of these studies gave people Longvida®, the curcumin extract in Turmerific",
@@ -200,6 +200,9 @@ EXPECT = [
     "No. The studies we share gave people Longvida®",
     "What if Turmerific isn’t right for me?",
     "You have 45 days to decide.",
+    # Round two (November 27, 2026).
+    "Two capsules make a full serving. At one a day, a bottle lasts two months.",
+    "Each capsule holds 500 mg of Longvida® curcumin extract. Take 1 or 2 a day",
 ]
 # Gone since the launch pass: the grey notes the label card replaced, the heading for many
 # ingredients, the line that called every study a Longvida study, the 2020 trial as a follow-up.
@@ -209,6 +212,9 @@ GONE_NOW = [
     "The research on the ingredients",
     "These studies are about Longvida®",
     "A 12-week follow-up",
+    # Round two: the heading that read as 1,000 mg a capsule, the sixth study behind a button.
+    "Inside every capsule, one ingredient.",
+    "Show all 6 studies",
 ]
 NUMBER_WORDS = {"Five": 5, "Six": 6, "Seven": 7, "Eight": 8}
 
@@ -268,10 +274,26 @@ def chapters(browser):
     check("launch: the 45 days under the last Add to cart", promise == "45 days to decide. Not right for you? Send it back for a refund.", str(promise))
     lead = page.evaluate("""() => { const p = document.querySelector('[data-chapter="daily"] p[class*="chapterLead"]');
              return p ? p.textContent.replace(/\\s+/g, ' ').trim() : null; }""")
-    check("launch: the daily lead in ink", lead == "Take 1 to 2 capsules a day, or as your healthcare professional advises.", str(lead))
-    # The opening card gives the label's range too ("2 a day" there read as another direction).
+    check("launch: the daily lead in ink", lead == "Two capsules make a full serving. At one a day, a bottle lasts two months.", str(lead))
+    # The opening card gives the label's range ("2 a day" there read as another direction), and the
+    # supply beside it keeps "60 vegetarian capsules" on one line on a desktop.
     per_day = page.evaluate("""() => document.querySelector('p[class*="bottleCardDaily"]')?.textContent.trim() ?? null""")
     check("launch: the opening card says 1 to 2 a day", per_day == "1 to 2 a day", str(per_day))
+    supply_lines = page.evaluate("""() => { const p = document.querySelector('p[class*="bottleCardSupply"]');
+             return p ? Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)) : null; }""")
+    check("launch: the card's supply on two lines (1440)", supply_lines == 2, str(supply_lines))
+    # Round two (November 27, 2026): every study in view under "Six studies", no button.
+    shown = page.evaluate("""() => [...document.querySelectorAll('[data-study]')].filter(e => e.getBoundingClientRect().height > 0).length""")
+    # No show/hide button at all (an earlier check may have opened the list, turning "Show all"
+    # into "Show fewer"), and no study marked as an extra one.
+    buttons = page.evaluate("""() => document.querySelectorAll('[data-chapter="research"] button').length""")
+    extra = page.locator("[data-study][data-extra]").count()
+    check("round two: all six studies in view, no Show all", shown == 6 and buttons == 0 and extra == 0,
+          f"{shown} shown, {buttons} buttons, {extra} extra")
+    sources = page.evaluate("""() => [...document.querySelectorAll('[data-chapter="why"] p')].map(p => p.textContent).find(t => t.startsWith('Sources')) ?? null""")
+    check("round two: the journal kept whole", sources is not None and "J Med Chem" in sources, repr(sources))
+    heading = page.evaluate("""() => document.querySelector('#chapter-inside-title')?.textContent.replace(/\\s+/g, ' ').trim() ?? null""")
+    check("round two: the inside heading", heading == "In every serving, one main ingredient.", str(heading))
     # The why lines start on the heading's left edge (the 22px indent was a leftover).
     edges = page.evaluate("""() => { const h = document.querySelector('#chapter-why-title');
              const ps = [...document.querySelectorAll('[data-chapter="why"] p[class*="text"]')];
@@ -497,11 +519,12 @@ def deep_links(browser):
             ctx.close()
 
 
+# "In every serving, one main ingredient." (m750, round two, November 27, 2026; draft translations).
 NEW = {
-    "kr": "캡슐 하나에 성분 하나.",
-    "jp": "1カプセルに、成分はひとつ。",
-    "cns": "每粒胶囊，只有一种成分。",
-    "vn": "Mỗi viên nang, một thành phần.",
+    "kr": "1회분에 주성분 하나.",
+    "jp": "1回分に、主成分はひとつ。",
+    "cns": "每份用量，只有一种主要成分。",
+    "vn": "Mỗi khẩu phần, một thành phần chính.",
 }
 
 

@@ -11,8 +11,11 @@ import { isNuricell, nuricellSizes } from "./nuricell-layout";
 import { NuricellResearch } from "./nuricell-research";
 import styles from "./product-ink.module.css";
 
-/** Studies shown before "Show all": the list stays about as tall as its painting. */
+/** Studies shown before "Show all": the list stays about as tall as its painting. A button never
+ *  hides a single study (Turmerific's six, November 27, 2026: "Six studies" over five rows, the
+ *  sixth behind a button, read as a slip). */
 const FIRST = 5;
+const shownFirst = (count: number) => (count <= FIRST + 1 ? count : FIRST);
 
 // Each study opens to its findings and a link to the paper.
 export function Research({ product }: { product: InkProduct }) {
@@ -26,6 +29,7 @@ function TemplateResearch({ product }: { product: InkProduct }) {
   const [all, setAll] = useState(false);
   const listId = useId();
   const studies = useMemo(() => byYear(product.studies), [product.studies]);
+  const first = shownFirst(studies.length);
   return (
     <InkChapter
       id="research"
@@ -46,7 +50,7 @@ function TemplateResearch({ product }: { product: InkProduct }) {
       <p className={styles.small}>{copy(product.notes.research)}</p>
       <ul id={listId} className={styles.studies} data-studies="" data-all={all ? "" : undefined}>
         {studies.map((study, i) => (
-          <li key={study.url} data-study="" data-extra={i >= FIRST ? "" : undefined}>
+          <li key={study.url} data-study="" data-extra={i >= first ? "" : undefined}>
             <details>
               <summary className={styles.summary}>
                 <span className={styles.year}>{study.year}</span>
@@ -78,7 +82,7 @@ function TemplateResearch({ product }: { product: InkProduct }) {
           </li>
         ))}
       </ul>
-      {studies.length > FIRST ? (
+      {studies.length > first ? (
         <button
           type="button"
           className={`${base.pill} ${base.pillGhost} ${styles.showAll}`}

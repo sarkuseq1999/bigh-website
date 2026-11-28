@@ -46,6 +46,15 @@ ENTRIES = [
         "Sáu nghiên cứu, bằng lời giản dị.",
         "6つの研究を、わかりやすい言葉で。",
     ],
+    # Round two (November 27, 2026, after an outside review of the live page): the inside heading
+    # (the 1,000 mg is a serving of two capsules), worded as Green Bee Propolis's m1291.
+    [
+        "In every serving, one main ingredient.",
+        "每份用量，只有一种主要成分。",
+        "1회분에 주성분 하나.",
+        "Mỗi khẩu phần, một thành phần chính.",
+        "1回分に、主成分はひとつ。",
+    ],
 ]
 
 # Existing keys whose English changed: the 2015 Longvida study (shared with the homepage's research

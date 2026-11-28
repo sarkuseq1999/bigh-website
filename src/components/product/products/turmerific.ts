@@ -82,8 +82,9 @@ const turmerific: ProductPage = {
     days: 30,
     use: "Take 1 to 2 capsules a day, or as your healthcare professional advises.",
     supply: "60 vegetarian capsules · 30 servings",
-    // The opening card says the label's range, as the daily chapter's lead does ("2 a day" there
-    // read as a different direction; Advanced OPC Formula's line, m1407, November 27, 2026).
+    // The opening card says the label's range (November 27, 2026: "2 a day" read as another
+    // direction), in Advanced OPC Formula's words (m1407). "1 to 2 capsules a day" was tried: on a
+    // desktop it squeezed "60 vegetarian capsules" onto two lines beside it.
     perDay: "1 to 2 a day",
   },
   // Sources: NCCIH, "Turmeric" (updated April 2025): curcumin gives turmeric its colour; Nelson
@@ -126,7 +127,8 @@ const turmerific: ProductPage = {
       { src: "/images/products/turmerific/why-root-on.webp", width: 2752, height: 1536, from: 3 },
     ],
     source:
-      "Sources: NIH (NCCIH); Nelson and colleagues, J Med Chem 2017; Gota and colleagues, 2010.",
+      // No-break spaces keep the journal whole (a phone broke "J / Med Chem", November 27, 2026).
+      "Sources: NIH (NCCIH); Nelson and colleagues, J Med Chem 2017; Gota and colleagues, 2010.",
   },
   ingredients: [
     {
@@ -157,17 +159,23 @@ const turmerific: ProductPage = {
   studies: [...studies(["25277322/", "28074653/"]), ...longvidaStudies],
   // One ingredient, so not "The research on the ingredients" (November 26, 2026, as on Green Bee
   // Propolis). Six is the length of `studies` (qa_turmerific_ink checks the two agree).
+  // "In every serving": the 1,000 mg under the heading is two capsules' worth (the label's
+  // serving), and the card under it lists the other ingredients, so "Inside every capsule, one
+  // ingredient." read as 1,000 mg a capsule and as a slip (an outside review, November 27, 2026;
+  // Green Bee Propolis said "one main ingredient" first).
+  insideTitle: "In every serving, one main ingredient.",
   // A no-break space keeps "in plain" together, so the heading breaks after the comma.
   researchTitle: "Six studies, in\u00a0plain words.",
   // No People chapter: Mo chose the credit line alone (October 2, 2026: "D 1").
   people: [],
   faq: [
-    // The direction is said twice above (the daily chapter, the buy chapter), so the answer adds
-    // what one capsule holds (the label: 1,000 mg in 2 capsules), for a reader choosing 1 or 2.
+    // This answer is open from the start, just under the buy chapter's "How to take it", so it
+    // starts with what is new here: what one capsule holds (the label: 1,000 mg in 2 capsules),
+    // for a reader choosing 1 or 2 (November 27, 2026).
     {
       question: "How do I take Turmerific?",
       answer:
-        "Take 1 to 2 capsules a day, or as your healthcare professional advises. Each capsule holds 500 mg of Longvida® curcumin extract.",
+        "Each capsule holds 500 mg of Longvida® curcumin extract. Take 1 or 2 a day, or as your healthcare professional advises.",
       art: questionsArt.turmerific.take,
     },
     {
@@ -252,10 +260,11 @@ const turmerific: ProductPage = {
         alt: "A glass of water and two gold capsules, painted in watercolor",
       },
       sum: turmerificArt.sum,
-      // The label's direction as the chapter's lead in ink, under the sum (November 26, 2026): the
-      // plain grey line sat indented under the sum, like a leftover.
-      // "a\u00a0day": a phone never ends a line on "a".
-      lead: "Take 1 to 2 capsules a\u00a0day, or as your healthcare professional advises.",
+      // Under the sum, what it means for the label's "1 to 2" (November 27, 2026): the direction
+      // itself, said here, stood twice on one screen with the buy chapter's "How to take it", and
+      // "2 capsules a day" just above it read as a contradiction. "a\u00a0day": a phone never ends
+      // a line on "a", and "At one" stays together so no line ends on "At".
+      lead: "Two capsules make a full serving. At\u00a0one a\u00a0day, a\u00a0bottle lasts two months.",
     },
     buy: {
       scene: {
