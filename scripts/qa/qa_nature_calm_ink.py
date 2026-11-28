@@ -723,6 +723,12 @@ def launch(browser):
               any("meadow-v1.webp" in x for x in scene) and any("meadow-front-v1.webp" in x for x in scene), str([x[-50:] for x in scene]))
         check(f"{tag}: the clinical-trial question's painting has no sprig (q-studied-v3)",
               any("nature-calm/ink/q-studied-v3.webp" in x for x in pics), "")
+        # The answer starts with a plain "No" (Mo, November 28, 2026).
+        answer = page.evaluate("""() => [...document.querySelectorAll('[id="questions"] p')]
+                                      .filter((x) => x.checkVisibility() && x.textContent.includes('research we share'))
+                                      .map((x) => x.textContent.trim())[0] || null""")
+        check(f"{tag}: the clinical-trial answer starts with a plain No",
+              (answer or "").startswith("No. The research we share is about stress"), str(answer)[:80])
         check(f"{tag}: no console errors", not errors, "; ".join(errors[:2]))
         ctx.close()
 

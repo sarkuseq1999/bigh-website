@@ -54,9 +54,11 @@ start`), one suite at a time: on the final build `qa_nature_calm_ink` 333/333 (i
   `qa_turmerific_ink` hangs on its first page load when it runs after other suites on the same
   local `next start` (a few picture sizes stick in the local image optimizer forever; new sizes
   are instant): run it first on a fresh server. Lint and type-check clean. New string m1419 (the meadow's alt text, draft translations).
-  **Still Mo's:** (1) does the trial question's answer start with a plain "No" (asked on all five
-  product pages; unanswered); (2) the label's front ("Relieve stress, boost energy\*") stays off
-  the page until his lawyer says.
+  **The trial answer starts with a plain "No."** (Mo, November 28, 2026: "Yes, start with No"),
+  as on Turmerific; built on the branch `nature-calm-no` from the live `main` `fb7d605b` (`studio`
+  holds Propolis round three, not yet approved), `qa_nature_calm_ink` 345/345 with a check that
+  fails on the old wording. **Still Mo's:** the label's front ("Relieve stress, boost
+  energy\*") stays off the page until his lawyer says.
 - **Turmerific, ready for launch, November 26, 2026 (Claude Code; on branch
   `turmerific-superb`, built in a scratch worktree because the NuriCell, Advanced OPC and Nature
   Calm sessions were working in this folder at the same time; NOT merged into `studio`, NOT

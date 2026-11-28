@@ -352,10 +352,11 @@ const natureCalm: ProductPage = {
         "The capsule is vegetable cellulose. The other ingredients are rice flour, silicon dioxide, magnesium stearate and cellulose.",
       art: questionsArt.natureCalm.capsule,
     },
+    // A plain "No" first (Mo, November 28, 2026), as on Turmerific: the question asks yes or no.
     {
       question: "Has Nature Calm itself been tested in a clinical trial?",
       answer:
-        "The research we share is about stress and about Nature Calm’s ingredients, not the finished product. Each study says what kind of study it was.",
+        "No. The research we share is about stress and about Nature Calm’s ingredients, not the finished product. Each study says what kind of study it was.",
       art: questionsArt.natureCalm.studied,
     },
     {

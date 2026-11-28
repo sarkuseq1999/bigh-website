@@ -587,7 +587,10 @@ These sit on top of `DESIGN.md`.
   `meadow-v1`, `meadow-front-v1`; it was a lavender field), and the clinical-trial question's
   painting is the open book and hand lens without the sprig (`nature-calm-studiednl-colour-a`,
   `q-studied-v3`). Keep every Nature Calm painting free of lavender and of any calming or
-  medicinal herb; the pine cone stays (nobody takes pine cones for calm). Before and after
+  medicinal herb; the pine cone stays (nobody takes pine cones for calm). **(12) "Has Nature Calm
+  itself been tested in a clinical trial?" is answered "No." first (Mo, November 28, 2026: "Yes,
+  start with No"),** then what the research is about, as on Turmerific: a yes-or-no question gets
+  its yes or no before anything else. Before and after
   `reference/ink-pages/mockups/nature-calm-superb/`.
 - **Advanced OPC Formula, ready for launch (Mo's goal, November 26, 2026: its "aesthetic,
   content, marketing, UI, design ... superb"; Add to cart comes later).** Claude's choices after an
