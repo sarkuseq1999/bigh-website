@@ -5,20 +5,25 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
-- **Turmerific, round two, November 27, 2026 (Claude Code; on branch `turmerific-round2`
-  (`3a342143`), NOT in `studio`, NOT pushed: waiting for Mo's yes).** Two outside reviewers
+- **Turmerific, round two, November 27-28, 2026 (Claude Code; LIVE on Mo's "Yes, both live" of
+  November 28: `main` `3530964f`, a fast-forward of Propolis round three's `cee36994`, production
+  `dpl_BZJLNGXrUc9paU9Wri1GcPuPEBut`, the demo alias on it; the public checks are in
+  [the public demo log](public-demo.md)).** Before the push, on the release's built site, one
+  suite at a time: `qa_turmerific_ink` 286/286, `qa_propolis_ink` 370/370, `qa_nuricell_ink`
+  715/715, `qa_home_ink` 291/291, `qa_nav` 326/326, `qa_science_ink` 943/943, `qa_opc_ink`
+  331/331, `qa_nature_calm_ink` 342/342; lint, type-check and prettier clean. A third outside
+  review of the final build scored it **8** ("nothing serious is left"; marketing 6, 7.5 with
+  the benefit line), and its text polish went in too. Two outside reviewers had
   scored the live Turmerific page 7.5, then the halfway build 7.5 (about 2 points each for the
   benefit line that waits for Mo's lawyer). The fixes, all Turmerific's own except two small
   shared ones (`research.tsx`: a "Show all" button never hides a single study; `daily.tsx`: an
   optional `ink.daily.title`): "In every serving, one main ingredient."; "One bottle, one to two
   months." with a new daily lead; "Where is Turmerific made?" first; dose notes beside one
-  capsule (m511 shared, drafts updated); the phone ingredient row stacked; line breaks. Details:
-  `docs/DESIGN-DECISIONS.md` on that branch ("Turmerific, round two"). It is based on `studio`
-  `6fd505c3` and uses Propolis round three's `insideTitle`, so it can go live only with Propolis
-  round three (merge `studio` into the branch first: expect `HANDOFF.md`, `DESIGN-DECISIONS.md`,
-  the catalogs). Built site on its base: `qa_turmerific_ink` 286/286 (its new checks fail on the
-  live page) and the home, nav, Science, Propolis, OPC and Nature Calm suites green. Review page:
-  https://claude.ai/artifact/SGWgPqfPamtC7z9W1UL97r.
+  capsule (m511 shared, drafts updated); the phone ingredient row stacked; line breaks; the 2020
+  trial's 80 mg of curcumin in 400 mg (PubMed 32512782) in "Is the 1,000 mg all curcumin?".
+  Details: `docs/DESIGN-DECISIONS.md` ("Turmerific, round two"). Review page Mo saw:
+  https://claude.ai/artifact/SGWgPqfPamtC7z9W1UL97r. Open, Mo's: the benefit line (his
+  lawyer); the trial answer's plain "No." (all five pages); the liver answer (his research).
 
 - **Green Bee Propolis, round three, built November 27, 2026 (Claude Code; LIVE since November
   28, when Mo said "Push it live": `main` `cee36994`, production

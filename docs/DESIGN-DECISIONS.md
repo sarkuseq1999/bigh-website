@@ -326,8 +326,8 @@ These sit on top of `DESIGN.md`.
   `questions-art.ts`; paintings `reference/ink-pages/questions/paint_turmerific_new.sh` (takes
   `turmerific-made-colour-a`, `turmerific-refund-colour-a`); before and after
   `reference/ink-pages/mockups/turmerific-superb/`.
-- **Turmerific, round two (built November 27, 2026; NOT live: waiting for Mo's yes, and it needs
-  Green Bee Propolis round three's `insideTitle`).** Two outside reviewers (subagents with only
+- **Turmerific, round two (built November 27, 2026; live November 28 with Green Bee Propolis
+  round three, whose `insideTitle` it uses, on Mo's "Yes, both live").** Two outside reviewers (subagents with only
   the screens, `DESIGN.md`, `PRODUCT.md` and the content file; no hints) scored the live page 7.5,
   then the halfway build 7.5; both put about 2 points on the page not saying what Turmerific is
   for (the lawyer's). Claude's calls on their page-specific points: (1) "In every serving, one main
