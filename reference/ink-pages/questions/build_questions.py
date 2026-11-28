@@ -68,7 +68,8 @@ PRODUCTS = {
     # decide), painted in colour from the start (paint_turmerific_new.sh; takes `a` kept).
     "turmerific": (
         "turmerific",
-        ["take", "month", "part", "made", "studied", "doctor", "refund"],
+        # "made" first since November 27, 2026 (the first question is open from the start).
+        ["made", "take", "month", "part", "studied", "doctor", "refund"],
     ),
 }
 
