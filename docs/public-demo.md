@@ -4,6 +4,25 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On November 28, 2026, Mo said "Yes, both live" for Turmerific's round two (after three outside
+reviews: "In every serving, one main ingredient.", "One bottle, one to two months." with a new
+daily lead, all six studies in view, "Where is Turmerific made?" first, dose notes beside one
+capsule, the phone ingredient row stacked, line breaks) together with Green Bee Propolis round
+three, whose `insideTitle` it uses. The release was `studio` (Propolis round three) merged with
+the branch `turmerific-round2`, checked on its built site one suite at a time
+(`qa_turmerific_ink` 286/286, `qa_propolis_ink` 370/370, `qa_nuricell_ink` 715/715, `qa_home_ink`
+291/291, `qa_nav` 326/326, `qa_science_ink` 943/943, `qa_opc_ink` 331/331, `qa_nature_calm_ink`
+342/342). The Propolis session pushed `cee36994` meanwhile; this release was a fast-forward of
+it: `main` at `3530964ff153e29262f8fa9ce2ce595c40764f03`. The demo was pointed to production
+deployment `bigh-website-nvm3t8uk4-sarkuseq1999s-projects.vercel.app`
+(`dpl_BZJLNGXrUc9paU9Wri1GcPuPEBut`; it was on `dpl_4AjSwfpSHxZaQPqnpnPgQSspdDf9`, Propolis round
+three, which this build contains). On the plain demo address a fresh signed-out browser showed both
+pages at 1440 and 390 px (status 200; Turmerific's new heading, daily heading and lead, six
+studies and no button, the 2020 title; Propolis's "one main ingredient" and "1 capsule a day").
+Public checks, sequentially against the demo: `qa_turmerific_ink` **286/286**, `qa_propolis_ink`
+**370/370**, `qa_home_ink` **291/291**, `qa_nav` **326/326**, `qa_science_ink` **943/943**,
+`qa_nuricell_ink` **715/715**, `qa_opc_ink` **331/331** and `qa_nature_calm_ink` **342/342**.
+
 On November 28, 2026, Mo said "Push it live" for round three of Green Bee Propolis (five word
 fixes after a second outside review: "Why green propolis" says why it is green, "one main
 ingredient", "1 capsule a day" on the opening card, the ingredient's repeated sentence gone, two
