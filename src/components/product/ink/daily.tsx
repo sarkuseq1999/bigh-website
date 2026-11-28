@@ -81,7 +81,7 @@ export function Daily({ product }: { product: InkProduct }) {
         <p className={`${base.label} ${styles.label}`}>{copy("How to take it")}</p>
       ) : null}
       <h2 id={titleId("daily")} className={`${base.display} ${styles.heading}`}>
-        {copy(titleFor(plan.days), { days: plan.days })}
+        {copy(product.ink.daily.title ?? titleFor(plan.days), { days: plan.days })}
       </h2>
       {sum ? (
         <figure

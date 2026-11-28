@@ -177,7 +177,7 @@ export const researchItems: ResearchItem[] = [
     title: "Longvida curcumin in healthy older adults",
     journal: "J Psychopharmacol",
     // The dose added November 26, 2026 (the abstract: 400 mg a day of Longvida, or a placebo).
-    text: "Cox and colleagues gave 400 mg of the Longvida curcumin preparation a day, or a placebo, to 60 healthy adults aged 60 to 85 for four weeks and reported changes in attention, working memory and mood. The same preparation Turmerific uses; a small, short study.",
+    text: "Cox and colleagues gave 400 mg of the Longvida curcumin preparation a day, or a placebo, to 60 healthy adults aged 60 to 85 for four weeks and reported changes in attention, working memory and mood. The same preparation Turmerific uses, at less than one of its capsules a day; a small, short study.",
     url: `${P}25277322/`,
   },
   {
