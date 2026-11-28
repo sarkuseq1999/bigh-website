@@ -83,3 +83,6 @@ for kind, source in (("before", SHOTS / "live-nov27" / "desktop-00.jpg"), ("afte
 for kind, folder in (("before", R3B), ("after", R3)):
     cut(folder / "inside-1440.jpg", f"r3-inside-{kind}.jpg", (60, 110, 720, 480), quality=86)
     cut(folder / "trials-1440.jpg", f"r3-trials-{kind}.jpg", (720, 560, 1380, 1090), quality=86)
+# The fifth fix of round three: "Why green propolis" says why it is green (the words column).
+for kind, folder in (("before", R3B), ("after", R3)):
+    cut(folder / "why-1440.jpg", f"r3-why-{kind}.jpg", (740, 120, 1360, 830), quality=86)

@@ -37,7 +37,7 @@ OPENING_C = """(credit) => {
 WHY_C = """(study) => {
   const words = document.querySelector('[data-chapter="why"] [data-words]');
   const lines = [...words.querySelectorAll(':scope > p')].filter((p) => !p.textContent.startsWith('Sources') && p.previousElementSibling && p.previousElementSibling.tagName !== 'H2' || p.textContent.startsWith('That resin'));
-  const last = [...words.querySelectorAll(':scope > p')].find((p) => p.textContent.startsWith('That resin'));
+  const last = [...words.querySelectorAll(':scope > p')].find((p) => p.textContent.startsWith('That resin') || p.textContent.startsWith('The tips they take'));
   const more = last.cloneNode(false);
   more.textContent = study;
   last.after(more);

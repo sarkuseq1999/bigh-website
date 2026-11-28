@@ -68,7 +68,8 @@ the 27 screens of the live page in `scripts/qa/out/propolis-superb/live-nov27/`,
 `PRODUCT.md` and the page's content file, and no hints) scored it 7 overall: aesthetic 8, UI 8,
 design 7.5, content 6.5, marketing 6. Its main point: a first-time visitor finishes the page
 without learning why anyone takes propolis. That is the line waiting for Mo's lawyer, not a
-design problem. Four small word slips it was right about are fixed (Propolis only): "one main
+design problem. Five word fixes it was right about (Propolis only): "Why green propolis" says
+why it is green (young, still green shoot tips; poplar buds in Europe; Salatino et al. 2005), "one main
 ingredient", "1 capsule a day" on the opening card, the ingredient's repeated second sentence,
 the two trials' amounts beside one capsule's 200 mg. `shoot_round3.py` photographs those four
 spots (`scripts/qa/out/propolis-superb/round3/` built, `round3-before/` live); `build_review.py`

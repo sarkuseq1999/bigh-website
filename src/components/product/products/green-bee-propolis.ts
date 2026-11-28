@@ -97,10 +97,16 @@ const greenBeePropolis: ProductPage = {
   why: {
     label: "Why green propolis",
     title: "Gathered by bees, from one Brazilian shrub.",
+    // Since November 27, 2026 the chapter answers its own title (an outside review: it said how
+    // bees make propolis, never why this one is green or how it differs): in Europe the resin
+    // comes mainly from poplar buds; here bees collect young, chlorophyll-containing buds and
+    // unexpanded leaves of alecrim, which is why the propolis is green (Salatino, Teixeira, Negri
+    // and Message, Evid Based Complement Alternat Med 2005, PubMed 15841276; full text read).
+    // Artepillin C is called what it is, a plant compound, the one time it is introduced.
     lines: [
       "Bees make propolis from the resin they gather from plants. They line their hive with it and seal its cracks.",
-      "In Minas Gerais, they snip the resin from the shoot tips of one shrub, alecrim-do-campo, and carry it home on their legs.",
-      "That resin carries artepillin C, the compound green propolis is known for.",
+      "In Europe, that resin comes mostly from poplar buds. In Minas Gerais, bees snip it from the shoot tips of one shrub, alecrim-do-campo, and carry it home on their legs.",
+      "The tips they take are young and still green, which is why this propolis is green. Their resin carries artepillin C, a plant compound green propolis is known for.",
     ],
     visual: {
       src: "/images/products/green-bee-propolis/why-bee-off.webp",
@@ -118,7 +124,7 @@ const greenBeePropolis: ProductPage = {
     ],
     source:
       // Each citation on one line ("Park et" / "al. 2004." read as a slip): no-break spaces.
-      "Sources: Teixeira et\u00a0al.\u00a02005 (Minas\u00a0Gerais); Simone-Finstrom et\u00a0al.\u00a02017; Park et\u00a0al.\u00a02004.",
+      "Sources: Teixeira et\u00a0al.\u00a02005 (Minas\u00a0Gerais); Salatino et\u00a0al.\u00a02005; Simone-Finstrom et\u00a0al.\u00a02017; Park et\u00a0al.\u00a02004.",
   },
   ingredients: [
     {

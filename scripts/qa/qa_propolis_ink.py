@@ -184,7 +184,11 @@ EXPECT = [
     "Vegetarian: hypromellose, titanium dioxide and yellow iron oxide",
     "Non-GMO and gluten free",
     "U.S.A., with propolis from Brazil",
-    "they snip the resin from the shoot tips of one shrub, alecrim-do-campo,",
+    "bees snip it from the shoot tips of one shrub, alecrim-do-campo,",
+    # November 27, 2026: "Why green propolis" says why it is green and how it differs.
+    "In Europe, that resin comes mostly from poplar buds.",
+    "The tips they take are young and still green, which is why this propolis is green.",
+    "a plant compound green propolis is known for.",
     "Seven studies, in plain words.",
     "These studies are about propolis, not the finished product.",
     "One bottle, two months.",
@@ -290,6 +294,8 @@ def chapters(browser):
     source = page.evaluate("""() => { const p = [...document.querySelectorAll('[data-chapter="why"] p')].find((e) => e.textContent.trim().startsWith('Sources:'));
                                   return p ? p.textContent : null; }""")
     check("chapters: no citation can break inside", bool(source) and "et\u00a0al.\u00a0" in source and "et al." not in source, str(source)[:80])
+    # Why it is green has its source in that line (Salatino et al. 2005).
+    check("chapters: the green's source is named", bool(source) and "Salatino et\u00a0al.\u00a02005" in source, str(source)[:120])
     # The index row: each arrow stands nearer its own label than the next chapter's number.
     arrows = page.evaluate("""() => [...document.querySelectorAll('nav[aria-label="Green Bee Propolis"] a')].map((a, i, all) => {
                                   const kids = [...a.children].map((c) => c.getBoundingClientRect());

@@ -535,8 +535,13 @@ These sit on top of `DESIGN.md`.
   6.5, marketing 6. Its verdict: the page looks like an 8, but a first-time visitor finishes it
   without learning why anyone takes propolis. That gap is the one already waiting for Mo's
   lawyer (the label's "Supports immune system\*" line; two of the three human trials were in
-  people with a condition), so it is not something a design change can settle. Four small word
-  slips it was right about are fixed, Propolis only: (1) the heading says "Inside every
+  people with a condition), so it is not something a design change can settle. Five word fixes
+  it was right about, Propolis only: (0) "Why green propolis" answers its own title: it said how
+  bees make propolis, never why this one is green or how it differs. Now: in Europe the resin
+  comes mostly from poplar buds; in Minas Gerais bees take the young, still green shoot tips of
+  alecrim-do-campo, which is why this propolis is green (Salatino et al. 2005, PubMed 15841276,
+  full text read; named in the chapter's sources); artepillin C is "a plant compound" the one
+  time it is introduced. No health statement is added. (1) the heading says "Inside every
   capsule, one main ingredient." (`insideTitle`): "one ingredient" stood right over the card
   that lists rice flour and the rest, and three reviews in a row read it as a slip; Turmerific
   keeps "one ingredient" (its session's to decide); "main", not "active", which is a drug

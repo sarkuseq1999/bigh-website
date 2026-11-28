@@ -1,10 +1,10 @@
-"""Round three (November 27, 2026): photograph the four spots an outside review's small fixes
-touch, on a desktop and a phone: the opening card ("1 capsule a day"), the "What's inside"
-heading ("one main ingredient") with its one line and the label card, and the 2016 and 2018
-trials opened (their amounts beside one capsule's).
+"""Round three (November 27, 2026): photograph the spots an outside review's fixes touch, on a
+desktop and a phone: the opening card ("1 capsule a day"), "Why green propolis" (why it is
+green), the "What's inside" heading ("one main ingredient") with its one line and the label
+card, and the 2016 and 2018 trials opened (their amounts beside one capsule's).
 
 usage: python -X utf8 reference/ink-pages/mockups/propolis-superb/shoot_round3.py <base-url> [round]
-Pictures: scripts/qa/out/propolis-superb/<round>/{card,inside,trials}-{1440,390}.jpg (git-ignored)
+Pictures: scripts/qa/out/propolis-superb/<round>/{card,why,inside,trials}-{1440,390}.jpg (git-ignored)
 """
 
 import sys
@@ -38,7 +38,7 @@ with sync_playwright() as p:
         page.goto(BASE + "/en/products/green-bee-propolis", wait_until="networkidle")
         page.wait_for_timeout(1500)
         page.screenshot(path=str(OUT / f"card-{width}.jpg"), type="jpeg", quality=88)
-        for name, chapter in (("inside", "inside"), ("trials", "research")):
+        for name, chapter in (("why", "why"), ("inside", "inside"), ("trials", "research")):
             target = page.locator(f'[data-chapter="{chapter}"]')
             target.scroll_into_view_if_needed()
             page.wait_for_timeout(1200)
