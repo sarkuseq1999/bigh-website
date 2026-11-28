@@ -192,7 +192,7 @@ EXPECT = [
     "Six studies, in plain words.",
     "400 mg of the Longvida curcumin preparation a day, or a placebo",
     "12 weeks of 2,000 mg of Longvida a day",
-    "A second trial in older adults",
+    "The 2015 trial, partly repeated",
     "45 days to decide. Not right for you? Send it back for a refund.",
     "Each capsule holds 500 mg of Longvida® curcumin extract.",
     "Where is Turmerific made?",
@@ -204,7 +204,9 @@ EXPECT = [
     "Two capsules make a full serving. At one a day, a bottle lasts two months.",
     "Each capsule holds 500 mg of Longvida® curcumin extract. Take 1 or 2 a day",
     # Round three (November 27, 2026, after a second outside review).
-    "Curcumin is one part of it; the label doesn’t say how much.",
+    "the label doesn’t say how much of it is curcumin. In the 2020 trial on this page, 400 mg of Longvida® held 80 mg of curcumin: about a fifth.",
+    # The third review's polish (the final build, scored 8): the sources name both journals.
+    "Gota and colleagues, J Agric Food Chem 2010.",
     "Less than one Turmerific capsule a day; a small study.",
     "The same preparation Turmerific uses, at less than one of its capsules a day",
     "Shown here beside the studies that found changes.",
@@ -223,6 +225,8 @@ GONE_NOW = [
     # Round three: the heading that held for 2 a day only, the second "on purpose".
     "One bottle, one month.",
     "Shown on purpose",
+    "A second trial in older adults",
+    "and say who took part",
 ]
 NUMBER_WORDS = {"Five": 5, "Six": 6, "Seven": 7, "Eight": 8}
 

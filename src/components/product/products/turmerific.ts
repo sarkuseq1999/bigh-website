@@ -42,9 +42,10 @@ const longvidaStudies: ProductStudy[] = [
     year: "2020",
     kind: "Human trial",
     // A new trial with new people, which its authors call a partial replication of the 2015 study,
-    // not a follow-up of it (title changed November 26, 2026). The abstract compares the blood
-    // sugar with the placebo group's.
-    title: "A second trial in older adults",
+    // not a follow-up of it (title changed November 26, 2026; "A second trial in older adults" read
+    // as a counting slip as the fourth trial in the list, November 27). The abstract compares the
+    // blood sugar with the placebo group's.
+    title: "The 2015 trial, partly repeated",
     journal: "Nutrients",
     // Its dose beside Turmerific's, as the 2017 note does (November 27, 2026): 400 mg is less than
     // one 500 mg capsule.
@@ -130,7 +131,7 @@ const turmerific: ProductPage = {
     ],
     source:
       // No-break spaces keep the journal whole (a phone broke "J / Med Chem", November 27, 2026).
-      "Sources: NIH (NCCIH); Nelson and colleagues, J Med Chem 2017; Gota and colleagues, 2010.",
+      "Sources: NIH (NCCIH); Nelson and colleagues, J Med Chem 2017; Gota and colleagues, J Agric Food Chem 2010.",
   },
   ingredients: [
     {
@@ -196,12 +197,13 @@ const turmerific: ProductPage = {
         "Each bottle holds 60 vegetarian capsules: 30 days at 2 capsules a day, or 60 days at 1.",
       art: questionsArt.turmerific.month,
     },
-    // The label gives the extract's weight, not its share of curcumin, and the answer says so
-    // (November 27, 2026: "one part of it" alone read as a dodge).
+    // The label gives the extract's weight, not its share of curcumin, so the answer says so and
+    // gives the one figure a study on this page states (PubMed 32512782, read November 27, 2026:
+    // "400 mg daily containing 80 mg curcumin"); "one part of it" alone read as a dodge.
     {
       question: "Is the 1,000 mg all curcumin?",
       answer:
-        "No. The 1,000 mg is the weight of the whole Longvida® extract in 2 capsules. Curcumin is one part of it; the label doesn’t say how much.",
+        "No. The 1,000 mg is the weight of the whole Longvida® extract in 2 capsules, and the label doesn’t say how much of it is curcumin. In the 2020 trial on this page, 400 mg of Longvida® held 80 mg of curcumin: about a fifth.",
       art: questionsArt.turmerific.part,
     },
     // A plain "No" first (November 26, 2026): the answer used to start with what the research is
@@ -238,7 +240,7 @@ const turmerific: ProductPage = {
     // True of each study since November 26, 2026: one of the six (Nelson 2017) is a review of
     // curcumin in general, and the 2015 and 2018 notes now give their doses.
     research:
-      "Five of these studies gave people Longvida®, the curcumin extract in Turmerific, and say who took part and how much they took. One reviews curcumin in general. None tested the finished product.",
+      "Five of these studies gave people Longvida®, the curcumin extract in Turmerific. One reviews curcumin in general. None tested the finished product.",
     fda: "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
   },
   // The ink page (Mo, October 16, 2026: "Why A and Buy A"; paintings and picks in

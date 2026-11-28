@@ -347,7 +347,14 @@ These sit on top of `DESIGN.md`.
   capsules" on a desktop; OPC's card says "1 to 2 a day" too). Left: "Six studies" (two papers of
   one trial, labeled "The same trial"), "Designed for absorption" on two lines (the shared
   highlights), the soil at the bottle's foot (the approved painting). Branch `turmerific-round2`
-  (`a0ca34a8`, `001df2fa` and its docs); review page round two on top:
+  (`a0ca34a8`, `001df2fa` and its docs). A third outside review of that build scored it **8**
+  ("nothing serious is left"; marketing 6, 7.5 with the benefit line); its text polish, done: the
+  research intro without "and say who took part and how much they took"; "Is the 1,000 mg all
+  curcumin?" gives the 2020 trial's figure (400 mg held 80 mg of curcumin, about a fifth: PubMed
+  32512782, read November 27); the 2020 study "The 2015 trial, partly repeated" (its authors'
+  "partial replication"; "A second trial" read as a counting slip as the fourth trial); the Why
+  sources name Gota's journal. Not done (Mo's or site-wide): the highlights' wrap, the credit
+  line's place, figures vs words in the label's direction. Review page round two on top:
   https://claude.ai/artifact/SGWgPqfPamtC7z9W1UL97r (`build_review_r3.py`).
 - **Nature Calm opening: the high meadow (Mo picked A, November 16, 2026).** The last product on
   the shared opening to leave bare paper. Of three calm California places mocked on the real page
