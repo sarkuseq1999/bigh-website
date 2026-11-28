@@ -4,6 +4,19 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On November 28, 2026, Mo said "Push it live" for round three of Green Bee Propolis (five word
+fixes after a second outside review: "Why green propolis" says why it is green, "one main
+ingredient", "1 capsule a day" on the opening card, the ingredient's repeated sentence gone, two
+trials' amounts beside one capsule's 200 mg). The demo points to production deployment
+`bigh-website-81q1jbcdt-sarkuseq1999s-projects.vercel.app` (`dpl_4AjSwfpSHxZaQPqnpnPgQSspdDf9`)
+from `main` at `cee3699417d67b245a1df2033fbc082a12695099` (it was on
+`dpl_5c2nzYuVrReERi4kq9o69Z1jaCv6`, Nature Calm's release, `main` `fb7d605b`, which this build
+contains). `origin/main` had not moved since the tested build, so the push was a fast-forward
+of the tested commit. On the plain demo address a fresh signed-out browser showed the new words
+on a desktop (1440 px) and a phone (390 px). Public checks, sequentially against the demo, the
+alias on this deployment from start to end: `qa_propolis_ink` **370/370**, `qa_home_ink`
+**291/291** and `qa_nav` **326/326**.
+
 On November 27, 2026, Mo said "Push, with B" for Nature Calm's launch pass ("What's inside" in
 two groups with the vitamins behind "Show their amounts" and the label card, the still lake's
 gold line on the water only, "Seven studies on stress and the ingredients.", the daily chapter's

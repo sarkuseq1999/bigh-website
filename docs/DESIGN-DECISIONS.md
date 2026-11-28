@@ -529,7 +529,8 @@ These sit on top of `DESIGN.md`.
   capsule was his October 16 pick "for now". `capsule-v3`, cut from the colour dish painting.
   Still Mo's: a credit line under the opening's first Add to cart, a study line to close "Why
   green propolis", the trial answer's plain "No".
-  **Round three, November 27, 2026 (built locally, not live; Mo has not seen it).** A second
+  **Round three, November 27, 2026 (live since November 28 on Mo's third "Push it live"; he
+  has not yet said what he thinks of the page).** A second
   outside reviewer (a subagent given only the 27 live screens, `DESIGN.md`, `PRODUCT.md` and the
   page's content file) scored the live page 7 overall: aesthetic 8, UI 8, design 7.5, content
   6.5, marketing 6. Its verdict: the page looks like an 8, but a first-time visitor finishes it

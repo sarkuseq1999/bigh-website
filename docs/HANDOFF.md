@@ -20,9 +20,13 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   live page) and the home, nav, Science, Propolis, OPC and Nature Calm suites green. Review page:
   https://claude.ai/artifact/SGWgPqfPamtC7z9W1UL97r.
 
-- **Green Bee Propolis, round three, November 27, 2026 (Claude Code; built and committed
-  locally on `studio`, NOT pushed: waiting for Mo's yes).** Round two is live (the entry after
-  Advanced OPC's). A second outside reviewer (a subagent: the 27 live screens, `DESIGN.md`,
+- **Green Bee Propolis, round three, built November 27, 2026 (Claude Code; LIVE since November
+  28, when Mo said "Push it live": `main` `cee36994`, production
+  `dpl_4AjSwfpSHxZaQPqnpnPgQSspdDf9`, the demo alias on it; the public checks are in
+  [the public demo log](public-demo.md)).** Mo has not yet said whether he finds the page
+  superb, and his four choices below are open. **For the Turmerific round-two branch:** Propolis
+  round three is on `main` now, so merging `origin/main` brings `insideTitle` with it. Round two
+  went live the day before (the entry after Advanced OPC's). A second outside reviewer (a subagent: the 27 live screens, `DESIGN.md`,
   `PRODUCT.md`, the content file; no hints) scored the live page **7**: aesthetic 8, UI 8,
   design 7.5, content 6.5, marketing 6. Its verdict: looks like an 8, sells like a 6, because
   the page never says why anyone takes propolis. That is the line waiting for Mo's lawyer (the
@@ -52,14 +56,14 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   young, still green shoot tips of alecrim here: Salatino et al. 2005, PubMed 15841276, full
   text read, named in the chapter's sources; artepillin C "a plant compound"); no health
   statement added. Rebuilt and checked: `qa_propolis_ink` 370/370, `qa_home_ink` 291/291,
-  `qa_nav` 326/326; looked at on a desktop and a phone. **To go live on Mo's yes:** `git fetch`;
-  if `main` is still `fb7d605b`, push `5d138ed7` (or a docs-only descendant) to `main`; else
-  merge, rebuild and re-check first. Review page, round three on top:
+  `qa_nav` 326/326; looked at on a desktop and a phone. `main` was still `fb7d605b` at the push,
+  so it was a fast-forward to the tested commit. Review page, round three on top:
   https://claude.ai/artifact/HdLSFbT4zufvpUDxfvRLs6. **Waiting on Mo:** the lawyer's answer
   on what the page may say the product is for; (1) the scientists' credit under the opening's
   first Add to cart; (2) the trial answer's plain "No" (all five pages); (3) the 2021 study line
-  to end "Why green propolis"; (4) dropping the two questions that repeat the page ("How do I
-  take", "How long does one bottle last"); (5) the push. The reviewer's other points, written
+  to end "Why green propolis" (Claude's pick is now "as it is": the chapter no longer ends
+  empty); (4) dropping the two questions that repeat the page ("How do I take", "How long does
+  one bottle last"). The reviewer's other points, written
   up in `docs/DESIGN-DECISIONS.md` (Propolis, round three), are shared with the other product
   pages or are Mo's taste.
 
