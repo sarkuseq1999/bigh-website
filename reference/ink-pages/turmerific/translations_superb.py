@@ -58,14 +58,15 @@ ENTRIES = [
 ]
 
 # Existing keys whose English changed: the 2015 Longvida study (shared with the homepage's research
-# list and the Science page) now gives its dose, 400 mg a day (the abstract, read November 26, 2026).
+# list and the Science page) now gives its dose, 400 mg a day (the abstract, read November 26, 2026),
+# and since November 27 sets it beside Turmerific's capsule (500 mg), as the 2017 note does.
 UPDATES = {
     "m511": [
-        "Cox and colleagues gave 400 mg of the Longvida curcumin preparation a day, or a placebo, to 60 healthy adults aged 60 to 85 for four weeks and reported changes in attention, working memory and mood. The same preparation Turmerific uses; a small, short study.",
-        "Cox 及同事让 60 名 60 至 85 岁的健康成年人每天服用 400 毫克 Longvida 姜黄素制剂或安慰剂，为期四周，报告了注意力、工作记忆和情绪的变化。这正是 Turmerific 所用的制剂；研究规模小、时间短。",
-        "Cox와 동료들은 60~85세 건강한 성인 60명에게 Longvida 커큐민 제제 하루 400mg 또는 위약을 4주간 주고 주의력, 작업 기억, 기분의 변화를 보고했습니다. Turmerific이 쓰는 것과 같은 제제이며, 작고 짧은 연구입니다.",
-        "Cox và cộng sự cho 60 người trưởng thành khỏe mạnh từ 60 đến 85 tuổi dùng 400 mg chế phẩm curcumin Longvida mỗi ngày, hoặc giả dược, trong bốn tuần và báo cáo thay đổi về sự chú ý, trí nhớ làm việc và tâm trạng. Cùng chế phẩm Turmerific sử dụng; một nghiên cứu nhỏ và ngắn.",
-        "Cox らは 60〜85 歳の健康な成人 60 人に、Longvida クルクミン製剤を 1 日 400 mg、またはプラセボを 4 週間与え、注意力・作業記憶・気分の変化を報告しました。Turmerific が使うのと同じ製剤で、小規模かつ短期の研究です。",
+        "Cox and colleagues gave 400 mg of the Longvida curcumin preparation a day, or a placebo, to 60 healthy adults aged 60 to 85 for four weeks and reported changes in attention, working memory and mood. The same preparation Turmerific uses, at less than one of its capsules a day; a small, short study.",
+        "Cox 及同事让 60 名 60 至 85 岁的健康成年人每天服用 400 毫克 Longvida 姜黄素制剂或安慰剂，为期四周，报告了注意力、工作记忆和情绪的变化。这正是 Turmerific 所用的制剂，每日用量不到其一粒胶囊；研究规模小、时间短。",
+        "Cox와 동료들은 60~85세 건강한 성인 60명에게 Longvida 커큐민 제제 하루 400mg 또는 위약을 4주간 주고 주의력, 작업 기억, 기분의 변화를 보고했습니다. Turmerific이 쓰는 것과 같은 제제로, 하루 양은 그 캡슐 한 알보다 적습니다. 작고 짧은 연구입니다.",
+        "Cox và cộng sự cho 60 người trưởng thành khỏe mạnh từ 60 đến 85 tuổi dùng 400 mg chế phẩm curcumin Longvida mỗi ngày, hoặc giả dược, trong bốn tuần và báo cáo thay đổi về sự chú ý, trí nhớ làm việc và tâm trạng. Cùng chế phẩm Turmerific sử dụng, với lượng mỗi ngày ít hơn một viên của sản phẩm; một nghiên cứu nhỏ và ngắn.",
+        "Cox らは 60〜85 歳の健康な成人 60 人に、Longvida クルクミン製剤を 1 日 400 mg、またはプラセボを 4 週間与え、注意力・作業記憶・気分の変化を報告しました。Turmerific が使うのと同じ製剤で、1 日の量はそのカプセル 1 粒より少なく、小規模かつ短期の研究です。",
     ],
 }
 

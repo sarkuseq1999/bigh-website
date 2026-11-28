@@ -179,7 +179,7 @@ EXPECT = [
     "Longvida® curcumin",
     "Amount per serving of 2 capsules, as printed on the Turmerific label.",
     "Five of these studies gave people Longvida®, the curcumin extract in Turmerific",
-    "One bottle, one month.",
+    "One bottle, one to two months.",
     "Take 1 to 2 capsules a day, or as your healthcare professional advises.",
     "Developed under the direction and guidance of Dr.",
     "Is the 1,000 mg all curcumin?",
@@ -203,6 +203,11 @@ EXPECT = [
     # Round two (November 27, 2026).
     "Two capsules make a full serving. At one a day, a bottle lasts two months.",
     "Each capsule holds 500 mg of Longvida® curcumin extract. Take 1 or 2 a day",
+    # Round three (November 27, 2026, after a second outside review).
+    "Curcumin is one part of it; the label doesn’t say how much.",
+    "Less than one Turmerific capsule a day; a small study.",
+    "The same preparation Turmerific uses, at less than one of its capsules a day",
+    "Shown here beside the studies that found changes.",
 ]
 # Gone since the launch pass: the grey notes the label card replaced, the heading for many
 # ingredients, the line that called every study a Longvida study, the 2020 trial as a follow-up.
@@ -215,6 +220,9 @@ GONE_NOW = [
     # Round two: the heading that read as 1,000 mg a capsule, the sixth study behind a button.
     "Inside every capsule, one ingredient.",
     "Show all 6 studies",
+    # Round three: the heading that held for 2 a day only, the second "on purpose".
+    "One bottle, one month.",
+    "Shown on purpose",
 ]
 NUMBER_WORDS = {"Five": 5, "Six": 6, "Seven": 7, "Eight": 8}
 
@@ -634,8 +642,33 @@ def field(browser):
     ctx.close()
 
 
+def phone_inside(browser):
+    # Round three (November 27, 2026): on a phone the one ingredient's amount sits over its name and
+    # words, which use the full width (beside "1,000 mg" they had ten short lines).
+    ctx, page, _, _ = opened(browser, 390, 844, reduced=True)
+    boxes = page.evaluate("""() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };
+             const a = r('[data-chapter="inside"] td[class*="amount"]'), n = r('[data-chapter="inside"] th[class*="ingredient"]'),
+                   t = r('[data-chapter="inside"] td[class*="about"]'), h = r('#chapter-inside-title');
+             return a && n && t && h ? { a: [a.left, a.bottom], n: [n.left, n.top], t: [t.left, t.width], h: [h.left, h.width] } : null; }""")
+    ok = (boxes is not None and boxes["n"][1] >= boxes["a"][1] - 1 and abs(boxes["n"][0] - boxes["a"][0]) <= 1
+          and abs(boxes["t"][0] - boxes["h"][0]) <= 1 and boxes["t"][1] >= boxes["h"][1] * 0.9)
+    check("round three: phone, the amount over the name, the words full width", ok, str(boxes))
+    title = page.locator("#chapter-daily-title").inner_text().replace(" ", " ").strip()
+    check("round three: the daily heading", title == "One bottle, one to two months.", title)
+    ctx.close()
+    # The question open as the page opens is where it is made (the direction was said just above
+    # it, in the buy chapter). A fresh page each width: other checks pick other questions.
+    for w, h in [(1440, 900), (390, 844)]:
+        ctx, page, _, _ = opened(browser, w, h, reduced=True)
+        first_q = page.evaluate("""() => { const b = document.querySelector('#questions ol > li > h3 button');
+                 return b ? [b.textContent.replace(/[+−-]\\s*$/, '').trim(), b.getAttribute('aria-expanded')] : null; }""")
+        check(f"round three: {w}, the first question, open, is where it is made", first_q == ["Where is Turmerific made?", "true"], str(first_q))
+        ctx.close()
+
+
 SECTIONS = {
     "shell": shell,
+    "phone_inside": phone_inside,
     "name": name,
     "field": field,
     "chapters": chapters,

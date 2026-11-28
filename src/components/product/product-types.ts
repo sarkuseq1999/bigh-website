@@ -58,6 +58,10 @@ export type ProductInk = {
     lead?: string;
     costLine?: string;
     note?: string;
+    /** The heading, when the bottle's days alone would say too little (Turmerific, November 27,
+     *  2026: its label says 1 to 2 a day, so "One bottle, one month." held for 2 only). Without
+     *  it the heading comes from the days ("One bottle, one month."). */
+    title?: string;
   };
   /** The buy chapter: the real bottle on one brush stroke (NuriCell), or standing inside a painted
    *  scene (Green Bee Propolis, October 14, 2026: the bottle photo is never redrawn). */

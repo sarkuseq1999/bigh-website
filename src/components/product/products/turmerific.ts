@@ -35,7 +35,7 @@ const longvidaStudies: ProductStudy[] = [
     journal: "Nutr Healthy Aging",
     // The dose added on November 26, 2026 (the abstract: 2,000 mg a day, 20 on Longvida and 19 on
     // placebo), so every human study here says how much people took.
-    note: "In the same 39 adults, 12 weeks of 2,000 mg of Longvida a day did not change strength, balance, memory or processing speed. Shown on purpose, beside the studies that found changes.",
+    note: "In the same 39 adults, 12 weeks of 2,000 mg of Longvida a day did not change strength, balance, memory or processing speed. Shown here beside the studies that found changes.",
     url: `${P}29951592/`,
   },
   {
@@ -46,7 +46,9 @@ const longvidaStudies: ProductStudy[] = [
     // sugar with the placebo group's.
     title: "A second trial in older adults",
     journal: "Nutrients",
-    note: "80 adults aged 50 to 80 took 400 mg of Longvida a day, or a placebo. After 12 weeks the Longvida group did better on working-memory tasks and reported less fatigue. Its blood sugar was also higher than the placebo group’s. A small study.",
+    // Its dose beside Turmerific's, as the 2017 note does (November 27, 2026): 400 mg is less than
+    // one 500 mg capsule.
+    note: "80 adults aged 50 to 80 took 400 mg of Longvida a day, or a placebo. After 12 weeks the Longvida group did better on working-memory tasks and reported less fatigue. Its blood sugar was also higher than the placebo group’s. Less than one Turmerific capsule a day; a small study.",
     url: `${P}32512782/`,
   },
 ];
@@ -169,13 +171,23 @@ const turmerific: ProductPage = {
   // No People chapter: Mo chose the credit line alone (October 2, 2026: "D 1").
   people: [],
   faq: [
-    // This answer is open from the start, just under the buy chapter's "How to take it", so it
-    // starts with what is new here: what one capsule holds (the label: 1,000 mg in 2 capsules),
-    // for a reader choosing 1 or 2 (November 27, 2026).
+    // Where it is made, first (November 27, 2026): the first question is open from the start,
+    // just under the buy chapter's "How to take it", where the direction was said again. Mo
+    // confirmed on September 25, 2026 that BiGH's products are made in California by a
+    // GMP-certified maker (about-content.ts says it the same way); NuriCell asks the same question
+    // in the same words.
+    {
+      question: "Where is Turmerific made?",
+      answer:
+        "In California, by a GMP-certified manufacturer. GMP means Good Manufacturing Practice: the rules for making supplements with care.",
+      art: questionsArt.turmerific.made,
+    },
+    // What one capsule holds first (the label: 1,000 mg in 2 capsules), for a reader choosing 1
+    // or 2; "1 or 2" kept together on a phone.
     {
       question: "How do I take Turmerific?",
       answer:
-        "Each capsule holds 500 mg of Longvida® curcumin extract. Take 1 or 2 a day, or as your healthcare professional advises.",
+        "Each capsule holds 500 mg of Longvida® curcumin extract. Take 1 or 2 a day, or as your healthcare professional advises.",
       art: questionsArt.turmerific.take,
     },
     {
@@ -184,20 +196,13 @@ const turmerific: ProductPage = {
         "Each bottle holds 60 vegetarian capsules: 30 days at 2 capsules a day, or 60 days at 1.",
       art: questionsArt.turmerific.month,
     },
+    // The label gives the extract's weight, not its share of curcumin, and the answer says so
+    // (November 27, 2026: "one part of it" alone read as a dodge).
     {
       question: "Is the 1,000 mg all curcumin?",
       answer:
-        "No. The 1,000 mg is the weight of the whole Longvida® extract in 2 capsules. Curcumin is one part of it.",
+        "No. The 1,000 mg is the weight of the whole Longvida® extract in 2 capsules. Curcumin is one part of it; the label doesn’t say how much.",
       art: questionsArt.turmerific.part,
-    },
-    // Where it is made: Mo confirmed on September 25, 2026 that BiGH's products are made in
-    // California by a GMP-certified maker (about-content.ts says it the same way). NuriCell asks
-    // the same question in the same words (November 26, 2026).
-    {
-      question: "Where is Turmerific made?",
-      answer:
-        "In California, by a GMP-certified manufacturer. GMP means Good Manufacturing Practice: the rules for making supplements with care.",
-      art: questionsArt.turmerific.made,
     },
     // A plain "No" first (November 26, 2026): the answer used to start with what the research is
     // about, which a reader could take for a dodge. It also said every study is about Longvida;
@@ -260,11 +265,13 @@ const turmerific: ProductPage = {
         alt: "A glass of water and two gold capsules, painted in watercolor",
       },
       sum: turmerificArt.sum,
-      // Under the sum, what it means for the label's "1 to 2" (November 27, 2026): the direction
-      // itself, said here, stood twice on one screen with the buy chapter's "How to take it", and
-      // "2 capsules a day" just above it read as a contradiction. "a\u00a0day": a phone never ends
-      // a line on "a", and "At one" stays together so no line ends on "At".
-      lead: "Two capsules make a full serving. At\u00a0one a\u00a0day, a\u00a0bottle lasts two months.",
+      // The heading and the lead say what the sum means for the label's "1 to 2" (November 27,
+      // 2026, after two outside reviews): the direction itself, said here, stood twice on one
+      // screen with the buy chapter's "How to take it"; "2 capsules a day" read as a contradiction
+      // of it; and "One bottle, one month." held for 2 a day only. No-break spaces: a phone never
+      // ends a line on "a" or "At".
+      title: "One bottle, one to two months.",
+      lead: "Two capsules make a\u00a0full serving. At\u00a0one a\u00a0day, a\u00a0bottle lasts two months.",
     },
     buy: {
       scene: {
