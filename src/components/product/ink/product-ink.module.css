@@ -1767,3 +1767,27 @@
 .page [data-product-ink="turmerific"] p.text {
   padding-left: 0;
 }
+
+/* Turmerific's one ingredient on a phone: the amount over its name and words, full width
+   (November 27, 2026: beside "1,000 mg" the words had a column of three or four words a line,
+   ten lines, with an empty well under the number). */
+@media (max-width: 599px) {
+  .page [data-product-ink="turmerific"] .ingredients tbody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page [data-product-ink="turmerific"] td.amount {
+    grid-row: auto;
+    grid-column: 1;
+    padding: 16px 0 0;
+  }
+
+  .page [data-product-ink="turmerific"] th.ingredient,
+  .page [data-product-ink="turmerific"] td.about {
+    grid-column: 1;
+  }
+
+  .page [data-product-ink="turmerific"] th.ingredient {
+    padding-top: 10px;
+  }
+}

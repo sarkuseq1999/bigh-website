@@ -5,6 +5,21 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Turmerific, round two, November 27, 2026 (Claude Code; on branch `turmerific-round2`
+  (`3a342143`), NOT in `studio`, NOT pushed: waiting for Mo's yes).** Two outside reviewers
+  scored the live Turmerific page 7.5, then the halfway build 7.5 (about 2 points each for the
+  benefit line that waits for Mo's lawyer). The fixes, all Turmerific's own except two small
+  shared ones (`research.tsx`: a "Show all" button never hides a single study; `daily.tsx`: an
+  optional `ink.daily.title`): "In every serving, one main ingredient."; "One bottle, one to two
+  months." with a new daily lead; "Where is Turmerific made?" first; dose notes beside one
+  capsule (m511 shared, drafts updated); the phone ingredient row stacked; line breaks. Details:
+  `docs/DESIGN-DECISIONS.md` on that branch ("Turmerific, round two"). It is based on `studio`
+  `6fd505c3` and uses Propolis round three's `insideTitle`, so it can go live only with Propolis
+  round three (merge `studio` into the branch first: expect `HANDOFF.md`, `DESIGN-DECISIONS.md`,
+  the catalogs). Built site on its base: `qa_turmerific_ink` 286/286 (its new checks fail on the
+  live page) and the home, nav, Science, Propolis, OPC and Nature Calm suites green. Review page:
+  https://claude.ai/artifact/SGWgPqfPamtC7z9W1UL97r.
+
 - **Green Bee Propolis, round three, November 27, 2026 (Claude Code; built and committed
   locally on `studio`, NOT pushed: waiting for Mo's yes).** Round two is live (the entry after
   Advanced OPC's). A second outside reviewer (a subagent: the 27 live screens, `DESIGN.md`,
