@@ -601,9 +601,12 @@ These sit on top of `DESIGN.md`.
   not six: "How do I take Green Bee Propolis?" and "How long does one bottle last?" are gone
   (the opening card, "How to take it" and the buy row already answer both). The four that stay
   keep their order and open on the bee allergy; the two paintings (`q-take-v2`, `q-month-v2`)
-  stay in the repository in case the questions return. Not decided by Mo, so unchanged: the
-  trial answer's plain "No" (he was asked whether it is true that none of the five products has
-  had its own trial).
+  stay in the repository in case the questions return. Live since November 28, 2026 (Mo: "Yes,
+  push it"; `main` `be971a2a`).
+  **The trial answer starts with a plain "No." (Mo, November 28, 2026: "Yes").** "Has Green Bee
+  Propolis itself been tested in a clinical trial?" asks yes or no, so its answer says so first:
+  "No. The research we share is about propolis, most of it Brazilian green propolis, not the
+  finished product. ..." As on Nature Calm (his yes of the same day) and Turmerific.
 - **Nature Calm, ready for launch (Mo's goal, November 26, 2026: its "aesthetic, content,
   marketing, UI, design ... superb"; Add to cart comes later).** Claude's choices after an honest
   look at every screen (desktop and phone); Mo saw them on the review page and said "Push, with

@@ -300,6 +300,14 @@ def chapters(browser):
     asked = page.evaluate("() => [...document.querySelectorAll('#questions ol > li > h3 button')].map((b) => b.textContent.trim())")
     check("chapters: four questions, none repeats the page",
           len(asked) == 4 and not any("How do I take" in q or "How long does one bottle" in q for q in asked), "; ".join(asked))
+    # The same day (Mo: "Yes"): the clinical-trial answer starts with a plain "No", as on Nature
+    # Calm and Turmerific. The question asks yes or no.
+    trial = page.evaluate("""async () => { const b = [...document.querySelectorAll('#questions ol > li > h3 button')].find((x) => x.textContent.includes('clinical trial'));
+                                       if (!b) return null; if (b.getAttribute('aria-expanded') !== 'true') b.click();
+                                       await new Promise((r) => setTimeout(r, 120));
+                                       return b.closest('li').querySelector('[role=region]').innerText.trim(); }""")
+    check("chapters: the clinical-trial answer starts with a plain No",
+          (trial or "").startswith("No. The research we share is about propolis"), str(trial)[:80])
     # The same day: the scientists' credit by the first Add to cart too, right after the refund
     # line, in ink (the refund line is grey), on no more than two lines.
     credit = page.evaluate("""() => { const c = document.querySelector('[data-chapter="overview"] [data-opening-credit]');

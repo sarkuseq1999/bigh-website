@@ -181,8 +181,10 @@ const greenBeePropolis: ProductPage = {
     },
     {
       question: "Has Green Bee Propolis itself been tested in a clinical trial?",
+      // A plain "No" first (Mo, November 28, 2026: "Yes"), as on Nature Calm and Turmerific: the
+      // question asks yes or no.
       answer:
-        "The research we share is about propolis, most of it Brazilian green propolis, not the finished product. Each study says what kind of study it was.",
+        "No. The research we share is about propolis, most of it Brazilian green propolis, not the finished product. Each study says what kind of study it was.",
       art: questionsArt.propolis.studied,
     },
     {

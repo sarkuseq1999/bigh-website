@@ -5,8 +5,9 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
-- **Green Bee Propolis, round four, built November 28, 2026 (Claude Code; committed on `studio`,
-  NOT pushed: waiting for Mo's yes).** Mo answered the open choices with "Your picks" (Claude's
+- **Green Bee Propolis, round four, November 28, 2026 (Claude Code; LIVE on Mo's "Yes, push it":
+  `main` `be971a2a`, production `dpl_EMmPj6pF9EjD75aZrZRkEjJ8P8DS`, the demo alias on it; public
+  checks in [the public demo log](public-demo.md)).** Mo answered the open choices with "Your picks" (Claude's
   picks were 1B, 3A, 4B). Built: (1B) the scientists' credit also under the opening's first Add
   to cart, after the refund line (`propolis-opening.tsx`, `propolis.module.css`,
   `data-opening-credit`); (4B) four questions, not six: "How do I take Green Bee Propolis?" and
@@ -22,11 +23,15 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   painting beside it on a desktop. Then `main` moved (Nature Calm's trial answer "No.",
   `67f4c7d7`, another session); it was merged in (`147b18b5`), the site rebuilt and checked
   again, `qa_turmerific_ink` first on a fresh server: 286/286, `qa_propolis_ink` 379/379,
-  `qa_nature_calm_ink` 345/345, `qa_home_ink` 291/291, `qa_nav` 326/326. To go live: `git
-fetch`; if `origin/main` moved past `67f4c7d7`, merge it, rebuild and re-check; push the
-  tested commit to `main`; alias; public checks. Still Mo's: the lawyer's answer (what the page
-  may say the product is for); whether Propolis's trial answer starts "No." too (Nature Calm's
-  does since November 28, on his yes in that page's session).
+  `qa_nature_calm_ink` 345/345, `qa_home_ink` 291/291, `qa_nav` 326/326. `origin/main` had not
+  moved at the push, so it was a fast-forward to the tested commit.
+  **Then the trial answer's plain "No." (Mo, the same day: "Yes", then "Yes, push it").** "Has
+  Green Bee Propolis itself been tested in a clinical trial?" now answers "No. The research we
+  share is about propolis, ..." (`green-bee-propolis.ts`; the questions have no catalog keys, so
+  no translation changed), as on Nature Calm and Turmerific. Built site, one suite at a time:
+  `qa_propolis_ink` 380/380 (one new check), `qa_home_ink` 291/291, `qa_nav` 326/326; the open
+  answer looked at on a desktop and a phone. Still Mo's: the lawyer's answer (what the page may
+  say the product is for), and his own verdict on the page.
 
 - **Turmerific, round two, November 27-28, 2026 (Claude Code; LIVE on Mo's "Yes, both live" of
   November 28: `main` `3530964f`, a fast-forward of Propolis round three's `cee36994`, production

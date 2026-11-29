@@ -4,6 +4,20 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On November 28, 2026, Mo said "Yes, push it" for round four of Green Bee Propolis (his "Your
+picks": the scientists' credit also under the opening's first Add to cart; four questions in
+place of six; the credit sentence translated, m1293, which Turmerific's last line shares). The
+tested commit was `studio` with Nature Calm's release of the same day (`main` `67f4c7d7`, the
+trial answer's "No.") merged in; `origin/main` had not moved, so the push was a fast-forward:
+`main` at `be971a2a9239404d350a2179b1763d30e2f42154`. The demo was pointed to production
+deployment `bigh-website-iaag8j3uo-sarkuseq1999s-projects.vercel.app`
+(`dpl_EMmPj6pF9EjD75aZrZRkEjJ8P8DS`; it was on `dpl_8X6FM8ewcGMizDX6hYaqDwjjY9uk`, Nature
+Calm's, which this build contains). On the plain demo address a fresh signed-out browser showed
+the credit under the first Add to cart at seven widths and the four questions on a desktop
+(1440 px) and a phone (390 px). Public checks, sequentially against the demo, the alias on this
+deployment from start to end: `qa_propolis_ink` **379/379**, `qa_turmerific_ink` **286/286**,
+`qa_home_ink` **291/291** and `qa_nav` **326/326**.
+
 On November 28, 2026, Mo said "Yes, both live" for Turmerific's round two (after three outside
 reviews: "In every serving, one main ingredient.", "One bottle, one to two months." with a new
 daily lead, all six studies in view, "Where is Turmerific made?" first, dose notes beside one
