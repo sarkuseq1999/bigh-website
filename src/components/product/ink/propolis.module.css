@@ -177,6 +177,18 @@
   display: none;
 }
 
+/* Who stands behind it, by the first Add to cart too (Mo, November 28, 2026): the scientists'
+   credit stood only under the page's last Add to cart, and PRODUCT.md asks for the scientists
+   within ten seconds. In ink under the grey refund line, on two even lines. */
+.propolis .purchase p.credit {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .propolis .cardSupply > span {
   display: block;
 }

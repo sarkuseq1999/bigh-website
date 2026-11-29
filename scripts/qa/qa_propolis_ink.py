@@ -152,6 +152,10 @@ def name(browser):
                 check(f"{tag}: full purchase button on the first screen", button["y"]+button["height"] <= h)
                 story = page.locator('[data-mobile-story]').bounding_box()
                 check(f"{tag}: longer explanation follows the purchase controls", story["y"] >= button["y"]+button["height"])
+                # November 28, 2026: the scientists' credit closes the purchase controls.
+                credit = page.locator('[data-opening-credit]').bounding_box()
+                check(f"{tag}: the scientists' credit between the button and the longer explanation",
+                      credit is not None and button["y"]+button["height"] <= credit["y"] and credit["y"]+credit["height"] <= story["y"])
             if locale == "en" and w in (1440, 390):
                 nav = page.get_by_role("navigation", name="Green Bee Propolis", exact=True)
                 check(f"{tag}: four chapter links", nav.get_by_role("link").count() == 4)
@@ -231,14 +235,15 @@ def chapters(browser):
     missing = [e for e in EXPECT if e not in text]
     check("chapters: the page's words", not missing, "; ".join(missing))
     # The paintings in colour (Mo, November 17-18, 2026: the same pictures in color, page by page):
-    # the hive's two layers, the specimen and the mug are the colour takes, the six questions v2.
+    # the hive's two layers, the specimen and the mug are the colour takes, the questions v2 (four
+    # of them since November 28, 2026).
     srcs = page.evaluate("""() => [...document.querySelectorAll('main img')].map((i) => decodeURIComponent(i.currentSrc || i.src).split('/').pop().split('&')[0])""")
     # The dish of raw propolis too since November 26, 2026 (its black ink rim was the page's last).
     colour = [n for n in ["hive-open-colour-v1.webp", "hive-gold-colour-v1.webp", "resin-colour-v1.webp", "specimen-colour-v1.webp", "mug-colour2-v1.webp"] if n not in srcs]
     check("chapters: the hive, the dish, the specimen and the mug in colour", not colour, "missing " + ", ".join(colour))
     qs = page.evaluate("""() => [...document.querySelectorAll('#questions img')].map((i) => decodeURIComponent(i.currentSrc || i.src).split('/').pop().split('&')[0])""")
     old_q = [q for q in qs if not q.endswith("-v2.webp")]
-    check("chapters: the question paintings in colour", len(set(qs)) == 6 and not old_q, ", ".join(sorted(set(qs))))
+    check("chapters: the question paintings in colour", len(set(qs)) == 4 and not old_q, ", ".join(sorted(set(qs))))
     studies = page.locator("[data-study]").count()
     check("chapters: all seven studies", studies == 7, f"{studies}")
     # November 26, 2026: one ingredient, so the heading counts its studies instead of saying "the
@@ -290,6 +295,25 @@ def chapters(browser):
     # "Take 1 capsule a day", which the daily chapter and the buy row say just above.
     first = page.evaluate("() => document.querySelector('#questions ol > li > h3 button')?.textContent.trim()")
     check("chapters: the questions open on the bee allergy", bool(first) and "allergic to bee products" in first, str(first))
+    # November 28, 2026 (Mo: "Your picks"): four questions. The two that only repeated the opening
+    # card, "How to take it" and the buy row are gone.
+    asked = page.evaluate("() => [...document.querySelectorAll('#questions ol > li > h3 button')].map((b) => b.textContent.trim())")
+    check("chapters: four questions, none repeats the page",
+          len(asked) == 4 and not any("How do I take" in q or "How long does one bottle" in q for q in asked), "; ".join(asked))
+    # The same day: the scientists' credit by the first Add to cart too, right after the refund
+    # line, in ink (the refund line is grey), on no more than two lines.
+    credit = page.evaluate("""() => { const c = document.querySelector('[data-chapter="overview"] [data-opening-credit]');
+                                  if (!c) return null;
+                                  const prev = c.previousElementSibling; const range = document.createRange(); range.selectNodeContents(c);
+                                  const tops = new Set([...range.getClientRects()].map((r) => Math.round(r.top)));
+                                  const title = document.querySelector('#chapter-inside-title');
+                                  return { text: c.textContent, after: prev ? prev.textContent : '', lines: tops.size,
+                                           color: getComputedStyle(c).color, grey: prev ? getComputedStyle(prev).color : '',
+                                           ink: title ? getComputedStyle(title).color : '', size: parseFloat(getComputedStyle(c).fontSize) }; }""")
+    check("chapters: the scientists' credit under the first Add to cart's refund line",
+          bool(credit) and "Dr. Jiankang Liu and Dr. Iris Wang" in credit["text"] and "Send it back" in credit["after"], str(credit))
+    check("chapters: that credit in ink, 15px or more, on at most two lines",
+          bool(credit) and credit["color"] == credit["ink"] and credit["color"] != credit["grey"] and credit["size"] >= 15 and credit["lines"] <= 2, str(credit))
     # Each citation stays on one line (no "Park et" / "al. 2004.").
     source = page.evaluate("""() => { const p = [...document.querySelectorAll('[data-chapter="why"] p')].find((e) => e.textContent.trim().startsWith('Sources:'));
                                   return p ? p.textContent : null; }""")
@@ -586,6 +610,13 @@ def languages(browser):
         check(f"{tag}: the label card and the daily lines translated", not left, "; ".join(left[:3]))
         english = page.evaluate("() => [...document.querySelectorAll('main figure img[alt]')].map(i => i.alt).filter(a => /painted in|bee flying/.test(a))")
         check(f"{tag}: the paintings described in {locale}", not english, "; ".join(english[:2]))
+        # November 28, 2026: the scientists' credit has its translation (m1293), in the opening
+        # and under the last Add to cart.
+        credits = page.evaluate("""() => [document.querySelector('[data-chapter="overview"] [data-opening-credit]'),
+                                          document.querySelector('[data-chapter="buy"] [data-words]')?.lastElementChild]
+                                         .map((e) => (e ? e.textContent.replace(/\\u00a0/g, ' ').trim() : ''))""")
+        check(f"{tag}: the scientists' credit translated, twice",
+              len(credits) == 2 and all(c and "Iris Wang" in c and "Developed under" not in c for c in credits), "; ".join(credits))
         ctx.close()
 
 

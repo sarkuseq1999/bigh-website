@@ -167,9 +167,11 @@ const greenBeePropolis: ProductPage = {
   // says "The research". Seven is the length of `studies` (qa_propolis_ink checks the two agree).
   researchTitle: "Seven studies, in plain words.",
   people: [],
-  // The order (November 26, 2026): the questions open on their first answer, and "Take 1
-  // capsule a day" is already said three times above them, so they open on what the page has
-  // not said yet (the bee allergy, the trial), and end on the two practical ones.
+  // Four questions since November 28, 2026 (Mo: "Your picks"): "How do I take Green Bee
+  // Propolis?" and "How long does one bottle last?" are gone. The opening card, "How to take it"
+  // and the buy row already answer both, so they only repeated the page. Their paintings
+  // (q-take-v2, q-month-v2, questions-art.ts) are kept in case the questions return. The four
+  // that stay say what the page has not said yet, and open on the bee allergy.
   faq: [
     {
       question: "I’m allergic to bee products. Can I take it?",
@@ -193,16 +195,6 @@ const greenBeePropolis: ProductPage = {
       question: "Can I take it during pregnancy?",
       answer: "No. The label advises not to take it if you are pregnant or breastfeeding.",
       art: questionsArt.propolis.pregnancy,
-    },
-    {
-      question: "How do I take Green Bee Propolis?",
-      answer: "Take 1 capsule a day, or as your healthcare professional advises.",
-      art: questionsArt.propolis.take,
-    },
-    {
-      question: "How long does one bottle last?",
-      answer: "Each bottle holds 60 vegetarian capsules: a 60-day supply at 1 capsule a day.",
-      art: questionsArt.propolis.month,
     },
   ],
   caution:

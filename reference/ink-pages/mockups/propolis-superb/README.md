@@ -74,3 +74,13 @@ ingredient", "1 capsule a day" on the opening card, the ingredient's repeated se
 the two trials' amounts beside one capsule's 200 mg. `shoot_round3.py` photographs those four
 spots (`scripts/qa/out/propolis-superb/round3/` built, `round3-before/` live); `build_review.py`
 cuts them for the review page, which shows round three on top with Mo's five choices.
+
+## Round four (November 28, 2026)
+
+Mo answered the open choices with "Your picks" (Claude's picks: 1B, 3A, 4B). Built: the
+scientists' credit under the opening's first Add to cart too (the `opening-c` mockup of round
+two, with the line balanced on two lines), and four questions in place of six ("How do I take
+Green Bee Propolis?" and "How long does one bottle last?" repeated the page). "Why green
+propolis" stays as it is (no 2021 study line). `shoot_round4.py` photographs the first screen,
+the purchase block at seven widths and in Korean, and the questions
+(`scripts/qa/out/propolis-superb/round4/`).

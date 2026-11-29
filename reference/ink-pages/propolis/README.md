@@ -172,5 +172,7 @@ pick of October 16 "for now", cut from October's take). The description m613 is 
 `codes/bigh-archive/propolis-resin-unused-2026-11-26/`. New words of the same pass (the label
 card, the daily chapter, the research heading): `translations-propolis-superb.cjs` (m1274-m1290,
 draft translations). Round three (November 27, 2026): `translations-propolis-round3.cjs` (m1291
-"Inside every capsule, one main ingredient." and m1292 "1 capsule a day"; drafts). Before and
-after: `../mockups/propolis-superb/`.
+"Inside every capsule, one main ingredient." and m1292 "1 capsule a day"; drafts). Round four
+(November 28, 2026): `translations-propolis-round4.cjs` (m1293, the scientists' credit, which
+had no key and showed in English in every language; Turmerific's credit is the same sentence;
+draft). Before and after: `../mockups/propolis-superb/`.

@@ -590,6 +590,20 @@ These sit on top of `DESIGN.md`.
   chapter, the left edges (80px opening, 111px chapters), the label card's box and the blank
   paper before "How to take it" and the buy chapter (about 290px, 237px elsewhere): all
   shared with the other product pages.
+  **Round four (Mo, November 28, 2026: "Your picks", after Claude's "1B, 3A, 4B").** (1B) The
+  scientists' credit also stands under the opening's first Add to cart, after the grey refund
+  line: in ink, 15px, centred, on one line where it fits and two even lines where it does not
+  (`data-opening-credit`). On a 1440 by 900 desktop it sits just under the first window, with
+  the refund line; on a phone it is in the first screen. It stays under the last Add to cart
+  too. The sentence now has its translation (m1293, a draft), so it is no
+  longer English in the four other languages, here or on Turmerific, whose credit is the same
+  sentence. (3A) "Why green propolis" ends as it is: no 2021 study line. (4B) Four questions,
+  not six: "How do I take Green Bee Propolis?" and "How long does one bottle last?" are gone
+  (the opening card, "How to take it" and the buy row already answer both). The four that stay
+  keep their order and open on the bee allergy; the two paintings (`q-take-v2`, `q-month-v2`)
+  stay in the repository in case the questions return. Not decided by Mo, so unchanged: the
+  trial answer's plain "No" (he was asked whether it is true that none of the five products has
+  had its own trial).
 - **Nature Calm, ready for launch (Mo's goal, November 26, 2026: its "aesthetic, content,
   marketing, UI, design ... superb"; Add to cart comes later).** Claude's choices after an honest
   look at every screen (desktop and phone); Mo saw them on the review page and said "Push, with

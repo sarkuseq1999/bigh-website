@@ -194,6 +194,11 @@ export function PropolisOpening({ product }: { product: InkProduct }) {
             </div>
             <AddToCart slug={product.slug} wide align="center" />
             <p className={card.refund}>{copy("Not right for you? Send it back for a refund.")}</p>
+            {product.credit ? (
+              <p className={styles.credit} data-opening-credit="">
+                {copy(product.credit)}
+              </p>
+            ) : null}
           </div>
           <div className={styles.mobileStory} data-mobile-story>
             <p className={styles.purpose}>{copy(product.purpose)}</p>

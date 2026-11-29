@@ -5,6 +5,25 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Green Bee Propolis, round four, built November 28, 2026 (Claude Code; committed on `studio`,
+  NOT pushed: waiting for Mo's yes).** Mo answered the open choices with "Your picks" (Claude's
+  picks were 1B, 3A, 4B). Built: (1B) the scientists' credit also under the opening's first Add
+  to cart, after the refund line (`propolis-opening.tsx`, `propolis.module.css`,
+  `data-opening-credit`); (4B) four questions, not six: "How do I take Green Bee Propolis?" and
+  "How long does one bottle last?" are gone (`green-bee-propolis.ts`); (3A) "Why green
+  propolis" unchanged. The credit sentence had no catalog key, so it showed in English in every
+  language; it is m1293 now (`translations-propolis-round4.cjs`, drafts), which also translates
+  Turmerific's last line (the same sentence). Built site, one suite at a time,
+  `qa_turmerific_ink` first on a fresh server: 286/286, `qa_propolis_ink` 379/379 (nine new
+  checks), `qa_home_ink` 291/291, `qa_nav` 326/326; lint, type-check and prettier clean; looked
+  at on a desktop and a phone, the purchase block at seven widths and in Korean
+  (`shoot_round4.py`). Honest notes: on a 1440 by 900 desktop the credit sits just under the
+  first window (with the refund line); with four questions the list is shorter than the
+  painting beside it on a desktop. To go live: `git fetch`; if `origin/main` moved past
+  `3530964f`, merge it, rebuild and re-check; push the tested commit to `main`; alias; public
+  checks. Still Mo's: the lawyer's answer (what the page may say the product is for); whether
+  none of the five products has had its own trial (then the trial answer starts "No").
+
 - **Turmerific, round two, November 27-28, 2026 (Claude Code; LIVE on Mo's "Yes, both live" of
   November 28: `main` `3530964f`, a fast-forward of Propolis round three's `cee36994`, production
   `dpl_BZJLNGXrUc9paU9Wri1GcPuPEBut`, the demo alias on it; the public checks are in
