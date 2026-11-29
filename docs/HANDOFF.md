@@ -19,10 +19,14 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   at on a desktop and a phone, the purchase block at seven widths and in Korean
   (`shoot_round4.py`). Honest notes: on a 1440 by 900 desktop the credit sits just under the
   first window (with the refund line); with four questions the list is shorter than the
-  painting beside it on a desktop. To go live: `git fetch`; if `origin/main` moved past
-  `3530964f`, merge it, rebuild and re-check; push the tested commit to `main`; alias; public
-  checks. Still Mo's: the lawyer's answer (what the page may say the product is for); whether
-  none of the five products has had its own trial (then the trial answer starts "No").
+  painting beside it on a desktop. Then `main` moved (Nature Calm's trial answer "No.",
+  `67f4c7d7`, another session); it was merged in (`147b18b5`), the site rebuilt and checked
+  again, `qa_turmerific_ink` first on a fresh server: 286/286, `qa_propolis_ink` 379/379,
+  `qa_nature_calm_ink` 345/345, `qa_home_ink` 291/291, `qa_nav` 326/326. To go live: `git
+fetch`; if `origin/main` moved past `67f4c7d7`, merge it, rebuild and re-check; push the
+  tested commit to `main`; alias; public checks. Still Mo's: the lawyer's answer (what the page
+  may say the product is for); whether Propolis's trial answer starts "No." too (Nature Calm's
+  does since November 28, on his yes in that page's session).
 
 - **Turmerific, round two, November 27-28, 2026 (Claude Code; LIVE on Mo's "Yes, both live" of
   November 28: `main` `3530964f`, a fast-forward of Propolis round three's `cee36994`, production
