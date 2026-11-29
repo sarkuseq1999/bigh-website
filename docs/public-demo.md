@@ -4,6 +4,17 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On November 28, 2026, Mo said "Yes, push it" for Green Bee Propolis's clinical-trial answer
+starting with a plain "No." (his "Yes" to it the same day, as on Nature Calm and Turmerific).
+`origin/main` had not moved since round four, so the push was a fast-forward of the tested
+commit: `main` at `34b047b765ef3a2f5628af7df6d57b4469f7e99a`. The demo was pointed to
+production deployment `bigh-website-q12leag09-sarkuseq1999s-projects.vercel.app`
+(`dpl_2D3UoqguLU6PMY6SDkFAWsmsvWny`; it was on `dpl_EMmPj6pF9EjD75aZrZRkEjJ8P8DS`, round four,
+which this build contains). On the plain demo address a fresh signed-out browser read the
+answer "No. The research we share is about propolis, ..." on a desktop (1440 px) and a phone
+(390 px). Public checks, sequentially against the demo, the alias on this deployment from start
+to end: `qa_propolis_ink` **380/380**, `qa_home_ink` **291/291** and `qa_nav` **326/326**.
+
 On November 28, 2026, Mo said "Yes, push it" for round four of Green Bee Propolis (his "Your
 picks": the scientists' credit also under the opening's first Add to cart; four questions in
 place of six; the credit sentence translated, m1293, which Turmerific's last line shares). The

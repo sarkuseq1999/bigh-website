@@ -30,8 +30,10 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   share is about propolis, ..." (`green-bee-propolis.ts`; the questions have no catalog keys, so
   no translation changed), as on Nature Calm and Turmerific. Built site, one suite at a time:
   `qa_propolis_ink` 380/380 (one new check), `qa_home_ink` 291/291, `qa_nav` 326/326; the open
-  answer looked at on a desktop and a phone. Still Mo's: the lawyer's answer (what the page may
-  say the product is for), and his own verdict on the page.
+  answer looked at on a desktop and a phone. LIVE the same day: `main` `34b047b7`, production
+  `dpl_2D3UoqguLU6PMY6SDkFAWsmsvWny`, the demo alias on it; public checks in the public demo
+  log. Mo's four choices are all settled, and he cleared his goal for this page afterwards.
+  Still Mo's: the lawyer's answer (what the page may say the product is for).
 
 - **Turmerific, round two, November 27-28, 2026 (Claude Code; LIVE on Mo's "Yes, both live" of
   November 28: `main` `3530964f`, a fast-forward of Propolis round three's `cee36994`, production
