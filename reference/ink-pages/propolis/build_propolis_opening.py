@@ -21,10 +21,8 @@ What this script does to it:
 - The paper is divided out and lifted to white, so the painting multiplies onto the page's own
   paper with no box. It is cut ROWS down (bare paper under the last shrubs).
 - GROUND is the row the bottle's foot stands on; END the last paint (the words start under it).
-- A front layer (`front`): the painting's own ground round the bottle's foot (FRONT_BOX), its
-  paper transparent, its darker strokes kept and its pale wash laid thin, laid over the bottle's
-  foot, so the bottle stands in the land, not on top of the picture (AGENTS.md: "a front layer
-  seats it in the painting").
+- A front layer (`front`): a feathered crop of the hillside where the glass meets the land.
+  Since Mo chose B on December 2, the ipê sits behind the bottle, at 61.5% of the painting.
 
     python -X utf8 reference/ink-pages/propolis/build_propolis_opening.py
 
@@ -45,14 +43,11 @@ OUT = REPO / "public/images/products/green-bee-propolis/ink"
 URL = "/images/products/green-bee-propolis/ink"
 TS = REPO / "src/components/product/ink/propolis-opening-art.ts"
 TAKE = "opening-ipemid-bh"
-# Bump when a shipped picture changes after it has been pushed (the image optimizer caches by URL).
-V = "v1"
 # The bottle's foot: on the far hills, about 70 rows under their crest in the middle (the land
 # between them must stay under the name's baselines at every width).
 GROUND = 768
-# The ground round the bottle's foot (x0, y0, x1, y1), between the middle shrubs.
-FRONT_BOX = (690, GROUND - 26, 846, GROUND + 34)
-WASH = 0.35
+# Bounds of the soft ellipse at the bottle's foot in the approved B mockup.
+FRONT_BOX = (845, 760, 1045, 805)
 QUALITY = 84
 
 
@@ -76,28 +71,20 @@ def last_paint(d):
 
 
 def front(d):
-    """The ground round the bottle's foot (RGBA): its paper transparent, its ink strokes keeping
-    their paint, its pale wash laid thin (WASH of it: the painting under it has the wash already),
-    soft at the sides and the top."""
+    """Crop the ground at the ipê, feathering the edge where it falls over the glass."""
     x0, y0, x1, y1 = FRONT_BOX
-    tuft = d[y0:y1, x0:x1]
-    h, w, _ = tuft.shape
-    alpha = 1 - tuft.min(axis=2) / 255
-    paint = np.where(alpha[..., None] > 0.03, (tuft - 255 * (1 - alpha[..., None])) / np.maximum(alpha[..., None], 0.03), 255)
-    blade = np.clip((alpha - 0.25) / 0.3, 0, 1)
-    alpha = alpha * np.maximum(blade, WASH)
-    xs = np.arange(w)
-    sides = np.clip(np.minimum(xs, w - 1 - xs) / 30, 0, 1)
-    ys = np.arange(h)
-    top = np.clip(ys / 16, 0, 1)
-    alpha = alpha * (sides * sides * (3 - 2 * sides))[None, :] * (top * top * (3 - 2 * top))[:, None]
-    rgba = np.dstack([np.clip(paint, 0, 255), alpha * 255])
+    height, width = d.shape[:2]
+    ys, xs = np.ogrid[y0:y1, x0:x1]
+    radius = np.hypot((xs + 0.5 - 0.615 * width) / (0.065 * width),
+                      (ys + 0.5 - 0.878 * height) / (0.025 * height))
+    alpha = np.clip((1 - radius) / 0.7, 0, 1)
+    rgba = np.dstack([d[y0:y1, x0:x1], alpha * 255])
     return Image.fromarray(np.clip(np.rint(rgba), 0, 255).astype(np.uint8), "RGBA")
 
 
-def shipped(img, name):
+def shipped(img, name, version):
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"opening-minas{name}-{V}.webp"
+    path = OUT / f"opening-minas{name}-{version}.webp"
     img.save(path, "WEBP", quality=QUALITY, method=6)
     print(f"{path.relative_to(REPO)}  {img.width}x{img.height}  {path.stat().st_size // 1024} KB")
     return {"src": f"{URL}/{path.name}", "width": img.width, "height": img.height}
@@ -108,8 +95,8 @@ def main():
     end = last_paint(d)
     whole = Image.fromarray(np.clip(np.rint(d), 0, 255).astype(np.uint8))
     art = {
-        "sky": shipped(whole, ""),
-        "front": {**shipped(front(d), "-front"), "x": FRONT_BOX[0], "y": FRONT_BOX[1]},
+        "sky": shipped(whole, "", "v1"),
+        "front": {**shipped(front(d), "-front", "v2"), "x": FRONT_BOX[0], "y": FRONT_BOX[1]},
         "ground": GROUND,
         "end": end,
     }

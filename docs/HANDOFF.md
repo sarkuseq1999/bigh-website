@@ -5,6 +5,15 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Green Bee Propolis hero, December 2, 2026 (Mo chose B, local).** The same Minas Gerais
+  painting is reframed so the bottle hides the yellow ipê. The name sits closer to the bottle
+  on desktop and a little higher on a phone. The bottle stays opaque as the title arrives.
+  The approved comparisons are in `reference/ink-pages/mockups/propolis-hero-spacing/`.
+  Verified the production build against B at 1440 and 390 px and checked the canopy at 12 widths
+  from 320 to 2560 px. Desktop, phone, entrance and scrolled captures are in
+  `scripts/qa/out/propolis-hero-b/`. Lint, types and formatting passed. On that build,
+  Propolis passed 406/406, the homepage 291/291 and navigation 326/326.
+
 - **Green Bee Propolis, round four, November 28, 2026 (Claude Code; LIVE on Mo's "Yes, push it":
   `main` `be971a2a`, production `dpl_EMmPj6pF9EjD75aZrZRkEjJ8P8DS`, the demo alias on it; public
   checks in [the public demo log](public-demo.md)).** Mo answered the open choices with "Your picks" (Claude's

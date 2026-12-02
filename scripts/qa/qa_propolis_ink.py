@@ -140,7 +140,9 @@ def name(browser):
             check(f"{tag}: title fits the window", all(15 <= r["l"] and r["r"] <= w-15 for r in title_boxes))
             check(f"{tag}: title font loaded", "Switzer" in m["font"] and int(m["weight"]) >= 700 and page.evaluate("document.fonts.check('750 64px Switzer')"))
             left, right, b = m["left"], m["right"], m["bottle"]
-            clear = left["r"] <= b["l"] + 1 and b["r"] <= right["l"] + 1 if w >= 960 else m["mobile"]["r"] <= m["product"]["l"]
+            # The transparent margins of the PNG are part of the desktop title's spacing.
+            glass = m["product"]
+            clear = left["r"] + 12 <= glass["l"] and glass["r"] + 12 <= right["l"] if w >= 960 else m["mobile"]["r"] <= glass["l"]
             check(f"{tag}: desktop composition or selected mobile pair stays clear", clear, str(m))
             centered = abs((b["l"]+b["r"])/2-w/2) <= 1 if w >= 960 else abs((m["product"]["l"]+m["product"]["r"]-m["stand"]["l"]-m["stand"]["r"])/2) <= 3
             check(f"{tag}: bottle centered in its approved placement", centered)
@@ -408,10 +410,10 @@ OPENING_JS = """() => {
   // the letters' size over their baseline down to the baseline.
   const c = document.createElement('canvas'); c.width = paint.naturalWidth; c.height = paint.naturalHeight;
   const g = c.getContext('2d'); g.drawImage(paint, 0, 0);
-  const pr = rect(paint); const k = paint.naturalWidth / pr.w;
+  const pr = rect(paint); const kx = paint.naturalWidth / pr.w, ky = paint.naturalHeight / pr.h;
   const land = words.map(wd => {
-    const x0 = Math.max(0, Math.round((wd.l - pr.l) * k)), x1 = Math.min(c.width, Math.round((wd.r - pr.l) * k));
-    const y0 = Math.max(0, Math.round((wd.base - 0.35 * wd.size - pr.t) * k)), y1 = Math.min(c.height, Math.round((wd.base - pr.t) * k));
+    const x0 = Math.max(0, Math.round((wd.l - pr.l) * kx)), x1 = Math.min(c.width, Math.round((wd.r - pr.l) * kx));
+    const y0 = Math.max(0, Math.round((wd.base - 0.35 * wd.size - pr.t) * ky)), y1 = Math.min(c.height, Math.round((wd.base - pr.t) * ky));
     if (x1 <= x0 || y1 <= y0) return 0;
     const d = g.getImageData(x0, y0, x1 - x0, y1 - y0).data; let n = 0, all = 0;
     for (let i = 0; i < d.length; i += 4) { all++; const [r, gr, b] = [d[i], d[i + 1], d[i + 2]]; if ((gr - b > 22 || r - b > 34) && Math.min(r, gr, b) < 215) n++; }
@@ -421,8 +423,10 @@ OPENING_JS = """() => {
   const words2 = rect(sec.querySelector('h1 + div'));
   const ground = Number(getComputedStyle(sec).getPropertyValue('--paint-ground'));
   const end = Number(getComputedStyle(sec).getPropertyValue('--paint-end'));
-  const sc = pr.w / Number(getComputedStyle(sec).getPropertyValue('--paint-w'));
-  return {paint: pr, k, loaded: paint.complete && paint.naturalWidth > 0, blend: getComputedStyle(paint).mixBlendMode,
+  const sc = pr.h / Number(paint.getAttribute('height'));
+  // The golden canopy occupies columns 908–978 of the original 1536px plate.
+  const tree = [908, 978].map(x => pr.l + pr.w * x / Number(paint.getAttribute('width')));
+  return {paint: pr, bottle: br, tree, loaded: paint.complete && paint.naturalWidth > 0, blend: getComputedStyle(paint).mixBlendMode,
     z: getComputedStyle(paint).zIndex, foot: br.t + br.h * 0.962, ground: pr.t + ground * sc, last: pr.t + end * sc,
     land, front: front ? {...rect(front), loaded: front.complete && front.naturalWidth > 0} : null, words: words2.t,
     scroll: document.documentElement.scrollWidth - innerWidth};
@@ -430,8 +434,8 @@ OPENING_JS = """() => {
 
 
 def opening(browser):
-    """The hills of Minas Gerais behind the approved name and bottle (November 18, 2026)."""
-    for w, h in SIZES:
+    """The quiet hills in option B, including narrow phones and wide desktops."""
+    for w, h in [*SIZES, (320, 740), (2560, 1440)]:
         ctx, page, _, _ = opened(browser, w, h, reduced=True)
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(400)
@@ -443,6 +447,10 @@ def opening(browser):
         check(f"{tag}: the bottle's foot stands on its ground row", abs(m["foot"] - m["ground"]) <= 1.5, f"foot {m['foot']:.1f}, ground {m['ground']:.1f}")
         check(f"{tag}: a strip of sky under the name (no land over its baselines)", all(f < 0.01 for f in m["land"]), ", ".join(f"{f:.3f}" for f in m["land"]))
         f = m["front"]
+        br = m["bottle"]
+        glass_left = br["l"] + br["w"] * BOTTLE_BOUNDS[0]
+        glass_right = br["l"] + br["w"] * BOTTLE_BOUNDS[2]
+        check(f"{tag}: the whole yellow canopy sits behind the glass", glass_left <= m["tree"][0] < m["tree"][1] <= glass_right)
         check(f"{tag}: the front ground lies on the bottle's foot", f is not None and f["loaded"] and f["t"] <= m["foot"] <= f["b"], str(f)[:120])
         check(f"{tag}: the words start under the last paint", m["words"] >= m["last"] + 8, f"words {m['words']:.0f}, last paint {m['last']:.0f}")
         check(f"{tag}: no sideways scroll", m["scroll"] <= 0, f"{m['scroll']}px")

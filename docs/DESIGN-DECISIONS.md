@@ -509,6 +509,10 @@ These sit on top of `DESIGN.md`.
   `reference/ink-pages/propolis/build_propolis_opening.py` (Codex painting `opening-ipemid-bh`,
   `paint_opening.sh`); mockups `reference/ink-pages/mockups/propolis-opening/`. Live November
   18, 2026 (`main` `36fc975`).
+  **Option B, December 2, 2026 (Mo's pick).** In the opening, reframe the same hills so the
+  bottle covers the entire yellow ipê. On desktop the two halves of the name sit closer to the
+  glass and slightly higher in the sky. On phones the stacked name lifts a little beside the
+  bottle. The approved views are in `reference/ink-pages/mockups/propolis-hero-spacing/`.
 - **Green Bee Propolis bee tree (Mo, November 20, 2026).** In “Why green propolis,” the trunk
   should feel like it continues above and below the hollow. Let the bark and its gold cracks
   trail into the paper at both ends, including while the gold is spreading.
