@@ -1,0 +1,64 @@
+/* Browser-only studies for the Green Bee Propolis opening. */
+@media (min-width: 960px) {
+  html[data-study="a"] #product-name [data-name-left] {
+    transform: translateY(clamp(-84px, -4.7vw, -42px));
+  }
+  html[data-study="a"] #product-name [data-name-right] {
+    transform: translateY(clamp(-75px, -4.25vw, -40px));
+  }
+  html[data-study="b"] #product-name [data-name-left] {
+    font-size: clamp(94px, 10.2vw, 193px);
+    transform: translate(2.1vw, -0.16em);
+  }
+  html[data-study="b"] #product-name [data-name-right] {
+    font-size: clamp(76px, 7.95vw, 154px);
+    transform: translate(-2.1vw, -0.21em);
+  }
+}
+
+@media (max-width: 959px) {
+  html[data-study="a"] #product-name [data-mobile-name] {
+    transform: translateY(-0.65em);
+  }
+  html[data-study="a"] #product-name [data-opening-painting],
+  html[data-study="a"] #product-name [data-opening-front] {
+    transform: scaleX(-1);
+  }
+  html[data-study="a"] #product-name span:has(> [data-opening-painting]) {
+    --paint-at: 0.62;
+  }
+  html[data-study="a"] #product-name [data-opening-front] {
+    left: calc(50% - var(--paint-at) * var(--paint-span) + (var(--paint-w) - var(--paint-front-x) - var(--paint-front-w)) * var(--paint-span) / var(--paint-w));
+  }
+  html[data-study="b"] #product-name [data-mobile-name] {
+    transform: translateY(-0.26em);
+  }
+}
+
+/* Put the flowering crown directly in the bottle's silhouette. Keep a full sky
+   at both edges and preserve the original vertical scale and ground line. */
+html[data-study="b"] #product-name [data-opening-painting] {
+  left: calc(50% - 0.615 * var(--study-width));
+  width: var(--study-width);
+  height: calc(891 * var(--paint-span) / var(--paint-w));
+}
+html[data-study="b"] #product-name span:has(> [data-opening-painting]) {
+  --study-width: max(var(--paint-span), 132vw);
+}
+html[data-study="b"] #product-name [data-opening-front] {
+  visibility: hidden;
+}
+/* Reuse the ridge directly in front of the glass at its new location. The
+   feathered edge admits just a little of the hillside over the base. */
+html[data-study="b"] #product-name span:has(> [data-opening-painting])::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: calc(50% - 0.615 * var(--study-width));
+  top: calc(96.2% - var(--paint-ground) * var(--paint-span) / var(--paint-w));
+  width: var(--study-width);
+  height: calc(891 * var(--paint-span) / var(--paint-w));
+  background: url("/images/products/green-bee-propolis/ink/opening-minas-v1.webp") center / 100% 100% no-repeat;
+  mask-image: radial-gradient(ellipse 6.5% 2.5% at 61.5% 87.8%, black 30%, transparent);
+}

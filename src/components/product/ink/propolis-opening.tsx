@@ -51,11 +51,13 @@ function followChapter(event: MouseEvent<HTMLAnchorElement>) {
  *  bottle's foot stands on, its last paint, and where its front ground lies on it. */
 const PAINT = {
   "--paint-w": art.sky.width,
+  "--paint-h": art.sky.height,
   "--paint-ground": art.ground,
   "--paint-end": art.end,
   "--paint-front-x": art.front.x,
   "--paint-front-y": art.front.y,
   "--paint-front-w": art.front.width,
+  "--paint-front-h": art.front.height,
 } as CSSProperties;
 
 /** Mo's preferred composition: Green / the real bottle / Bee Propolis.
@@ -102,7 +104,7 @@ export function PropolisOpening({ product }: { product: InkProduct }) {
               alt=""
               width={art.sky.width}
               height={art.sky.height}
-              sizes="(min-width: 960px) 101vw, (min-width: 600px) 1150px, 960px"
+              sizes="(min-width: 872px) 132vw, (min-width: 600px) 1150px, (min-width: 536px) 160vw, 858px"
               loading="eager"
             />
             <Image
@@ -112,7 +114,7 @@ export function PropolisOpening({ product }: { product: InkProduct }) {
               alt=""
               width={art.front.width}
               height={art.front.height}
-              sizes="(min-width: 960px) 11vw, 120px"
+              sizes="(min-width: 872px) 17.2vw, (min-width: 600px) 150px, (min-width: 536px) 20.9vw, 112px"
               loading="eager"
             />
           </span>
