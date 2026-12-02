@@ -4,6 +4,15 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On December 2, 2026, Mo approved publishing the updated Support page. The release advanced
+public main from `e766ca22` to `68bad317`. The demo moved to
+`bigh-website-3k1ok12ml-sarkuseq1999s-projects.vercel.app` (`dpl_DaH4RdmcfHDa1FdjZdjL2D8sbz2n`).
+Fresh signed-out Chrome sessions on the plain demo address saw the watercolor book, return parcel,
+mailbox and thank-you cup. After scrolling back from the footer, the menu cleared the porch
+by 14 px at 2546 px wide and 12 px at 390 px wide. On the public demo, checked sequentially,
+`qa_support` passed **346/346**, `qa_home_ink` **291/291**, `qa_nav` **326/326** and the
+Propolis chapter shortcuts (`qa_propolis_ink --only=navigation`) **27/27**.
+
 On December 2, 2026, Mo approved publishing option B for the Green Bee Propolis opening.
 The name sits closer to the bottle and the bottle covers the yellow ipê. The release was a
 fast-forward from `34b047b7` to `e766ca22`, containing the hero from studio's `9d9983e4`.

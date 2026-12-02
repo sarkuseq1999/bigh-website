@@ -5,12 +5,15 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
-- **Support watercolors, December 2, 2026 (local preview).** The book, return parcel, rural
+- **Support watercolors, December 2, 2026 (live on the public demo).** The book, return parcel, rural
   mailbox and thank-you cup now use the colors of the California porch. The cup's gold steam
   meets the surface of the tea on desktop and phone. The [picture notes](../reference/ink-pages/support/README.md)
   cover the originals, rebuild command and screenshots. All 346 Support browser checks passed,
   including the return from the footer and the delayed cup and steam. The artwork checks,
   production build, lint and type check also passed, along with 291 homepage and 326 menu checks.
+  Mo approved publishing. The public release is `68bad317`. Signed-out Chrome sessions at
+  2546 and 390 px confirmed the four paintings and the return from the footer on the plain
+  demo address. See the [release checks](public-demo.md).
 
 - **Green Bee Propolis hero, December 2, 2026 (Mo chose B, live on the public demo).** The same Minas Gerais
   painting is reframed so the bottle hides the yellow ipê. The name sits closer to the bottle
@@ -26,9 +29,9 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   browsers confirmed B at 1440 and 390 px. Public Propolis, homepage and navigation checks
   passed 406/406, 291/291 and 326/326. See the [public demo log](public-demo.md).
 
-- **Support opening, December 2, 2026 (Codex, local review).** The public demo's porch roof
+- **Support opening, December 2, 2026 (live with the watercolors).** The previous porch roof
   started 88px down the page under a 104px menu on a 2546px screen. Returning from the footer
-  exposed the hard crop. The local opening keeps the complete California porch below the menu,
+  exposed the hard crop. The published opening keeps the complete California porch below the menu,
   with its paper divided out and its width limited by the reading column and viewport. Contact
   links have 48px targets. The first button opens email while sending is in preview and reaches
   the form when sending is configured. The questions shortcut lands on its heading.
