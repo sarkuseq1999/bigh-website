@@ -5,6 +5,13 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Support watercolors, December 2, 2026 (local preview).** The book, return parcel, rural
+  mailbox and thank-you cup now use the colors of the California porch. The cup's gold steam
+  meets the surface of the tea on desktop and phone. The [picture notes](../reference/ink-pages/support/README.md)
+  cover the originals, rebuild command and screenshots. All 346 Support browser checks passed,
+  including the return from the footer and the delayed cup and steam. The artwork checks,
+  production build, lint and type check also passed, along with 291 homepage and 326 menu checks.
+
 - **Green Bee Propolis hero, December 2, 2026 (Mo chose B, local).** The same Minas Gerais
   painting is reframed so the bottle hides the yellow ipê. The name sits closer to the bottle
   on desktop and a little higher on a phone. The bottle stays opaque as the title arrives.

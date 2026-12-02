@@ -16,7 +16,7 @@ import { useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useCopy } from "@/i18n/use-copy";
 import { useSteamGate, useWordsLang } from "./spread";
-import { cup } from "./support-art";
+import { cup } from "./support-california-art";
 import { support } from "./support-content";
 import {
   checkFields,

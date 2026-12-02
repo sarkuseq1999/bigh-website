@@ -556,7 +556,7 @@ def form(browser):
 
 def is_cup(url):
     """The thank-you's cup picture, as Next's image route serves it (its steam is "cup-steam-v2")."""
-    return "/_next/image" in url and "cup-v2" in url
+    return "/_next/image" in url and "cup-california-v1" in url
 
 
 def is_cup_steam(url):

@@ -6,6 +6,11 @@ Codex's 32 KiB read limit. These are still binding rules, page by page. Older no
 
 These sit on top of `DESIGN.md`.
 
+- **Support illustrations, December 2, 2026.** Mo asked for color throughout Support to match
+  the rest of the site. The book, return parcel, mailbox and thank-you cup use the porch's
+  California watercolor palette. Sage, ochre and warm brown carry the objects, with blue-violet
+  in the shadows. The rising gold steam still belongs to the thank-you moment.
+
 - **Support opening, December 2, 2026.** Mo asked for the homepage's feel and flagged a hard
   cut through the porch roof when returning from the footer on a wide monitor. The local review
   keeps the California porch and “Pull up a chair. We’re listening.” The whole painting sits

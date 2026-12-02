@@ -1,4 +1,4 @@
-"""Check the Support page's built paintings (run after build_support.py).
+"""Check the Support page's original ink plates and current California watercolors.
 
 usage: python -X utf8 reference/ink-pages/support/check_support.py
 """
@@ -68,5 +68,19 @@ if not fails:
     check("support-art.ts places the steam on the porch and the cup", len(re.findall(r"\bsteam: \{", ts)) == 2)
     check("the cup's steam is its own picture (cup-steam-v2.webp), not the porch's",
           '"/images/support/cup-steam-v2.webp"' in ts and ts.count("porch-steam-v1.webp") == 1)
+
+current = TS.with_name("support-california-art.ts").read_text(encoding="utf-8")
+for name in ("book", "parcel", "mailbox", "cup"):
+    plate = re.search(rf'export const {name} = \{{[^}}]*?src: "/images/support/([^"]+)"', current)
+    check(f"{name}: current illustration exists", plate and (OUT / plate[1]).is_file())
+    if plate and (OUT / plate[1]).is_file():
+        with Image.open(OUT / plate[1]) as img:
+            rgb = np.asarray(img.convert("RGB"))
+        # Exclude open paper. The old monochrome plates had almost no visibly colored strokes.
+        pigment = rgb[rgb.min(axis=2) < 220]
+        check(f"{name}: the painted areas carry visible color",
+              len(pigment) > 0 and (np.ptp(pigment, axis=1) > 32).mean() > 0.25)
+        edge = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+        check(f"{name}: its paper blends at all four edges", edge.min() >= 238, int(edge.min()))
 print(f"\n{'ALL PASS' if not fails else f'{len(fails)} FAILED'}")
 sys.exit(1 if fails else 0)
