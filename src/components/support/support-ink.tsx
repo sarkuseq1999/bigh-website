@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Clock3, Mail, Phone, Sun } from "lucide-react";
 import { InkPage } from "@/components/ink/ink-page";
 import base from "@/components/ink/ink.module.css";
 import { useCopy } from "@/i18n/use-copy";
@@ -13,76 +12,73 @@ import page from "./support-page.module.css";
 import studio from "./support-california.module.css";
 
 // Approved California composition, retaining native navigation, copy and the Support form.
-function Opening() {
+function Opening({ live }: { live: boolean }) {
   const copy = useCopy();
+  const lang = useWordsLang();
   const o = support.opening;
   const title = copy(o.lead);
   const split = title.indexOf(". ");
   return (
     <section className={studio.opening} data-part="opening" aria-labelledby="support-title">
-      <div className={studio.scene}>
+      <div className={[base.wrap, studio.hero].join(" ")}>
         <Painting
+          className={studio.scene}
           art={porch}
           alt={copy(ALT.porch)}
-          sizes="(max-width: 700px) 100vw, 75vw"
+          caption={<span lang={lang("Illustration")}>{copy("Illustration")}</span>}
+          sizes="(max-width: 699px) min(85vw, 420px), (max-width: 1000px) 62vw, min(68vw, 990px, max(550px, calc(150svh - 435px)))"
           preload
         />
-      </div>
-      <div className={[base.wrap, studio.hero].join(" ")}>
         <div className={studio.heroCopy}>
-          <p className={studio.eyebrow}>
-            <Sun aria-hidden="true" />
-            {copy(o.eyebrow)}
-          </p>
+          <p className={base.label}>{copy(o.eyebrow)}</p>
           <h1 id="support-title" className={studio.title}>
             {split < 0 ? (
               title
             ) : (
               <>
-                {title.slice(0, split + 1)}
-                <br />
+                {title.slice(0, split + 1)} <br />
                 {title.slice(split + 2)}
               </>
             )}
           </h1>
           <p className={studio.lede}>{copy(o.description)}</p>
           <div className={studio.actions}>
-            <a className={base.pill} href="#write">
-              <Mail size={19} aria-hidden="true" />
-              {copy(support.write.label)}
+            <a
+              className={base.pill}
+              href={live ? "#write-title" : o.email.href}
+              data-scroll-heading={live ? "" : undefined}
+              lang={lang(live ? support.write.label : o.email.label)}
+            >
+              {copy(live ? support.write.label : o.email.label)}
             </a>
-            <a className={studio.textLink} href="#questions">
+            <a
+              className={base.textLink}
+              href="#questions-title"
+              lang={lang(o.browse)}
+              data-scroll-heading=""
+            >
               {copy(o.browse)}
             </a>
           </div>
         </div>
       </div>
-      <div className={studio.reach}>
-        <dl className={[base.wrap, studio.contact].join(" ")}>
+      <div className={base.wrap}>
+        <dl className={studio.contact}>
           <div>
-            <Phone aria-hidden="true" />
-            <div>
-              <dt>{copy(o.call.label)}</dt>
-              <dd>
-                <a href={o.call.href}>{o.call.value}</a>
-              </dd>
-            </div>
+            <dt>{copy(o.call.label)}</dt>
+            <dd>
+              <a href={o.call.href}>{o.call.value}</a>
+            </dd>
           </div>
           <div>
-            <Mail aria-hidden="true" />
-            <div>
-              <dt>{copy(o.email.label)}</dt>
-              <dd>
-                <a href={o.email.href}>{o.email.value}</a>
-              </dd>
-            </div>
+            <dt>{copy(o.email.label)}</dt>
+            <dd>
+              <a href={o.email.href}>{o.email.value}</a>
+            </dd>
           </div>
           <div>
-            <Clock3 aria-hidden="true" />
-            <div>
-              <dt>{copy(o.hours.label)}</dt>
-              <dd>{copy(o.hours.value)}</dd>
-            </div>
+            <dt>{copy(o.hours.label)}</dt>
+            <dd>{copy(o.hours.value)}</dd>
           </div>
         </dl>
       </div>
@@ -211,7 +207,7 @@ export function SupportInk({ titleFont, live }: { titleFont: string; live: boole
     <InkPage current="support" className={`${page.supportPage} ${titleFont}`}>
       {() => (
         <div data-support="porch" lang="en">
-          <Opening />
+          <Opening live={live} />
           <Questions />
           <Returns />
           <Write live={live}>

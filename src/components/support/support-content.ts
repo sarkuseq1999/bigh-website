@@ -15,10 +15,10 @@
 export const support = {
   opening: {
     title: "How can we help?",
-    eyebrow: "BiGH customer care",
+    eyebrow: "Customer care",
     description:
-      "Have a question about your order or one of our products? Our team in Glendora, California, is here to help.",
-    browse: "Browse common questions",
+      "Our team in Glendora, California, can help with orders, returns, and product questions.",
+    browse: "Common questions",
     lead: "Pull up a chair. We’re listening.",
     call: { label: "Call us", value: "800-919-2089", href: "tel:+18009192089" },
     email: { label: "Email us", value: "support@bighnow.com", href: "mailto:support@bighnow.com" },

@@ -74,6 +74,7 @@ export function useSteamGate() {
 export function Painting({
   art,
   alt,
+  caption,
   sizes,
   eager = false,
   preload = false,
@@ -82,6 +83,7 @@ export function Painting({
 }: {
   art: Art;
   alt: string;
+  caption?: ReactNode;
   sizes: string;
   /** Reaches into the first screen on some windows: loading="eager" (so Next's dev check never
    *  calls it a lazy LCP), but fetchPriority="low": React then writes no preload for it, and it
@@ -132,6 +134,7 @@ export function Painting({
           />
         ) : null}
       </span>
+      {caption && <figcaption className={base.caption}>{caption}</figcaption>}
     </figure>
   );
 }

@@ -1,194 +1,200 @@
+/* The porch and the words share a sheet. Its width follows the text column even on
+   an ultrawide screen, so the roof and chairs always fit the opening at their own ratio. */
 .opening {
-  position: relative;
-  overflow: clip;
-  padding-block-start: 88px;
+  padding-block-start: 108px;
 }
+
 .opening .hero {
   position: relative;
-  display: flex;
+  display: grid;
   align-items: center;
-  min-height: clamp(515px, 46vw, 720px);
-  padding-block: clamp(54px, 6vw, 96px);
-  pointer-events: none;
+  padding-block: 10px 24px;
 }
+
+.opening .scene,
 .heroCopy {
-  width: min(100%, 575px);
-  pointer-events: auto;
+  grid-area: 1 / 1;
 }
-.scene {
-  position: absolute;
-  inset: 88px 0 105px auto;
-  width: 75%;
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent 2%, rgb(0 0 0 / 25%) 20%, #000 51%);
+
+.opening figure.scene {
+  --bloom-origin: 74% 58%;
+  width: min(68vw, 990px, max(550px, calc(150svh - 435px)));
+  justify-self: end;
+  margin: 0 calc(0px - min(var(--gutter), 5vw)) 0 0;
 }
-.opening .scene figure {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  margin: 0;
+
+.opening .scene figcaption {
+  margin: 3px min(5vw, var(--gutter)) 0 0;
+  text-align: end;
 }
-.scene figure > span {
-  height: 100%;
+
+.heroCopy {
+  position: relative;
+  width: 43%;
+  padding-block: 32px;
 }
-.opening .scene img {
-  height: 100%;
-  object-fit: cover;
-  object-position: 73% 56%;
-  mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
-}
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #65502c;
-  font-size: 14px;
-  font-weight: 550;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-.eyebrow > svg {
-  width: 28px;
-  height: 28px;
-  color: #906729;
-}
-.opening h1.title {
-  margin: 19px 0 0;
-  color: var(--ink);
-  font-size: clamp(47px, 6.05vw, 96px);
-  font-weight: var(--display-weight, 500);
-  line-height: 0.99;
-  letter-spacing: -0.051em;
-}
-.opening p.lede {
-  max-width: 420px;
-  margin: 25px 0 0;
+
+.heroCopy p:first-child {
   color: var(--muted);
-  font-size: clamp(17px, 1.4vw, 21px);
-  line-height: 1.48;
-  text-wrap: pretty;
+  font-size: 17px;
 }
+
+.opening h1.title {
+  margin: 16px 0 0;
+  font-size: clamp(48px, 5.6vw, 88px);
+  font-weight: var(--display-weight);
+  line-height: 0.99;
+  letter-spacing: -0.034em;
+}
+
+.opening p.lede {
+  max-width: 35ch;
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: clamp(18px, 1.45vw, 21px);
+  line-height: 1.45;
+}
+
 .actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px 24px;
-  margin-top: 30px;
+  flex-wrap: wrap;
+  gap: 8px clamp(16px, 2vw, 30px);
+  margin-block-start: 25px;
 }
-.textLink {
+
+.opening .contact {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr 1.2fr;
+  gap: clamp(18px, 3vw, 50px);
+  margin: 0;
+  padding-block: 24px 16px;
+  border-top: 1px solid var(--hair);
+}
+
+.contact dt {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.contact dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.35;
+  font-weight: 450;
+}
+
+.contact dd a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  color: var(--ink);
+  min-height: 48px;
   text-decoration: underline;
-  text-underline-offset: 5px;
-  font-size: 16px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--hair);
 }
-.reach {
-  position: relative;
-  border-block: 1px solid var(--line);
-  background: rgb(232 223 201 / 12%);
+
+.contact dd a:hover {
+  text-decoration-color: var(--ink);
 }
-.opening dl.contact {
-  display: grid;
-  grid-template-columns: 1fr 1.12fr 1.2fr;
-  padding-block: 22px;
-  margin-block: 0;
+
+.contact dd a[href^="tel:"] {
+  font-variant-numeric: lining-nums tabular-nums;
 }
-.contact > div {
-  display: flex;
-  align-items: center;
-  gap: 15px;
+
+.contact > div:last-child dd {
+  padding-block: 9px;
 }
-.contact > div + div {
-  padding-inline-start: clamp(12px, 3vw, 45px);
-  border-inline-start: 1px solid var(--line);
-}
-.contact > div > svg {
-  color: #82652d;
-  width: 22px;
-  height: 22px;
-  flex: none;
-}
-.contact dt {
-  font-size: 14px;
-  color: var(--muted);
-}
-.contact dd {
-  margin: 3px 0 0;
-  line-height: 1.25;
-  font-size: clamp(15px, 1.48vw, 22px);
-  font-weight: 550;
-}
-.contact a {
-  color: var(--ink);
-}
-@media (max-width: 700px) {
-  .opening {
-    display: flex;
-    flex-direction: column;
-    padding-block-start: 82px;
-  }
+
+@media (min-width: 700px) and (max-width: 1000px) {
   .opening .hero {
-    order: 0;
-    min-height: 0;
-    padding-block: 36px 0;
+    padding-block: 30px;
   }
-  .scene {
-    position: relative;
-    order: 1;
-    inset: auto;
-    width: 100%;
-    height: clamp(220px, 60vw, 360px);
-    margin-top: 8px;
-    mask-image: none;
+  .heroCopy {
+    width: 49%;
   }
-  .opening .scene img {
-    object-position: 82% 58%;
-    mask-image: linear-gradient(180deg, transparent, #000 13%, #000 85%, transparent);
+  .opening figure.scene {
+    width: 62vw;
   }
-  .reach {
-    order: 2;
-  }
-  .opening dl.contact {
-    grid-template-columns: 0.78fr 1.22fr;
-    gap: 13px 6px;
-    padding-block: 16px;
-  }
-  .contact > div {
-    align-items: flex-start;
-    gap: 7px;
-  }
-  .contact > div + div {
-    border-inline-start: 0;
-    padding-inline-start: 0;
-  }
-  .contact > div:last-child {
-    grid-column: 1/-1;
-    border-top: 1px solid var(--line);
-    padding-top: 10px;
-  }
-  .contact > div > svg {
-    width: 17px;
-    height: 17px;
-  }
-  .contact dd {
-    overflow-wrap: anywhere;
-  }
-  .opening h1.title {
-    font-size: clamp(42px, 10vw, 69px);
-  }
-  .opening p.lede {
-    margin-top: 17px;
-  }
-  .actions {
-    margin-top: 19px;
-    gap: 7px 13px;
+  .opening .contact {
+    grid-template-columns: 0.8fr 1fr 1fr;
   }
 }
 
-@media (max-width: 355px) {
-  .opening dl.contact {
+@media (max-width: 699px) {
+  .opening {
+    padding-block-start: 82px;
+  }
+
+  .opening .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 0 21px;
+  }
+
+  .opening figure.scene {
+    align-self: center;
+    width: min(100%, 420px);
+    margin: 6px 0 0;
+  }
+
+  .opening .scene figcaption {
+    margin: 0;
+  }
+
+  .heroCopy {
+    width: 100%;
+    padding: 0;
+    margin-top: 4px;
+  }
+
+  .opening h1.title {
+    margin-top: 9px;
+    font-size: clamp(44px, 12.4vw, 65px);
+  }
+
+  .opening p.lede {
+    margin-top: 14px;
+  }
+
+  .actions {
+    margin-top: 16px;
+    gap: 6px 18px;
+  }
+
+  .opening .contact {
     grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .contact > div {
+    display: grid;
+    grid-template-columns: minmax(70px, 0.45fr) 1.55fr;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact dd {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .opening .actions {
+    gap: 6px 14px;
+  }
+
+  .opening .actions a {
+    font-size: 17px;
+  }
+
+  .opening .actions a:first-child {
+    padding-inline: 18px;
   }
 }

@@ -6,6 +6,13 @@ Codex's 32 KiB read limit. These are still binding rules, page by page. Older no
 
 These sit on top of `DESIGN.md`.
 
+- **Support opening, December 2, 2026.** Mo asked for the homepage's feel and flagged a hard
+  cut through the porch roof when returning from the footer on a wide monitor. The local review
+  keeps the California porch and “Pull up a chair. We’re listening.” The whole painting sits
+  below the menu at its own proportions, with its paper lifted out. Phone visitors see the chairs
+  above the invitation. The contact details use sentence case, ink links and a fine rule.
+  The main action opens email during the form preview and leads to the form when sending is live.
+
 - **Shared theme, own design.** Every page shares only the theme: rice paper, sumi ink, one gold leaf
   for energy, Switzer (Ysabeau for titles), the menu bar, the footer, honesty labels, the slow pace.
   Each page needs its own layout, its own new paintings and its own signature moment. Never reuse the

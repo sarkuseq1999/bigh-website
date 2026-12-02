@@ -1,6 +1,6 @@
 // Approved California Support plates, November 20, 2026. Original ink assets remain in place.
 export const porch = {
-  src: "/images/support/porch-california-v1.webp",
+  src: "/images/support/porch-california-v2.webp",
   width: 1536,
   height: 1024,
 } as const;

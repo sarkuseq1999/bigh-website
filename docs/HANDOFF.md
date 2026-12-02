@@ -5,6 +5,20 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Support opening, December 2, 2026 (Codex, local review).** The public demo's porch roof
+  started 88px down the page under a 104px menu on a 2546px screen. Returning from the footer
+  exposed the hard crop. The local opening keeps the complete California porch below the menu,
+  with its paper divided out and its width limited by the reading column and viewport. Contact
+  links have 48px targets. The first button opens email while sending is in preview and reaches
+  the form when sending is configured. The questions shortcut lands on its heading.
+  The art builds with `reference/ink-pages/support/build_california_porch.py`. The desktop,
+  wide-screen and phone captures are in `reference/ink-pages/mockups/support/december-opening/`.
+  `qa_support` passed 346/346, including the footer-to-top trip, and the Propolis shortcut
+  regression passed 27/27 on the built site. Homepage passed 291/291 and navigation 326/326.
+  In Chrome the logo stayed inside the window throughout the return at 2546px and 390px.
+  With dummy mail settings the form shortcut reached its heading on desktop, touch and reduced
+  motion. Lint, type checking, production build and formatting checks also passed.
+
 - **Green Bee Propolis, round four, November 28, 2026 (Claude Code; LIVE on Mo's "Yes, push it":
   `main` `be971a2a`, production `dpl_EMmPj6pF9EjD75aZrZRkEjJ8P8DS`, the demo alias on it; public
   checks in [the public demo log](public-demo.md)).** Mo answered the open choices with "Your picks" (Claude's

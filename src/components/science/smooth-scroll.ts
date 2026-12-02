@@ -26,11 +26,11 @@ export function useSmoothScroll(enabled: boolean) {
       if (!link || link.getAttribute("href") === "#") return;
       const target = document.querySelector(link.getAttribute("href")!);
       if (!target) return;
-      // Opt-in chapter shortcuts (Propolis): native focus/auto-scroll can move the window
+      // Opt-in chapter shortcuts: native focus/auto-scroll can move the window
       // before Lenis's next frame. Measure the actual document position, resync that frame,
       // and land on the heading. Other site anchors retain their existing behavior below.
       const heading = link.hasAttribute("data-scroll-heading")
-        ? target.querySelector<HTMLElement>("h2")
+        ? target.closest<HTMLHeadingElement>("h2") || target.querySelector<HTMLHeadingElement>("h2")
         : null;
       if (heading) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
