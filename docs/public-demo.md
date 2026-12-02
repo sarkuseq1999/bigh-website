@@ -4,6 +4,15 @@ Mo explicitly requested a public demo after colleagues could not open the tokeni
 
 **Share this stable address: https://bigh-website-demo.vercel.app/**
 
+On December 2, 2026, Mo approved publishing option B for the Green Bee Propolis opening.
+The name sits closer to the bottle and the bottle covers the yellow ipê. The release was a
+fast-forward from `34b047b7` to `e766ca22`, containing the hero from studio's `9d9983e4`.
+The demo moved to `bigh-website-2h12plqj2-sarkuseq1999s-projects.vercel.app`
+(`dpl_Cq2paFq11QnLFSsRGde2jA6uQ2Bj`). Fresh signed-out browsers on the plain demo address
+confirmed the updated ridge and matched the chosen layout at 1440 and 390 px. The exact release
+passed 406/406 product checks before the push. On the public demo, checked sequentially,
+`qa_propolis_ink` passed **406/406**, `qa_home_ink` **291/291** and `qa_nav` **326/326**.
+
 On November 28, 2026, Mo said "Yes, push it" for Green Bee Propolis's clinical-trial answer
 starting with a plain "No." (his "Yes" to it the same day, as on Nature Calm and Turmerific).
 `origin/main` had not moved since round four, so the push was a fast-forward of the tested

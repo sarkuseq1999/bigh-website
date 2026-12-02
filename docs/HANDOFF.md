@@ -12,7 +12,7 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   including the return from the footer and the delayed cup and steam. The artwork checks,
   production build, lint and type check also passed, along with 291 homepage and 326 menu checks.
 
-- **Green Bee Propolis hero, December 2, 2026 (Mo chose B, local).** The same Minas Gerais
+- **Green Bee Propolis hero, December 2, 2026 (Mo chose B, live on the public demo).** The same Minas Gerais
   painting is reframed so the bottle hides the yellow ipê. The name sits closer to the bottle
   on desktop and a little higher on a phone. The bottle stays opaque as the title arrives.
   The approved comparisons are in `reference/ink-pages/mockups/propolis-hero-spacing/`.
@@ -20,6 +20,11 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
   from 320 to 2560 px. Desktop, phone, entrance and scrolled captures are in
   `scripts/qa/out/propolis-hero-b/`. Lint, types and formatting passed. On that build,
   Propolis passed 406/406, the homepage 291/291 and navigation 326/326.
+  Mo approved publishing the hero. The release from public main is `e766ca22`
+  for the hero only. The rebuilt release passed all 406 Propolis
+  checks. The stable demo serves `dpl_Cq2paFq11QnLFSsRGde2jA6uQ2Bj`; fresh signed-out
+  browsers confirmed B at 1440 and 390 px. Public Propolis, homepage and navigation checks
+  passed 406/406, 291/291 and 326/326. See the [public demo log](public-demo.md).
 
 - **Support opening, December 2, 2026 (Codex, local review).** The public demo's porch roof
   started 88px down the page under a 104px menu on a 2546px screen. Returning from the footer
