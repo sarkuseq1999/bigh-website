@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Advanced OPC Formula · Desktop alignment</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: clamp(14px, 2vw, 32px); color: #201e19; background: #fbf9f4; font-family: system-ui, sans-serif; }
+      header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-bottom: 20px; }
+      h1 { font-size: clamp(20px, 2vw, 30px); letter-spacing: -0.04em; font-weight: 550; margin: 0; }
+      nav { display: flex; flex-wrap: wrap; gap: 4px; }
+      button { font: inherit; border: 0; background: transparent; border-radius: 30px; padding: 10px 14px; min-height: 44px; cursor: pointer; color: inherit; }
+      button[aria-pressed="true"] { color: #fbf9f4; background: #22201d; }
+      main { display: grid; gap: 18px; }
+      figure { margin: 0; min-width: 0; }
+      figcaption { margin-bottom: 6px; font-weight: 600; }
+      img { display: block; width: 100%; height: auto; }
+      @media (min-width: 900px) {
+        main[data-view="both"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Advanced OPC Formula</h1>
+      <nav aria-label="Compare desktop layouts">
+        <button type="button" data-choice="both" aria-pressed="true">Both</button>
+        <button type="button" data-choice="centered" aria-pressed="false">A1 · Centered</button>
+        <button type="button" data-choice="flush-left" aria-pressed="false">A2 · Left aligned</button>
+      </nav>
+    </header>
+    <main data-view="both">
+      <figure id="centered">
+        <figcaption>A1 · Centered</figcaption>
+        <a href="compare-centered.webp"><img src="compare-centered.webp" alt="OPC centered over Formula, to the right of the bottle." /></a>
+      </figure>
+      <figure id="flush-left">
+        <figcaption>A2 · Left aligned</figcaption>
+        <a href="compare-flush-left.webp"><img src="compare-flush-left.webp" alt="OPC and Formula share their left edge, to the right of the bottle." /></a>
+      </figure>
+    </main>
+    <script>
+      const stage = document.querySelector("main");
+      const buttons = document.querySelectorAll("button[data-choice]");
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          const choice = button.dataset.choice;
+          stage.dataset.view = choice;
+          for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+          for (const figure of stage.children) figure.hidden = choice !== "both" && figure.id !== choice;
+        });
+      }
+    </script>
+  </body>
+</html>

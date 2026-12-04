@@ -114,7 +114,7 @@
   /* The name off the land, as NuriCell's off the sea: both halves lifted --paint-lift of their
      size, so a strip of sky lies between their foot and the land; the bottle stays on the ground. */
   .painted[data-look="ink"] [data-chapter="overview"] h1 > [data-half] {
-    translate: 0 calc(-1em * var(--paint-lift));
+    translate: 0 calc(-1 * var(--paint-name-unit, 1em) * var(--paint-lift));
   }
 
   /* The words start 0.13 of the name's size (and 3px) under the last of the painting: it ends

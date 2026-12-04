@@ -1,14 +1,14 @@
 """QA for Advanced OPC Formula's ink page (Mo, October 16, 2026; picks and paintings in
 reference/ink-pages/opc/README.md). The template is NuriCell's (qa_nuricell_ink.py); this checks
-what Advanced OPC brings: "Advanced" small over "OPC" round the bottle with "Formula", the cut
+what Advanced OPC brings: "Advanced" and "OPC Formula" framing the bottle, the cut
 grape's seeds turning to gold leaf, thirteen ingredients, a painting of Dr. Wang's work (no face), the
 painted sum 2 × 60 = 120, the real bottle inside the vine scene.
 
 Sections (all, or --only=a,b):
   shell       200 in the ink look, one h1 (Advanced OPC Formula), the real bottle, no canvas, no console
               errors (1440x900, 390x844)
-  name        1920 to 360: "Advanced" small over "OPC" and as wide as it, both halves inside the wrap and
-              clear of the bottle, on one row from 960px, side by side over the bottle below; vi too
+  name        2560 to 320: from 960px OPC is centered over Formula beside the bottle (A1).
+              Below that, two centered lines of equal-sized type sit above the bottle (A); vi too
   vineyard    the opening's painting, a vineyard at harvest (Mo picked B, November 16, 2026), 2560 to
               360: drawn and multiplied behind the name, the window's width and up to its top, the
               bottle's foot on its ground with its own grass in front, the name over the hills from
@@ -133,35 +133,42 @@ def shell(browser):
         ctx.close()
 
 
-NAME_BOXES = """() => {
+NAME_BOXES = r"""() => {
   const h = document.querySelector('h1#product-name');
   const wrap = h.parentElement.getBoundingClientRect();
   const style = getComputedStyle(h.parentElement);
   const inner = [wrap.left + parseFloat(style.paddingLeft), wrap.right - parseFloat(style.paddingRight)];
   const box = (el) => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
-  const first = h.querySelector('[class*=first]'), second = h.querySelector('[class*=second]');
-  const lead = h.querySelector('[class*=lead]');
+  const first = h.querySelector('[data-half=first]'), second = h.querySelector('[data-half=second]');
   // The bottle photo itself: since November 16, 2026 the bottle's box also holds the vineyard
   // painting, its side pieces and its front grass (opc-opening.tsx).
   const bottle = h.querySelector('[class*=stand] img[class*=bottle]');
   // The bottle's glass: the photo has a wide transparent margin (its visible part is 51.5% of its
   // width, centred).
   const b = box(bottle), mid = (b.l + b.r) / 2, half = (b.r - b.l) * 0.515 / 2;
-  // The first half's own word ("OPC"): the first cell's box less the lead's.
-  const range = document.createRange();
-  const word = [...first.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
-  let opc = null;
-  if (word) { range.selectNodeContents(word); const r = range.getBoundingClientRect(); opc = { l: r.left, r: r.right, t: r.top, b: r.bottom }; }
-  return { inner, first: box(first), second: box(second), opc,
-           lead: lead ? { ...box(lead), size: parseFloat(getComputedStyle(lead).fontSize), text: lead.textContent.trim() } : null,
-           size: parseFloat(getComputedStyle(h).fontSize),
+  const wordBoxes = el => {
+    const nodes = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const words = [];
+    while (nodes.nextNode()) {
+      const node = nodes.currentNode;
+      const font = getComputedStyle(node.parentElement);
+      for (const match of node.data.matchAll(/[^\s]+/g)) {
+        const range = document.createRange();
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        words.push({ ...box(range), text: match[0], font: [font.fontSize, font.fontWeight, font.fontFamily] });
+      }
+    }
+    return words;
+  };
+  return { inner, first: box(first), second: box(second), words: [...wordBoxes(first), ...wordBoxes(second)],
            glass: { l: mid - half, r: mid + half, t: b.t, b: b.b } };
 }"""
 
 
 def name(browser):
     for locale in ["en", "vn"]:
-        for w, h in SIZES:
+        for w, h in [(2560, 1080), *SIZES, (320, 650)]:
             if locale == "vn" and w not in (1440, 1024, 390):
                 continue
             ctx, page, _, _ = opened(browser, w, h, f"/{locale}/products/{SLUG}", reduced=True)
@@ -172,24 +179,26 @@ def name(browser):
             lo, hi = m["inner"]
             inside = m["first"]["l"] >= lo - 1 and m["second"]["r"] <= hi + 1 and m["first"]["r"] <= hi + 1 and m["second"]["l"] >= lo - 1
             check(f"{tag}: both halves inside the wrap", inside, f"wrap {lo:.0f}-{hi:.0f}, first {m['first']['l']:.0f}-{m['first']['r']:.0f}, second {m['second']['l']:.0f}-{m['second']['r']:.0f}")
-            lead, opc = m["lead"], m["opc"]
-            # The lead's box is its line box (line-height 0.86) and OPC's its glyph box, which reaches
-            # above the line: the lead is over OPC when its box ends within a third of a size of OPC's top.
-            over = lead is not None and opc is not None and lead["b"] <= opc["t"] + 0.34 * m["size"] and (lead["t"] + lead["b"]) < (opc["t"] + opc["b"])
-            check(f"{tag}: Advanced over OPC, small", lead is not None and lead["text"] == "Advanced" and lead["size"] < 0.6 * m["size"] and over,
-                  f"lead {lead['size']:.0f}px of {m['size']:.0f}px, lead bottom {lead['b']:.0f} vs OPC top {opc['t'] if opc else -1:.0f}" if lead else "no lead")
-            if lead and opc:
-                lw, ow = lead["r"] - lead["l"], opc["r"] - opc["l"]
-                check(f"{tag}: Advanced as wide as OPC", abs(lw - ow) <= max(4, 0.06 * ow) and abs(lead["l"] - opc["l"]) <= 2, f"{lw:.0f} vs {ow:.0f}, left {lead['l']:.0f} vs {opc['l']:.0f}")
+            advanced, opc, formula = m["words"]
+            check(f"{tag}: the full name in reading order", [word["text"] for word in m["words"]] == ["Advanced", "OPC", "Formula"])
             if w >= 960:
-                row = abs((m["first"]["t"] + m["first"]["b"]) / 2 - (m["second"]["t"] + m["second"]["b"]) / 2) < 0.35 * m["size"]
-                clear = m["first"]["r"] <= m["glass"]["l"] + 1 and m["second"]["l"] >= m["glass"]["r"] - 1
-                check(f"{tag}: one row, clear of the bottle's glass", row and clear,
-                      f"first ends {m['first']['r']:.0f}, glass {m['glass']['l']:.0f}-{m['glass']['r']:.0f}, second starts {m['second']['l']:.0f}")
+                check(f"{tag}: OPC is centered above Formula in matching type",
+                      opc["t"] < formula["t"] and abs(opc["l"] + opc["r"] - formula["l"] - formula["r"]) <= 2
+                      and opc["font"] == formula["font"])
+                center = (advanced["t"] + advanced["b"]) / 2
+                gap = (opc["b"] + formula["t"]) / 2
+                check(f"{tag}: Advanced centers on the gap between the two words", abs(center - gap) <= 2,
+                      f"Advanced at {center:.1f}, gap at {gap:.1f}")
+                left = m["glass"]["l"] - m["first"]["r"]
+                right = m["second"]["l"] - m["glass"]["r"]
+                check(f"{tag}: breathing room on both sides of the glass", min(left, right) >= 14 and abs(left - right) <= 2, f"{left:.0f}px and {right:.0f}px")
             else:
-                beside = m["second"]["l"] >= m["first"]["r"] + 2 and m["glass"]["t"] >= max(m["first"]["b"], m["second"]["b"]) - 30
-                check(f"{tag}: Advanced-OPC beside Formula over the bottle", beside,
-                      f"first {m['first']['l']:.0f}-{m['first']['r']:.0f}, second {m['second']['l']:.0f}-{m['second']['r']:.0f}, bottle top {m['glass']['t']:.0f}")
+                check(f"{tag}: OPC Formula on one line, all words at the same size and weight",
+                      abs(opc["t"] - formula["t"]) <= 1 and formula["l"] > opc["r"]
+                      and advanced["font"] == opc["font"] == formula["font"])
+                check(f"{tag}: both lines above the bottle", m["first"]["b"] < m["second"]["t"] and m["second"]["b"] < m["glass"]["t"])
+                centers = [(m[key]["l"] + m[key]["r"]) / 2 for key in ("first", "second", "glass")]
+                check(f"{tag}: both lines centered on the bottle", max(centers) - min(centers) <= 1)
             if locale == "en" and w in (1440, 1024, 390):
                 page.screenshot(path=str(OUT / f"name-{w}.png"))
             ctx.close()

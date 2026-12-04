@@ -5,6 +5,16 @@ stop. The rules are in [`AGENTS.md`](../AGENTS.md).
 
 ## Now
 
+- **Advanced OPC Formula hero, December 2, 2026 (local product page).** Mo chose
+  [desktop A1](../reference/ink-pages/mockups/opc-title/compare.html) and
+  [mobile A](../reference/ink-pages/mockups/opc-title/mobile.html). On desktop the bottle
+  stands between “Advanced” and the centered “OPC” over “Formula” stack. On phones the
+  three words use one size and weight in two centered lines above the bottle. All 354
+  OPC checks passed on the local production build, including title placement from 320
+  to 2560px. The desktop and phone captures against the approved mockups, including
+  the entrance and scroll, are in `scripts/qa/out/opc-approved/`. The homepage passed
+  291/291 and navigation 326/326. Lint, type checking and formatting passed.
+
 - **Support watercolors, December 2, 2026 (live on the public demo).** The book, return parcel, rural
   mailbox and thank-you cup now use the colors of the California porch. The cup's gold steam
   meets the surface of the tea on desktop and phone. The [picture notes](../reference/ink-pages/support/README.md)

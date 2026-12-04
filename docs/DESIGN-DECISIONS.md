@@ -218,6 +218,12 @@ These sit on top of `DESIGN.md`.
   picture `reference/ink-pages/opc/build_opc_opening.py` (Codex painting
   `opening-harvest-ah`, `paint_opening.sh`); mockups `reference/ink-pages/mockups/opc-opening/`.
   Live November 16, 2026 (`main` `7c8dff5`).
+- **Advanced OPC Formula title, December 2, 2026.** Mo chose [A1 for desktop](../reference/ink-pages/mockups/opc-title/compare.html)
+  and [A for mobile](../reference/ink-pages/mockups/opc-title/mobile.html). From 960px,
+  “Advanced” sits left of the bottle. On the right, “OPC” centers over “Formula” at the
+  same size. The gap between those words lines up with the middle of “Advanced.” Below
+  960px, “Advanced” and “OPC Formula” form two centered lines above the bottle, with all
+  three words at the same size and weight. Both layouts use the original vineyard and bottle.
 - **Advanced OPC "A balance worth keeping.": the gold is in the seeds (Mo picked B, November 17,
   2026).** The chapter's grey ink grapes lit gold from inside were painted as an East Asian ink
   painting, and their gold sat in a yellow haze (a glow). Of two California-color paintings mocked

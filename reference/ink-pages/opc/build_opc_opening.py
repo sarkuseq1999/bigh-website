@@ -59,11 +59,9 @@ GROUND = 795
 CLOSER = [(540, 680), (856, 996)]
 CLOSER_SEAM = 44
 PHONE = (128, 1128)
-# Where "Formula"'s baseline sits in the bottle's box, as a share of its height (measured on the
-# page, November 16, 2026, the name unlifted), and how far the name is lifted off the hills, in
-# name-sizes (NuriCell's 0.1).
+# The vineyard's original framing and the shared lift of the two sides of desktop A1.
 BASE = 0.600
-LIFT = 0.1
+LIFT = 1.23
 # The front grass covers only the glass's foot (between the CLOSER bands), so it lies on the same
 # grass in both paintings.
 FRONT_BOX = (690, GROUND - 30, 846, GROUND + 50)

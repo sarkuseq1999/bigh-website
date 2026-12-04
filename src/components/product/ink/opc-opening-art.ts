@@ -28,5 +28,5 @@ export const opcOpening = {
   ground: 795,
   end: 858,
   base: 0.6,
-  lift: 0.1,
+  lift: 1.23,
 } as const;

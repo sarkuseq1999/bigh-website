@@ -35,10 +35,7 @@ const advancedOpc: ProductPage = {
   ...opcSummary,
   // Short on purpose: on phones the eyebrow must fit one line above the giant name (360px wide).
   eyebrow: "From nature",
-  // The name round the bottle (Mo, October 16, 2026, "1C"): "Advanced" small over "OPC", the bottle,
-  // then "Formula" at the same size as "OPC".
-  nameHalves: ["OPC", "Formula"],
-  nameLead: "Advanced",
+  nameHalves: ["Advanced", "OPC Formula"],
   headlineLines: ["Nature’s antioxidant power.", "Focused on your cells."],
   purpose:
     "A diverse blend of concentrated plant extracts, bringing together antioxidant compounds from grape seeds, pine bark, and other botanical sources.",

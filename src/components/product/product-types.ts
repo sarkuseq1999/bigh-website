@@ -181,12 +181,6 @@ export type ProductPage = ProductSummary & {
    */
   nameHalves?: [string, string];
   /**
-   * A short first word set small over the first half, as wide as it (Advanced OPC Formula, October
-   * 16, 2026: "Advanced" over "OPC", then the bottle, then "Formula" at the same size as "OPC"; the
-   * halves are "OPC" and "Formula"). Without it the name is its halves alone.
-   */
-  nameLead?: string;
-  /**
    * The ink page's opening name as a lockup: one word large on the bottle's left, the rest stacked
    * smaller on its right, one word a line. Green Bee Propolis: "Green" | "Bee" over "Propolis" (Mo,
    * October 16, 2026, after NuriCell's "Nuri | Cell").

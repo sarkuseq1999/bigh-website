@@ -128,23 +128,31 @@
   justify-self: end;
 }
 
-/* The lead word over the first half (Advanced OPC Formula: "Advanced" over "OPC"), set as wide as
-   it (--lead-scale, opening.tsx), the two on one left edge so they read as one block. */
-.page [data-lead] .first {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.page .lead {
-  display: block;
-  margin-bottom: 0.08em;
-  font-size: calc(1em * var(--lead-scale, 0.5));
-  letter-spacing: -0.02em;
-}
-
 .page .second {
   justify-self: start;
+}
+
+@media (min-width: 960px) {
+  /* A1: both sides rise together so the gap between OPC and Formula bisects Advanced. */
+  .page [data-product-ink="advanced-opc"] .first,
+  .page [data-product-ink="advanced-opc"] .second {
+    --paint-name-unit: var(--name);
+  }
+
+  .page [data-product-ink="advanced-opc"] .first {
+    margin-inline-end: calc(-0.13 * var(--stand));
+    font-size: 1.14em;
+    line-height: 0.94;
+  }
+
+  .page [data-product-ink="advanced-opc"] .second {
+    width: min-content;
+    margin-inline-start: calc(-0.13 * var(--stand));
+    font-size: 1.17em;
+    line-height: 0.995;
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 .page .stand {
@@ -553,9 +561,20 @@
     justify-items: center;
   }
 
-  /* With a lead word the halves are two words ("OPC Formula"): side by side with a word space. */
-  .page [data-lead] h1.name {
-    column-gap: 0.18em;
+  /* A: two centered lines of equal weight above the bottle. */
+  .page [data-product-ink="advanced-opc"] h1.name {
+    --phone-name: min(13vw, 76px);
+    font-weight: 625;
+    word-spacing: 0.035em;
+  }
+
+  .page [data-product-ink="advanced-opc"] .first,
+  .page [data-product-ink="advanced-opc"] .second {
+    line-height: 0.97;
+  }
+
+  .page [data-product-ink="advanced-opc"] .second {
+    margin-top: 0.04em;
   }
 
   /* A lockup keeps its shape: the left word and its stack side by side, centred over the bottle,
